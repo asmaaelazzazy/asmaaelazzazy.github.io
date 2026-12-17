@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>لعبة شروط الإنبات</title>
+<meta name="description" content="5 أسئلة تفاعلية على درس شروط الإنبات، والبذرة بتكبر مع كل إجابة صحيحة!">
+<meta property="og:title" content="لعبة شروط الإنبات">
+<meta property="og:description" content="5 أسئلة تفاعلية على درس شروط الإنبات، والبذرة بتكبر مع كل إجابة صحيحة!">
+<meta property="og:site_name" content="أسماء العزازي">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff6e3,#10272e);--card:light-dark(#fff,#1b3a43);--ink:light-dark(#17333b,#f6efdf);--teal:#1f7f86;--teal2:light-dark(#d5eeec,#24535a);--or:#e2592a;--line:light-dark(#17333b,#8fc3c4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 "Baloo Bhaijaan 2",Tahoma,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:4px solid var(--or);outline-offset:3px}
+svg{display:block}
+#app{min-height:100%;display:grid;grid-template-rows:auto 1fr}
+@media(min-width:860px){#app{grid-template:1fr/1.1fr 1fr}}
+.pop{transform-box:fill-box;transform:scale(0);transition:transform .8s cubic-bezier(.3,1.6,.5,1)}.pop.on{transform:scale(1)}
+@keyframes bob{50%{transform:translateY(-7px)}}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@keyframes hop{30%{transform:translateY(-14px) scale(.94,1.1)}60%{transform:scale(1.1,.9)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drift{50%{transform:translateX(36px)}}
+@keyframes sway{50%{transform:rotate(3deg)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes inn{from{opacity:0;transform:translateY(22px)}}
+@keyframes fall{to{transform:translate(var(--x),105cqh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app">
+<style>
+#scene{position:relative;overflow:hidden;background:#8ed6e6;height:clamp(230px,38vh,340px);container-type:size}
+#scene>svg{width:100%;height:100%;overflow:visible}
+@media(min-width:860px){#scene{height:auto;min-height:100vh}}
+#top{position:absolute;inset:12px 14px auto;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+h1{margin:0;font-size:clamp(24px,6vw,38px);font-weight:800;line-height:1.1;color:#17333b}
+h1 small{display:block;font-size:15px;font-weight:700;margin-top:3px}
+#snd{width:44px;height:44px;border-radius:50%;border:3px solid #17333b;background:#fff;color:#17333b;display:grid;place-items:center;padding:0;flex:none}
+#snd.off .w{display:none}#snd:not(.off) .x{display:none}
+.rays{transform-origin:336px 88px;animation:spin 28s linear infinite}
+.cl{animation:drift 14s ease-in-out infinite}.cl.b{animation-duration:20s}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+#bean{transform-box:fill-box;transform-origin:50% 100%}
+#bean.hop{animation:hop .6s 2}#bean.sad{animation:shake .5s}
+#stem{fill:none;stroke:#3f9b46;stroke-width:8;stroke-linecap:round;stroke-dasharray:1 2;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s}
+#plant{transform-origin:200px 212px;animation:sway 5s ease-in-out infinite}
+#worm{animation:drift 7s ease-in-out infinite}
+.pet{position:absolute;top:-20px;width:14px;height:14px;border-radius:50% 0;animation:fall 2.6s ease-in forwards}
+</style>
+<section id="scene" aria-hidden="false">
+<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" role="img" aria-label="بذرة فول تنمو تحت التربة">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6cc7df"/><stop offset="1" stop-color="#d9f3ea"/></linearGradient>
+<linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8d5630"/><stop offset="1" stop-color="#5b3520"/></linearGradient>
+<linearGradient id="bn" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e9c184"/><stop offset="1" stop-color="#b97c3d"/></linearGradient>
+</defs>
+<rect x="-600" y="-900" width="1600" height="900" fill="#6cc7df"/><rect x="-600" width="1600" height="200" fill="url(#sky)"/>
+<g transform="translate(4 20)"><g class="rays" fill="#ffc247" id="rays"></g><circle cx="336" cy="88" r="25" fill="#ffb52e"/><path d="M336 63a25 25 0 0 1 0 50a30 30 0 0 0 0-50" fill="#f39a1f"/>
+<g fill="#17333b"><circle cx="328" cy="85" r="2.6"/><circle cx="342" cy="85" r="2.6"/></g><path d="M328 94q7 7 14 0" fill="none" stroke="#17333b" stroke-width="2.4" stroke-linecap="round"/></g>
+<g class="cl" fill="#fff"><circle cx="60" cy="98" r="14"/><circle cx="80" cy="90" r="19"/><circle cx="102" cy="99" r="13"/><rect x="50" y="98" width="62" height="14" rx="7"/></g>
+<g class="cl b" fill="#fff" opacity=".75"><circle cx="246" cy="74" r="9"/><circle cx="260" cy="69" r="12"/><circle cx="273" cy="75" r="8"/><rect x="238" y="73" width="43" height="10" rx="5"/></g>
+<path d="M-600 180V150Q-100 110 60 148T300 140T1000 150V180Z" fill="#a8d99a"/>
+<path d="M-600 190V168Q-60 140 120 168T420 158T1000 165V190Z" fill="#74bf6b"/>
+<path d="M-600 310V178Q200 168 1000 178V310Z" fill="url(#soil)"/>
+<path d="M-600 186V172Q200 162 1000 172V180Q200 172-600 186Z" fill="#4da552"/>
+<g fill="#4da552" id="grass"></g>
+<g fill="#c2a58a"><ellipse cx="70" cy="222" rx="13" ry="8"/><ellipse cx="322" cy="262" rx="16" ry="9"/><ellipse cx="118" cy="275" rx="9" ry="6"/><ellipse cx="-40" cy="250" rx="14" ry="8"/><ellipse cx="440" cy="215" rx="12" ry="7"/></g>
+<g id="worm" fill="none" stroke-linecap="round"><path d="M276 214q8-10 16 0t16 0t14-2" stroke="#e98a7d" stroke-width="9"/><circle cx="323" cy="210" r="1.6" fill="#17333b"/></g>
+<g id="plant"><path id="stem" pathLength="1" d="M200 214C207 180 194 140 200 64"/>
+<g class="pop" data-s="4" style="transform-origin:100% 80%"><path d="M199 134Q160 140 148 108Q190 102 199 134" fill="#5cb85f"/><path d="M199 134Q172 122 148 108" stroke="#2f7d3a" stroke-width="2" fill="none"/></g>
+<g class="pop" data-s="4" style="transform-origin:0 80%"><path d="M198 124Q236 130 250 98Q208 92 198 124" fill="#49a850"/><path d="M198 124Q226 112 250 98" stroke="#2f7d3a" stroke-width="2" fill="none"/></g>
+<g class="pop" data-s="5" style="transform-origin:center" id="flower"></g></g>
+<g class="pop" data-s="1" style="transform-origin:50% 0"><path d="M200 234Q206 248 199 266" stroke="#fbeed2" stroke-width="7" fill="none" stroke-linecap="round"/></g>
+<g class="pop" data-s="2" style="transform-origin:50% 0"><path d="M200 246Q178 252 170 274M201 250Q222 256 232 276M199 264Q196 280 202 294M184 256L166 258M218 258L236 260" stroke="#fbeed2" stroke-width="3.6" fill="none" stroke-linecap="round"/></g>
+<g id="bean"><path d="M166 222C164 198 190 196 200 204C212 196 238 200 235 224C233 246 212 248 200 240C186 248 168 244 166 222Z" fill="url(#bn)" stroke="#7a4a20" stroke-width="3"/><path d="M175 214q5-9 14-8" stroke="#fff3d6" stroke-width="4" fill="none" stroke-linecap="round"/>
+<g class="eye"><circle cx="190" cy="220" r="4.4" fill="#17333b"/><circle cx="212" cy="220" r="4.4" fill="#17333b"/><circle cx="191.5" cy="218.5" r="1.4" fill="#fff"/><circle cx="213.5" cy="218.5" r="1.4" fill="#fff"/></g>
+<path id="mouth" d="M194 229q7 7 14 0" fill="none" stroke="#17333b" stroke-width="2.8" stroke-linecap="round"/><g fill="#e2592a" opacity=".45"><circle cx="181" cy="228" r="4"/><circle cx="221" cy="228" r="4"/></g></g>
+</svg>
+<div id="top"><h1>شروط الإنبات<small>ساعد البذرة تكبر!</small></h1>
+<button id="snd" type="button" aria-label="تشغيل أو إيقاف الصوت"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w" d="M16.500 9q2 3 0 6M19 6.500q4 5.500 0 11"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button></div>
+</section>
+<style>
+#play{padding:16px max(16px,4vw) 28px;display:flex;flex-direction:column;gap:12px;max-width:680px;width:100%;margin:auto}
+#prog{display:flex;gap:8px;align-items:center;justify-content:center}
+#prog svg{width:30px;height:34px;fill:var(--teal2);stroke:var(--line);stroke-width:2;transition:fill .4s}
+#prog .now svg{animation:bob 1.4s infinite}#prog .star svg{fill:#ffb52e}#prog .done svg{fill:var(--teal)}
+h2{margin:0;font-size:clamp(21px,5.4vw,28px);line-height:1.35;font-weight:800;text-align:center;outline:0;text-wrap:balance}
+#hint{margin:0;text-align:center;font-weight:700;color:light-dark(#a83a12,#ffb08f)}
+#q{display:flex;flex-direction:column;gap:12px;animation:inn .45s}
+#ans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#ans.two{grid-template-columns:1fr 1fr}#ans.one{grid-template-columns:1fr}
+.o{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:8px 6px;font-weight:700;line-height:1.25;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 5px 0 var(--line);transition:transform .15s,background .3s}
+.o:active{transform:translateY(4px)}
+.o svg{width:min(100%,84px);height:auto;animation:bob 2.6s ease-in-out infinite}.o:nth-child(2n) svg{animation-delay:-.9s}.o:nth-child(3n) svg{animation-delay:-1.7s}
+.cup svg{width:min(100%,130px);animation:none}.cup:hover svg{animation:shake .5s}
+.two .o{font-size:24px;padding:14px;color:#fff;background:var(--teal)}.two .o:last-child{background:#bf4117}
+.two .o svg{width:48px}
+.o.ok{background:#1f7f86!important;color:#fff;animation:hop .6s}.o.no{opacity:.5;animation:shake .5s}.o:disabled{cursor:default}
+#pic svg{width:min(100%,250px);margin:auto}
+#fb{border-radius:18px;padding:12px 16px;background:var(--teal2);animation:inn .35s}#fb.bad{background:light-dark(#ffe0d2,#5a2f22)}#fb b{font-size:19px;display:block}
+#go{align-self:center;min-height:54px;padding:8px 40px;border-radius:30px;border:0;background:#c9471b;color:#fff;font-size:21px;font-weight:800;box-shadow:0 5px 0 #7f2a0d}
+#go:active{transform:translateY(4px);box-shadow:none}[hidden]{display:none!important}
+#tmp{width:100%;height:44px;accent-color:#e2592a;margin:0}
+#tbox{display:grid;gap:4px;text-align:center;background:var(--card);border:3px solid var(--line);border-radius:22px;padding:10px 18px}
+#tbox output{font-size:34px;font-weight:800;line-height:1.1}
+#tbox svg{height:118px;margin:auto}
+.ends{display:flex;justify-content:space-between;font-weight:700}
+ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center;font-weight:700}
+li svg{width:72px;margin:auto}
+</style>
+<section id="play"><div id="prog" role="img"></div><div id="q"><h2 id="qt" tabindex="-1">بنجهّز البذرة…</h2><p id="hint"></p><div id="pic"></div><div id="ans"></div></div><div id="fb" role="status" hidden></div><button id="go" type="button" hidden></button></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),K='#17333b',st=`stroke="${K}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
+const sv=(b,v='0 0 80 80')=>`<svg viewBox="${v}" aria-hidden="true">${b}</svg>`;
+const bean=(x,y,s=1,c='#d9a561')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-17 0C-18-13-5-13 0-9C6-13 19-12 17 2C16 13 5 13 0 9C-7 13-16 11-17 0Z" fill="${c}" stroke="#7a4a20" stroke-width="2.500"/></g>`;
+const ic={
+water:sv(`<path d="M40 8C52 28 62 38 62 51a22 22 0 0 1-44 0C18 38 28 28 40 8Z" fill="#3fa9dc" ${st}/><path d="M28 52q2 10 11 12" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>`),
+air:sv(`<circle cx="40" cy="40" r="33" fill="#cdeff5" ${st}/><g fill="none" stroke="#1f7f86" stroke-width="5" stroke-linecap="round"><path d="M16 32h30q9 0 9-7t-7-7q-5 0-6 5M14 43h44M20 54h24q8 0 8 6t-6 6"/></g>`),
+heat:sv(`<path d="M32 16a8 8 0 0 1 16 0v30a15 15 0 1 1-16 0Z" fill="#fff" ${st}/><circle cx="40" cy="58" r="9" fill="#e2592a"/><path d="M40 56V30" stroke="#e2592a" stroke-width="7" stroke-linecap="round"/><path d="M54 18h8M54 28h8M54 38h8" ${st}/>`),
+light:sv(`<path d="M26 44a20 20 0 1 1 28 0q-5 5-5 12H31q0-7-5-12Z" fill="#ffc83d" ${st}/><path d="M32 62h16M35 69h10" ${st}/><path d="M10 30H4M76 30h-6M17 10l-5-4M63 10l5-4" ${st}/>`),
+soil:sv(`<path d="M14 34h52l-7 36H21Z" fill="#e2824f" ${st}/><path d="M10 26h60v11H10Z" fill="#f09a68" ${st}/><path d="M16 26q8-13 17-7q8-9 16 0q10-4 15 7Z" fill="#70421f" ${st}/>`),
+fert:sv(`<path d="M20 18q20 6 40 0l5 50q-25 7-50 0Z" fill="#f4e3b8" ${st}/><path d="M20 18q-4-8 2-10q18 5 36 0q6 2 2 10" fill="#1f7f86" ${st}/><circle cx="32" cy="46" r="4" fill="#70421f"/><circle cx="46" cy="42" r="4" fill="#70421f"/><circle cx="41" cy="55" r="4" fill="#70421f"/>`)};
+const cup=(wet,ice)=>sv(`<rect x="2" y="2" width="116" height="116" rx="16" fill="${ice?'#bfe3f5':'#ffe7b0'}"/>${ice?'<g stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M20 14v16M12 22h16M14 16l12 12M26 16L14 28M98 16v12M92 22h12"/></g>':'<circle cx="98" cy="22" r="10" fill="#ffb52e"/>'}<path d="M26 40h68l-8 68H34Z" fill="#fff" fill-opacity=".7" ${st}/><path d="M32 84q8-12 17-6q8-9 18-1q12-6 21 6l-3 22H36Z" fill="${wet?'#8fd0ee':'#fffdf5'}" stroke="${wet?'#3a8fbd':'#c9bfa5'}" stroke-width="2"/>${wet?'<g fill="#2b86ba"><circle cx="46" cy="96" r="3"/><circle cx="62" cy="99" r="3"/><circle cx="76" cy="95" r="3"/></g>':''}${bean(60,72)}`,'0 0 120 120');
+const oil=sv(`<path d="M62 22h96l-10 120H72Z" fill="#fff" fill-opacity=".75" ${st}/><path d="M66 54h88l-7 85H73Z" fill="#7cc8ea"/><path d="M64 40h92l-1.500 16h-89Z" fill="#f3b72c"/>${bean(95,122)}${bean(127,125)}<g font-size="15" font-weight="700" fill="currentColor" text-anchor="middle"><text x="198" y="52">زيت</text><text x="198" y="100">ماء مغلي</text><text x="198" y="117">ثم مُبرَّد</text></g><g stroke="currentColor" stroke-width="2"><path d="M157 47h14M151 95h10"/></g>`,'0 0 235 150');
+const plate=sv(`<ellipse cx="112" cy="90" rx="92" ry="22" fill="#e9eef0" ${st}/><path d="M42 84q6-22 28-16q14-16 34-5q18-12 36 2q32-6 40 18q-64 22-138 1Z" fill="#a9dbf1" stroke="#3a8fbd" stroke-width="2.500"/>${bean(80,64,1.100)}${bean(112,58,1.100)}${bean(146,64,1.100)}<g class="cl" fill="#3fa9dc"><path d="M60 12q8 11 0 16q-8-5 0-16M112 2q8 11 0 16q-8-5 0-16M160 12q8 11 0 16q-8-5 0-16"/></g>`,'0 0 225 116');
+const tick=sv(`<path d="M16 42l18 18L66 22" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>`),cross=sv(`<path d="M20 20l40 40M60 20L20 60" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>`);
+const Q=[
+{t:'البذرة عايزة تنبت! اختار الشروط الثلاثة اللي محتاجاها',h:'اضغط على 3 اختيارات صحيحة',need:3,mix:1,o:[
+['الماء',ic.water,1],['الهواء',ic.air,1],['حرارة مناسبة',ic.heat,1],
+['الضوء',ic.light,0,'معظم البذور تنبت في الظلام. النبات يحتاج الضوء بعد ظهور أوراقه ليصنع غذاءه.'],
+['التربة',ic.soil,0,'البذرة قد تنبت على قطن مبلل دون تربة.'],
+['السماد',ic.fert,0,'البذرة تتغذى في البداية على الغذاء المخزَّن بداخلها.']],
+ok:'شروط الإنبات هي: الماء، والهواء، ودرجة الحرارة المناسبة.'},
+{t:'أي كوب هتنبت فيه بذرة الفول؟',h:'الأكواب الثلاثة يصل إليها الهواء',c:'cup',mix:1,o:[
+['قطن مبلل في غرفة دافئة',cup(1,0),1],
+['قطن جاف في غرفة دافئة',cup(0,0),0,'القطن جاف، فالبذرة ينقصها الماء.'],
+['قطن مبلل في الفريزر',cup(1,1),0,'البرودة شديدة، فالبذرة تنقصها درجة الحرارة المناسبة.']],
+ok:'توفَّر في هذا الكوب الماء والهواء والحرارة المناسبة معًا، فتنبت البذرة.'},
+{t:'«لا بد من زراعة البذرة في التربة لكي تنبت»',h:'العبارة دي صح ولا خطأ؟ بُص على الطبق كويس',pic:plate,g:'two',o:[
+['صح',tick,0,'انظر إلى الطبق: البذور فوق قطن مبلل، ومعها الهواء والدفء.'],['خطأ',cross,1]],
+ok:'العبارة خطأ. تنبت البذرة على قطن مبلل دون تربة إذا توفَّر الماء والهواء والحرارة المناسبة.'},
+{t:'اظبط درجة الحرارة المناسبة لإنبات بذرة الفول',h:'حرّك المؤشر وراقب وش البذرة',temp:1,
+ok:'تنبت بذور الفول جيدًا في الجو المعتدل، حوالي 20 إلى 25 درجة مئوية. البرودة الشديدة أو الحرارة الشديدة تمنع الإنبات.'},
+{t:'المحقق الصغير: البذور دي ما نبتتش. إيه الشرط الناقص؟',h:'الكوب في غرفة دافئة، والماء مغطى بطبقة زيت',pic:oil,mix:1,o:[
+['الهواء',ic.air,1],['الماء',ic.water,0,'البذور موجودة داخل الماء، فالماء متوفر.'],['حرارة مناسبة',ic.heat,0,'الكوب في غرفة دافئة، فالحرارة مناسبة.']],
+ok:'الغليان يطرد الهواء الذائب في الماء، وطبقة الزيت تمنع دخول هواء جديد، فلا تجد البذور الهواء اللازم لإنباتها.'}];
+let S={i:0,r:[],solved:false},miss=false,found=0,mute=false,ac;
+const beep=(...f)=>{if(mute)return;try{ac??=new AudioContext;ac.resume();f.forEach((h,n)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+n*.13;o.type='triangle';o.frequency.value=h;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.26)})}catch{}};
+const mood=c=>{const b=$('bean');b.classList.remove('hop','sad');void b.getBoundingClientRect();b.classList.add(c);$('mouth').setAttribute('d',c=='sad'?'M194 233q7-7 14 0':'M194 228q7 9 14 0');if(c=='sad')setTimeout(()=>$('mouth').setAttribute('d','M194 229q7 7 14 0'),1600)};
+const grow=n=>{document.querySelectorAll('.pop').forEach(e=>e.classList.toggle('on',+e.dataset.s<=n));$('stem').style.strokeDashoffset=1-[0,0,0,.42,.72,1][n]};
+const petals=n=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let k=0;k<n;k++){const e=document.createElement('i');e.className='pet';e.style.cssText=`left:${Math.random()*100}%;background:${['#e2592a','#ffb52e','#1f7f86','#fff'][k%4]};--x:${Math.random()*80-40}px;animation-delay:${Math.random()*.7}s`;$('scene').append(e);setTimeout(()=>e.remove(),3500)}};
+const prog=()=>{$('prog').innerHTML=Q.map((_,k)=>`<span class="${k<S.r.length?(S.r[k]?'star':'done'):k==S.i?'now':''}"><svg viewBox="0 0 30 34"><path d="M15 3C21 12 27 17 27 22a12 10 0 0 1-24 0C3 17 9 12 15 3Z"/></svg></span>`).join('');$('prog').setAttribute('aria-label',`السؤال ${Math.min(S.i+1,5)} من 5`)};
+const say=(b,t,bad)=>{const f=$('fb');f.hidden=true;void f.offsetWidth;f.hidden=false;f.className=bad?'bad':'';f.innerHTML=`<b>${b}</b>${t}`;f.scrollIntoView({block:'nearest',behavior:'smooth'})};
+const wrong=t=>{miss=true;beep(220,170);mood('sad');say('قرّبت! جرّب تاني',t,1)};
+const win=()=>{S.solved=true;S.r.push(miss?0:1);$('ans').querySelectorAll('button,input').forEach(b=>b.disabled=true);beep(523,659,784);mood('hop');grow(S.r.length);petals(14);prog();say(miss?'أحسنت، وصلت للإجابة!':'ممتاز! من أول مرة',Q[S.i].ok);const g=$('go');g.hidden=false;g.textContent=S.i<4?'السؤال التالي':'شوف النتيجة';g.onclick=()=>{S.i++;S.solved=false;show(1)};setTimeout(()=>g.scrollIntoView({block:'nearest',behavior:'smooth'}),250)};
+const face=v=>{const c=v<12?['#8fc1e6','M-6 9q6-6 12 0']:v>34?['#e8714a','M-6 9q6-6 12 0']:['#d9a561','M-7 4q7 8 14 0'];return sv(`<g class="${v<12||v>34?'shk':''}" transform="translate(60 48) scale(2)">${bean(0,0,1.100,c[0])}<circle cx="-6" cy="-2" r="2" fill="${K}"/><circle cx="6" cy="-2" r="2" fill="${K}"/><path d="${c[1]}" transform="scale(.8)" fill="none" stroke="${K}" stroke-width="2" stroke-linecap="round"/></g>${v<12?'<g stroke="#3fa9dc" stroke-width="3" stroke-linecap="round"><path d="M8 12v14M1 19h14M112 12v14M105 19h14"/></g>':v>34?'<path d="M14 34q-8-9 0-17t0-15M106 34q8-9 0-17t0-15" fill="none" stroke="#e2592a" stroke-width="4" stroke-linecap="round"/>':'<g fill="#ffb52e"><circle cx="12" cy="20" r="6"/><circle cx="108" cy="20" r="6"/></g>'}`,'0 0 120 90')};
+const show=foc=>{prog();$('fb').hidden=$('go').hidden=true;$('pic').innerHTML='';const A=$('ans'),q=Q[S.i];miss=false;found=0;A.innerHTML='';$('q').style.animation='none';void $('q').offsetWidth;$('q').style.animation='';
+if(!q){const n=S.r.reduce((a,b)=>a+b,0);$('qt').textContent=n==5?'برافو! 5 من 5 من أول مرة':`البذرة كبرت وأزهرت! ${n} من 5 من أول مرة`;$('hint').textContent='افتكر دايمًا شروط الإنبات الثلاثة:';A.className='one';A.innerHTML=`<ul><li>${ic.water}الماء</li><li>${ic.air}الهواء</li><li>${ic.heat}حرارة مناسبة</li></ul>`;petals(50);beep(523,659,784,1047);const g=$('go');g.hidden=false;g.textContent='العب تاني';g.onclick=()=>{S={i:0,r:[],solved:false};grow(0);show(1)}}
+else{$('qt').textContent=q.t;$('hint').textContent=q.h;$('pic').innerHTML=q.pic||'';A.className=q.temp?'one':q.g||'';
+if(q.temp){A.innerHTML=`<div id="tbox"><div id="tf"></div><output id="to" for="tmp"></output><div dir="ltr"><input id="tmp" type="range" min="0" max="70" value="2" aria-label="درجة الحرارة"><div class="ends"><span>0°</span><span>70°</span></div></div></div>`;const g=$('go'),up=()=>{$('tf').innerHTML=face(+$('tmp').value);$('to').textContent=$('tmp').value+'° مئوية'};$('tmp').oninput=up;up();g.hidden=false;g.textContent='ثبّت الدرجة';g.onclick=()=>{const v=+$('tmp').value;v>=18&&v<=28?win():wrong(v<18?'الجو بارد على البذرة. ارفع الحرارة.':'الجو حار على البذرة. قلّل الحرارة.')}}
+else{const o=q.mix?q.o.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]):q.o;o.forEach(([l,p,ok,why])=>{const b=document.createElement('button');b.type='button';b.className='o '+(q.c||'');b.innerHTML=p+`<span>${l}</span>`;b.onclick=()=>{b.disabled=true;b.classList.add(ok?'ok':'no');if(!ok)return wrong(why);if(++found>=(q.need||1))win();else{beep(523,659);mood('hop');say('صح!',`فاضل ${q.need-found==1?'شرط واحد':'شرطين'}.`)}};A.append(b)})}}
+if(foc){$('qt').focus({preventScroll:true});scrollTo({top:0,behavior:'smooth'})}};
+$('rays').innerHTML=[...Array(10)].map((_,k)=>`<path d="M330 58L336 46L342 58Z" transform="rotate(${k*36} 336 88)"/>`).join('');
+$('grass').innerHTML=[...Array(34)].map((_,k)=>`<path d="M${-200+k*25} 178l3-13l4 12l5-9l2 10Z"/>`).join('');
+$('flower').innerHTML=[0,60,120,180,240,300].map(a=>`<ellipse cx="200" cy="46" rx="9" ry="14" fill="#fff" stroke="#e2592a" stroke-width="2.500" transform="rotate(${a} 200 62)"/>`).join('')+'<circle cx="200" cy="62" r="9" fill="#ffb52e"/>';
+$('snd').onclick=e=>{mute=!mute;$('snd').classList.toggle('off',mute);$('snd').setAttribute('aria-pressed',mute)};
+grow(0);show();
+}
+</script>
+</body>
+</html>
