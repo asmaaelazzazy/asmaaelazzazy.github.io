@@ -1,0 +1,16 @@
+{
+ "name": "حصص المعلمات (إدارة أسماء العزازي)",
+ "short_name": "حصص المعلمات",
+ "description": "جدول حصص المعلمات في كل شهر، ومجموع الحصص لكل صف ومادة",
+ "lang": "ar",
+ "dir": "rtl",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#2340c9",
+ "icons": [
+  {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+ ]
+}
