@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>حاسبة مشتركين الإعلان الممول</title>
+<meta name="description" content="اكتبي تكلفة الإعلان وسعر الرسالة، واعرفي عدد الرسائل والمشتركين المحتملين."><meta property="og:title" content="حاسبة مشتركين الإعلان الممول"><meta property="og:description" content="اكتبي تكلفة الإعلان وسعر الرسالة، واعرفي عدد الرسائل والمشتركين المحتملين."><meta property="og:site_name" content="أسماء العزازي"><meta property="og:type" content="website">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10242a);--ink:light-dark(#17333B,#eef5f4);--line:light-dark(#cfd9d9,#34505a);--hot:light-dark(#C2451A,#ff9468);--top:light-dark(#1F7F86,#17626a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Cairo,Tahoma,sans-serif;overflow-x:clip}
+section{padding:24px max(16px,calc(50vw - 380px))}h1{font-size:32px;line-height:1.3;margin:0 0 16px}h2{font-size:20px;margin:0 0 8px}p{margin:8px 0}
+</style></head><body>
+<style>.top{background:var(--top);color:#fff}.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}label{font-weight:700;font-size:15px;display:flex;flex-direction:column;justify-content:space-between}input{display:block;width:100%;height:52px;margin-top:4px;border:2px solid transparent;border-radius:10px;background:#fff;color:#17333B;font:700 20px Cairo,Tahoma,sans-serif;padding:0 14px}input::placeholder{font-weight:400;font-size:16px;color:#5b7076}input:focus-visible{outline:3px solid #ffc9a8}</style>
+<section class="top"><h1>حاسبة مشتركين الإعلان الممول</h1><div class="f">
+<label for="ad-cost">تكلفة الإعلان (جنيه)<input id="ad-cost" inputmode="decimal" autocomplete="off" value="1000"></label>
+<label for="msg-cost">سعر الرسالة (جنيه)<input id="msg-cost" inputmode="decimal" autocomplete="off" value="4"></label>
+<label for="month-price">سعر الاشتراك في الشهر<input id="month-price" inputmode="decimal" autocomplete="off" placeholder="مثلًا 100"></label>
+<label for="my-rate">نسبتك الفعلية % (اختياري)<input id="my-rate" inputmode="decimal" autocomplete="off" placeholder="بعد التجربة"></label></div></section>
+<style>.big{font-size:19px;font-weight:700}.big b{font-size:52px;line-height:1.2;color:var(--hot);margin-inline-end:8px}table{width:100%;border-collapse:collapse;text-align:center;margin:12px 0}th{font-size:14px;line-height:1.4;padding:10px 4px;border-bottom:2px solid var(--ink)}td{padding:12px 4px;border-bottom:1px solid var(--line)}.n{font-size:24px;font-weight:700;color:var(--hot)}.me{background:light-dark(#fdf0e2,#23404a)}small{font-size:14px}</style>
+<section aria-live="polite"><div class="big" id="msgs"></div>
+<table><thead><tr><th>نسبة الاشتراك</th><th>عدد المشتركين</th><th>دخل أول شهر</th><th>تكلفة المشترك</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="even"></p><p><small>الأعداد مقرّبة. نسب 5% و10% و15% افتراضية. نسبتك الفعلية = عدد المشتركين ÷ عدد الرسائل × 100.</small></p></section>
+<script>{
+const $=i=>document.getElementById(i),ids=['ad-cost','msg-cost','month-price','my-rate'];
+const num=i=>{const s=$(i).value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g,'.').replace(/[,٬\s%]/g,'');return /^\d*\.?\d+$|^\d+\.$/.test(s)?+s:NaN};
+const near=x=>{x=+x.toFixed(6);const f=Math.floor(x);return x-f===.5?f+f%2:Math.round(x)};
+const fmt=x=>x.toLocaleString('en-US',{maximumFractionDigits:0});
+const draw=()=>{const a=num('ad-cost'),m=num('msg-cost'),p=num('month-price'),r=num('my-rate');
+if(!(a>0&&m>0)){$('msgs').textContent='اكتبي تكلفة الإعلان وسعر الرسالة بأرقام أكبر من صفر';$('rows').innerHTML='';$('even').textContent='';return}
+const n=a/m,list=[[5],[10],[15]];if(r>0&&r<=100)list.unshift([r,1]);
+$('msgs').innerHTML='<b>'+fmt(near(n))+'</b>رسالة محتملة';
+$('rows').innerHTML=list.map(([q,me])=>{const s=near(n*q/100);return `<tr class="${me?'me':''}"><td>${me?'نسبتك ':''}${q}%</td><td class="n">${fmt(s)}</td><td>${p>=0?fmt(s*p)+' ج':'—'}</td><td>${fmt(m*100/q)} ج</td></tr>`}).join('');
+$('even').textContent=(p>0?`محتاجة ${fmt(Math.ceil(+(a/p).toFixed(6)))} مشترك على الأقل عشان دخل أول شهر يغطي تمن الإعلان.`:'')+($('my-rate').value.trim()&&!(r>0&&r<=100)?' النسبة الفعلية لازم تكون رقم أكبر من صفر ولحد 100.':'')};
+try{$('month-price').value=localStorage.getItem('month-price')||''}catch(e){}
+$('month-price').addEventListener('input',e=>{try{localStorage.setItem('month-price',e.target.value)}catch(e){}});
+ids.forEach(i=>$(i).addEventListener('input',draw));draw();
+}</script>
+</body></html>
