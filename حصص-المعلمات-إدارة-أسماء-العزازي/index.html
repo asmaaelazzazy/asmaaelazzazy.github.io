@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حصص المعلمات (إدارة أسماء العزازي)</title>
+<meta name="description" content="جدول حصص المعلمات في كل شهر، ومجموع الحصص لكل صف ومادة">
+<meta property="og:title" content="حصص المعلمات (إدارة أسماء العزازي)"><meta property="og:description" content="جدول حصص المعلمات في كل شهر، ومجموع الحصص لكل صف ومادة"><meta property="og:site_name" content="أسماء العزازي"><meta property="og:locale" content="ar_EG">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232340c9'/%3E%3Cpath d='M7 9h18M7 16h18M7 23h18M19 9v14' stroke='%23fff' stroke-width='2.500'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10131f);--ink:light-dark(#12162b,#f1f3fc);--soft:light-dark(#555b75,#aab0ca);--line:light-dark(#8f96b3,#626a8c);--band:light-dark(#2340c9,#1c3092);--act:light-dark(#2340c9,#a9b8ff);--on:light-dark(#fff,#10131f);--sun:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Readex Pro",Tahoma,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.in{max-width:1180px;margin:auto;padding-inline:16px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--band);color:#fff;padding-block:24px 20px}
+h1{font-size:34px;line-height:1.2;margin:0 0 16px}h1 small{font-size:18px;font-weight:500;white-space:nowrap}
+.sum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0}
+.sum div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.sum dt{font-size:13px}.sum dd{margin:0;font-size:28px;font-weight:700;line-height:1.2}
+.sum div:last-child dd{color:var(--sun)}
+</style>
+<header><div class="in"><h1>حصص المعلمات <small>(إدارة أسماء العزازي)</small></h1>
+<dl class="sum"><div><dt>الشهر الأول</dt><dd id="t1">0</dd></div><div><dt>الشهر الثاني</dt><dd id="t2">0</dd></div><div><dt>الشهر الثالث</dt><dd id="t3">0</dd></div><div><dt>الشهر الرابع</dt><dd id="t4">0</dd></div><div><dt>المجموع</dt><dd id="t0">0</dd></div></dl>
+</div></header>
+<style>
+main{padding-block:16px 48px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.add{min-height:48px;padding:8px 22px;border:0;border-radius:10px;background:var(--act);color:var(--on);font-weight:700;cursor:pointer}
+.acts{display:flex;gap:8px;flex-wrap:wrap}#pdf{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 16px;border:2px solid var(--act);border-radius:10px;background:none;color:var(--act);font-weight:700;cursor:pointer}button:disabled{opacity:.55}
+#state{color:var(--soft);font-size:14px;margin:0}
+#empty{padding:40px 0;text-align:center;color:var(--soft)}
+.tb{margin-top:16px;border:1px solid var(--line);border-radius:10px;overflow:clip}
+table{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed}
+th,td{border-bottom:1px solid var(--line);border-inline-start:1px solid var(--line);padding:4px;text-align:center;overflow-wrap:break-word}
+tr>:first-child{border-inline-start:0}thead tr+tr>:first-child{border-inline-start:1px solid var(--line)}
+thead th{background:var(--band);color:#fff;font-size:14px;font-weight:500;padding:8px 4px;line-height:1.35}
+#tt tbody tr:last-child td,#gt tbody tr:last-child>*,#gt tbody th.end{border-bottom:0}
+#tt td{padding:0;height:56px}
+#tt textarea{display:block;width:100%;height:56px;padding:16px 8px;border:0;resize:none;background:none;color:inherit;font:inherit;line-height:24px;text-align:center;overflow:hidden}
+.pick{position:relative;display:grid;place-items:center;height:56px;padding:2px;line-height:1.3}
+.pick select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
+.pick:focus-within,#tt textarea:focus{outline:3px solid var(--act);outline-offset:-3px}
+.pick.nil{color:var(--soft)}
+#tt b{font-size:18px}
+.del{width:100%;height:56px;padding:0;border:0;background:none;color:var(--soft);font-size:22px;cursor:pointer}
+.c1{width:20%}.c2{width:15%}.c3{width:18%}.c5{width:9%}.c6{width:6%}.k1{width:23%}.k2{width:21%}.k4{width:13%}
+@media(max-width:700px){main.in{padding-inline:8px}thead th{font-size:11px;padding:6px 1px}#tt tbody{font-size:13px}#tt textarea{padding:10px 2px;line-height:18px}#tt textarea:focus{font-size:16px}#tt .m{font-size:16px}#tt b{font-size:15px}
+.c1{width:18.5%}.c2{width:15%}.c3{width:16%}.c5{width:11%}.c6{width:5.5%}#tt .tl{font-size:10px;white-space:nowrap}#gt{font-size:13px}}
+h2{font-size:26px;line-height:1.25;margin:44px 0 0}
+#gt td,#gt tbody th{padding:9px 4px}#gt tbody th{font-weight:700}#gt .all{font-weight:700}
+#gt .gs td{background:light-dark(#e6eaff,#222b56);font-weight:700}#gt .no{color:var(--soft)}
+#toast{position:fixed;inset-inline:16px;bottom:16px;max-width:420px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:8px 16px;border-radius:10px;background:var(--ink);color:var(--bg)}
+#undo{min-height:44px;border:0;background:none;font-weight:700;text-decoration:underline;cursor:pointer}
+</style>
+<main class="in">
+<div class="bar"><div class="acts"><button class="add" id="add" type="button">+ إضافة معلمة</button><button id="pdf" type="button"><svg width="24" height="28" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 1h12l6 6v20H3zM15 1v6h6M12 11v9M8 16.500l4 4 4-4M8 24h8"/></svg>تصدير PDF</button></div><p id="state" role="status">جاري التحميل…</p></div>
+<p id="empty" hidden>لسه مفيش معلمات. اضغطي «إضافة معلمة» وابدئي بأول اسم.</p>
+<div class="tb" id="tw" hidden><table id="tt"><colgroup><col class="c1"><col class="c2"><col class="c3"><col span="4"><col class="c5"><col class="c6"></colgroup><thead><tr><th rowspan="2">اسم المعلمة</th><th rowspan="2">المادة</th><th rowspan="2">الصف</th><th colspan="4">عدد حصص الشهر</th><th rowspan="2" class="tl">المجموع</th><th rowspan="2" aria-label="مسح"></th></tr><tr><th>الأول</th><th>الثاني</th><th>الثالث</th><th>الرابع</th></tr></thead><tbody id="list"></tbody></table></div>
+<h2>مجموع الحصص لكل صف</h2>
+<div class="tb"><table id="gt"><colgroup><col class="k1"><col class="k2"><col span="4"><col class="k4"></colgroup><thead><tr><th rowspan="2">الصف</th><th rowspan="2">المادة</th><th colspan="4">مجموع حصص الشهر</th><th rowspan="2">كل الشهور</th></tr><tr><th>الأول</th><th>الثاني</th><th>الثالث</th><th>الرابع</th></tr></thead><tbody id="gb"></tbody></table></div>
+</main>
+<div id="toast" role="status" hidden><span>اتمسحت المعلمة</span><button id="undo" type="button">تراجع</button></div>
+<script>
+{
+const $=i=>document.getElementById(i);
+const grades=['الأول الابتدائي','الثاني الابتدائي','الثالث الابتدائي','الرابع الابتدائي','الخامس الابتدائي','السادس الابتدائي','الأول الإعدادي','الثاني الإعدادي','الثالث الإعدادي','الأول الثانوي','الثاني الثانوي','الثالث الثانوي'];
+const months=['الأول','الثاني','الثالث','الرابع'];
+const keys=['name','subject','grade','m1','m2','m3','m4'];
+const rows=new Map(); // id -> {el,data,seen,busy,chain,patch,timer}
+let db=null,loaded=false,failed=false,gone=new Set(),last=null,toastT;
+const opts=(a,first)=>`<option value="">${first}</option>`+a.map(x=>`<option>${x}</option>`).join('');
+const nums=opts([1,2,3,4,5,6,7,8,9,10],'—');
+const say=t=>{$('state').textContent=t};
+const sum=d=>[1,2,3,4].reduce((s,i)=>s+(+d['m'+i]||0),0);
+function totals(){
+  const all=[...rows.values()].map(r=>r.data);
+  for(let i=1;i<5;i++)$('t'+i).textContent=all.reduce((s,d)=>s+(+d['m'+i]||0),0);
+  $('t0').textContent=all.reduce((s,d)=>s+sum(d),0);
+  for(const r of rows.values())r.el.querySelector('b').textContent=sum(r.data);
+  $('empty').hidden=!loaded||rows.size>0;$('tw').hidden=!rows.size;
+  summary(all);
+}
+const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// نفس المادة حتى لو اتكتبت بهمزة أو تاء مربوطة مختلفة
+const norm=x=>x.trim().replace(/\s+/g,' ').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/^ال/,'');
+const cells=a=>a.map(n=>`<td>${n}</td>`).join('')+`<td class="all">${a.reduce((x,y)=>x+y,0)}</td>`;
+function groups(all){
+  const by=new Map();
+  for(const d of all){
+    const g=d.grade||'',name=String(d.subject||'').trim(),m=[1,2,3,4].map(i=>+d['m'+i]||0);
+    if(!name&&!sum(d))continue;
+        if(!by.has(g))by.set(g,new Map());
+    const subs=by.get(g),k=norm(name),o=subs.get(k)||{name:name||'من غير مادة',m:[0,0,0,0]};
+    m.forEach((n,i)=>o.m[i]+=n);subs.set(k,o);
+  }
+  // ثانوي و«من غير صف» يظهروا بس لو فيهم حصص
+  const show=grades.filter((g,i)=>i<9||by.has(g));if(by.has(''))show.push('');
+  return show.map(g=>({g,t:g?'الصف '+g:'من غير صف',l:[...(by.get(g)?.values()||[])]}));
+}
+const total=l=>[0,1,2,3].map(i=>l.reduce((s,o)=>s+o.m[i],0));
+function summary(all){
+  const show=groups(all);
+  $('gb').innerHTML=show.map(x=>{
+    const {t,l}=x;
+    if(!l.length)return`<tr><th scope="row">${t}</th><td class="sb no">لا توجد حصص</td>${'<td class="no">—</td>'.repeat(5)}</tr>`;
+    const many=l.length>1;
+    return l.map((o,i)=>`<tr>${i?'':`<th scope="rowgroup" rowspan="${l.length+many}"${x===show.at(-1)?' class="end"':''}>${t}</th>`}<td class="sb">${esc(o.name)}</td>${cells(o.m)}</tr>`).join('')
+      +(many?`<tr class="gs"><td class="sb">مجموع الصف</td>${cells(total(l))}</tr>`:'');
+  }).join('');
+}
+function make(id,data){
+  const el=document.createElement('tr');el.className='t';
+  const f=(k,c,l,x)=>`<td class="${c}">${x.replace('@',`id="${k}-${id}" data-k="${k}" aria-label="${l}"`)}</td>`;
+  el.innerHTML=f('name','name','اسم المعلمة','<textarea @ rows="1" autocomplete="off"></textarea>')+f('subject','sub','المادة','<textarea @ rows="1" autocomplete="off"></textarea>')+f('grade','gr','الصف',`<div class="pick"><span></span><select @>${opts(grades,'اختاري الصف')}</select></div>`)
+    +months.map((m,i)=>f('m'+(i+1),'m','الشهر '+m,`<div class="pick"><span></span><select @>${nums}</select></div>`)).join('')
+    +'<td><b>0</b></td><td><button class="del" type="button" aria-label="مسح المعلمة">×</button></td>';
+  const r={el,data:{...data},seen:false,busy:0,chain:Promise.resolve(),patch:{},timer:0};
+  rows.set(id,r);fill(r);
+  el.addEventListener('input',e=>{
+    const k=e.target.dataset.k;if(!k)return;
+    if(e.target.tagName==='TEXTAREA'&&/\n/.test(e.target.value))e.target.value=e.target.value.replace(/\s*\n\s*/g,' ');
+    const v=k[0]==='m'?(+e.target.value||0):e.target.value;
+    r.data[k]=v;r.patch[k]=v;paint(r);totals();say('جاري الحفظ…');
+    clearTimeout(r.timer);r.timer=setTimeout(()=>flush(id),e.target.tagName==='SELECT'?0:500);
+  });
+  el.addEventListener('focusout',()=>flush(id));
+  el.querySelector('.del').onclick=()=>remove(id);
+  return r;
+}
+function paint(r){
+  for(const e of r.el.querySelectorAll('select')){
+    const p=e.parentNode;p.firstChild.textContent=e.value||(e.dataset.k==='grade'?'اختاري':'—');p.classList.toggle('nil',!e.value);
+  }
+}
+function fill(r){
+  for(const e of r.el.querySelectorAll('[data-k]')){
+    const v=String(r.data[e.dataset.k]||'');
+    if(e!==document.activeElement&&e.value!==v)e.value=v;
+  }
+  paint(r);
+}
+function send(r,fn){
+  r.busy++;say('جاري الحفظ…');
+  r.chain=r.chain.then(fn).then(()=>{failed=false},()=>{failed=true}).then(()=>{
+    r.busy--;
+    say(failed?'الحفظ ما تمش. مساحة المتصفح مليانة أو الحفظ مقفول.':'محفوظة على الجهاز ده');
+  });
+}
+function flush(id){
+  const r=rows.get(id);if(!r)return;clearTimeout(r.timer);
+  if(!db||!Object.keys(r.patch).length)return;
+  const p=r.patch;r.patch={};
+  send(r,()=>db.doc('teachers/'+id).update(p).catch(e=>{r.patch={...p,...r.patch};throw e}));
+}
+function place(){
+  [...rows.values()].sort((a,b)=>(a.data.at||0)-(b.data.at||0)).forEach((r,i)=>{
+    const c=$('list').children[i];if(c!==r.el)$('list').insertBefore(r.el,c||null);
+  });
+}
+function put(id,data){
+  gone.delete(id);const r=make(id,data);place();totals();
+  send(r,()=>db.doc('teachers/'+id).set({...data}));return r;
+}
+function remove(id){
+  const r=rows.get(id);clearTimeout(r.timer);
+  last={id,data:{...r.data}};gone.add(id);rows.delete(id);r.el.remove();totals();
+  send(r,()=>db.doc('teachers/'+id).delete());
+  $('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{$('toast').hidden=true},7000);
+}
+$('add').onclick=()=>{
+  if(!db)return;
+  const id='t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const d={at:Date.now()};for(const k of keys)d[k]=k[0]==='m'?0:'';
+  const r=put(id,d);r.el.querySelector('textarea').scrollIntoView({block:'center',inline:'nearest'});r.el.querySelector('textarea').focus({preventScroll:true});
+};
+$('undo').onclick=()=>{if(last){const l=last;last=null;put('t'+Date.now().toString(36)+'u',l.data)}$('toast').hidden=true};
+$('add').disabled=$('pdf').disabled=true;summary([]);
+// الصفحات بتترسم صورة عشان الكتابة العربية تطلع مظبوطة في الـPDF
+async function pages(){
+  await Promise.all([400,700].flatMap(w=>['ا','1'].map(c=>document.fonts.load(w+' 30px "Readex Pro"',c)))).catch(()=>{});
+  const W=1654,H=2339,P=90,TW=W-2*P,out=[];let x,y;
+  const font=(b,z)=>{x.font=`${b?700:400} ${z}px "Readex Pro", Tahoma, sans-serif`};
+  const page=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;x=c.getContext('2d');x.direction='rtl';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#fff';x.fillRect(0,0,W,H);out.push(c);y=P};
+  // خانة: الكلام بينزل على سطرين لو طويل، وبيصغر لو لسه مش داخل
+  const cell=(t,r,top,w,h,o={})=>{
+    x.fillStyle=o.bg||'#fff';x.fillRect(r-w,top,w,h);x.strokeStyle='#8f96b3';x.lineWidth=2;x.strokeRect(r-w,top,w,h);
+    let z=o.z||28,L;
+    for(;;z--){font(o.b,z);L=[''];for(const p of String(t).split(' ')){const j=L.at(-1)?L.at(-1)+' '+p:p;if(L.at(-1)&&x.measureText(j).width>w-16)L.push(p);else L[L.length-1]=j}
+      if(z<=13||(L.length*z*1.35<=h-6&&L.every(l=>x.measureText(l).width<=w-12)))break}
+    x.fillStyle=o.fg||'#12162b';L.forEach((l,i)=>x.fillText(l,r-w/2,top+h/2+2+(i-(L.length-1)/2)*z*1.35,w-8));
+  };
+  const row=(vals,ws,h,o)=>{let r=W-P;vals.forEach((v,i)=>{cell(v,r,y,ws[i]*TW,h,{...o,...(i===vals.length-1?{b:1}:{})});r-=ws[i]*TW});y+=h};
+  const HD={bg:'#2340c9',fg:'#fff',b:1,z:25},mm=months.map(m=>'الشهر '+m);
+  const title=(t,z)=>{font(1,z);x.fillStyle='#12162b';x.fillText(t,W/2,y+z/2);y+=z*1.7};
+  const A=[.2,.15,.19,.09,.09,.09,.09,.1],B=[.24,.22,.105,.105,.105,.105,.12];
+  const h1=()=>row(['اسم المعلمة','المادة','الصف',...mm,'المجموع'],A,82,HD),h2=()=>row(['الصف','المادة',...mm,'كل الشهور'],B,82,HD);
+  page();title('حصص المعلمات (إدارة أسماء العزازي)',44);
+  font(0,25);x.fillStyle='#555b75';x.fillText('التاريخ: '+new Date().toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'long',year:'numeric'}),W/2,y+4);y+=50;h1();
+  const list=[...rows.values()].map(r=>r.data).filter(d=>String(d.name||'').trim()||String(d.subject||'').trim()||sum(d)).sort((a,b)=>(a.at||0)-(b.at||0));
+  list.forEach((d,k)=>{if(y+72>H-P){page();h1()}row([d.name||'',d.subject||'',d.grade||'',...[1,2,3,4].map(i=>+d['m'+i]||'—'),sum(d)],A,72,{bg:k%2?'#f3f5ff':'#fff'})});
+  const G=groups(list),rh=58;
+  if(y+60+90+82+rh*4>H-P)page();else y+=60;
+  title('مجموع الحصص لكل صف',36);h2();
+  for(const {t,l} of G){
+    const many=l.length>1,R=l.length?l.map(o=>[o.name,...o.m,o.m.reduce((a,b)=>a+b,0)]):[['لا توجد حصص','—','—','—','—','—']];
+    if(many){const m=total(l);R.push(['مجموع الصف',...m,m.reduce((a,b)=>a+b,0)])}
+    if(y+Math.min(R.length*rh,H-2*P-82)>H-P){page();h2()}
+    for(let i=0;i<R.length;){ // الصف الطويل جدًا بيكمل في صفحة تانية
+      const n=Math.min(R.length-i,Math.floor((H-P-y)/rh));
+      cell(t,W-P,y,B[0]*TW,n*rh,{b:1,z:27});
+      for(const v of R.slice(i,i+n)){let r=W-P-B[0]*TW;const g=many&&v===R.at(-1);v.forEach((c,j)=>{const w=B[j+1]*TW;cell(c,r,y,w,rh,{z:27,b:g||j===5,bg:g?'#e6eaff':'#fff',fg:l.length?'#12162b':'#555b75'});r-=w});y+=rh}
+      i+=n;if(i<R.length){page();h2()}
+    }
+  }
+  out.forEach((c,i)=>{x=c.getContext('2d');font(0,22);x.fillStyle='#555b75';x.fillText(`${i+1} / ${out.length}`,W/2,H-42)});
+  return out;
+}
+async function makePdf(){
+  const cs=await pages(),enc=new TextEncoder(),parts=[],off=[];let len=0;
+  const put=b=>{b=typeof b==='string'?enc.encode(b):b;parts.push(b);len+=b.length},obj=(n,...b)=>{off[n]=len;put(n+' 0 obj\n');b.forEach(put);put('\nendobj\n')};
+  put('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,`<</Type/Pages/Count ${cs.length}/Kids[${cs.map((_,i)=>3+i*3+' 0 R').join(' ')}]>>`);
+  for(let i=0;i<cs.length;i++){const n=3+i*3,j=new Uint8Array(await(await new Promise(r=>cs[i].toBlob(r,'image/jpeg',.92))).arrayBuffer()),q='q 595.28 0 0 841.89 0 0 cm /I Do Q';
+    obj(n,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</I ${n+1} 0 R>>>>/Contents ${n+2} 0 R>>`);
+    obj(n+1,`<</Type/XObject/Subtype/Image/Width ${cs[i].width}/Height ${cs[i].height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${j.length}>>\nstream\n`,j,'\nendstream');
+    obj(n+2,`<</Length ${q.length}>>\nstream\n${q}\nendstream`)}
+  const at=len,N=off.length;put(`xref\n0 ${N}\n0000000000 65535 f \n`+off.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size ${N}/Root 1 0 R>>\nstartxref\n${at}\n%%EOF`);
+  return new Blob(parts,{type:'application/pdf'});
+}
+$('pdf').onclick=async()=>{
+  if(![...rows.values()].some(r=>r.data.name||sum(r.data))){say('ضيفي معلمة واحدة على الأقل الأول.');return}
+  $('pdf').disabled=true;say('بجهّز ملف PDF…');
+  try{await give(await makePdf(),'حصص المعلمات - إدارة أسماء العزازي.pdf');say('ملف PDF اتبعت للتنزيلات')}
+  catch(e){say(e?.code==='declined'?'اتلغى تنزيل الـPDF':'الـPDF ما اتعملش. جربي تاني.')}
+  $('pdf').disabled=false;
+};
+async function give(b,name){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}
+// الحفظ على الجهاز
+const KEY='teacher-sessions';
+function device(){
+  let cb;const read=()=>JSON.parse(localStorage.getItem(KEY)||'{}'),emit=()=>cb?.({docs:Object.entries(read()).map(([id,d])=>({id,data:()=>d}))});
+  const change=async f=>{const a=read();f(a);localStorage.setItem(KEY,JSON.stringify(a));setTimeout(emit)};
+  addEventListener('storage',e=>{if(e.key===KEY)emit()});
+  return{collection:()=>({onSnapshot(ok,bad){cb=ok;try{emit()}catch(e){bad(e)}}}),doc:p=>{const i=p.split('/')[1];return{
+    set:d=>change(a=>{a[i]=d}),update:d=>change(a=>{a[i]={...a[i],...d}}),delete:()=>change(a=>{delete a[i]})}}};
+}
+navigator.storage?.persist?.().catch(()=>{});
+addEventListener('pagehide',()=>{for(const id of rows.keys())flush(id)});
+const wait=setTimeout(()=>{if(!loaded)say('التحميل بياخد وقت. اتأكدي من النت وإنك مسجلة دخول.')},10000);
+(async()=>{
+  db=device();
+  db.collection('teachers').onSnapshot(s=>{
+    if(s.metadata?.fromCache&&!s.docs.length)return;
+    if(!loaded){loaded=true;clearTimeout(wait);$('add').disabled=$('pdf').disabled=false;say('محفوظة على الجهاز ده')}
+    const ids=new Set();
+    for(const d of s.docs){
+      ids.add(d.id);if(gone.has(d.id))continue;
+      let r=rows.get(d.id);
+      if(!r)r=make(d.id,d.data());
+      else if(!r.busy&&!Object.keys(r.patch).length){r.data={...d.data()};fill(r)}
+      r.seen=true;
+    }
+    for(const [id,r] of rows)if(r.seen&&!r.busy&&!ids.has(id)){r.el.remove();rows.delete(id)}
+    place();totals();
+  },()=>{clearTimeout(wait);say('البيانات ما فتحتش. اقفلي الصفحة وافتحيها تاني.')});
+})();
+}
+</script>
+</body></html>
