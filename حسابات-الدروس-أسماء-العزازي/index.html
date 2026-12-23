@@ -39,7 +39,7 @@ tfoot th,#sum tbody th{text-align:right;padding:4px 8px}
 #toast{position:fixed;inset-inline:12px;bottom:16px;margin:auto;max-width:420px;background:#16303a;color:#fff;border-radius:10px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}#toast button{background:none;color:#fff;border-color:#7da0ab}
 @media(max-width:560px){main{padding-inline:8px}col.k{width:13%}col.n{width:31%}col.n2{width:44%}col.s,col.g,.sj{display:none}select.mg{display:block!important}.ms{display:flex!important}col.x{width:26px}thead th{font-size:12px;padding:7px 2px}td input{font-size:16px;padding:0 1px}td.nm input{padding:0 6px 0 2px}td.nm>span{display:none}tfoot th,#sum tbody th{font-size:13px;padding:4px 5px}tfoot td,.r td,.tot td{font-size:14px}.pro td{font-size:15px}.bar button{flex:1}#title{font-size:21px;flex-basis:100%}}
 .bk{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:28px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}.bk span{flex:1 1 260px}</style></head><body><main>
-<div class="bar"><input id="title" aria-label="عنوان الكشف" value="حسابات الدروس (أسماء العزازي)"><button class="main" id="pdf">PDF الحسابات كاملة</button><button id="pdf2">PDF الأسماء والمواد</button><button id="ins">تسطيب البرنامج</button></div>
+<div class="bar"><input id="title" aria-label="عنوان الكشف" value="حسابات الدروس (أسماء العزازي)"><button class="main" id="pdf">PDF الحسابات كاملة</button><button id="pdf2">PDF الاسم والصف والمواد</button><button id="ins">تسطيب البرنامج</button></div>
 <p id="st" role="status">بحمّل البيانات…</p>
 <table id="stu"><colgroup><col class="k"><col class="n"><col class="g"><col class="s"><col><col><col><col><col class="x"></colgroup>
 <thead><tr><th scope="col">الكود</th><th scope="col">اسم الطالب</th><th scope="col" class="sj">الصف</th><th scope="col" class="sj">المواد</th><th scope="col">اشتراك الشهر الأول</th><th scope="col">اشتراك الشهر التاني</th><th scope="col">اشتراك الشهر التالت</th><th scope="col">اشتراك الشهر الرابع</th><th aria-label="حذف"></th></tr></thead>
@@ -136,7 +136,7 @@ const take=d=>{S={title:String(d.title||''),more:(d.more||[]).map(String),rows:d
 /* PDF: الصفحات بتترسم صورة عشان العربي يطلع مظبوط */
 async function pages(only){
   await Promise.all([document.fonts.load('400 30px Cairo','ا'),document.fonts.load('800 30px Cairo','ا'),document.fonts.load('400 30px Cairo','1'),document.fonts.load('800 30px Cairo','1')]).catch(()=>{});
-  const W=1654,H=2339,P=110,R=W-P,TW=W-2*P,rh=62,KC=S.rows.some(r=>r.code&&(has(r))),kw=KC?TW*(only?.11:.08):0,nw=TW*(only?.37:.27)-kw*(only?.5:.6),gw=TW*(only?.19:.13),sw=TW*(only?.44:.2)-kw*(only?.5:.4),cw=(TW-kw-nw-gw-sw)/4,rows=S.rows.filter(r=>only?r.name.trim()||r.subs.length:has(r)),c=calc(),out=[];let x,y,cv;
+  const W=1654,H=2339,P=110,R=W-P,TW=W-2*P,rh=62,KC=!only&&S.rows.some(r=>r.code&&(has(r))),kw=KC?TW*(only?.11:.08):0,nw=TW*(only?.37:.27)-kw*(only?.5:.6),gw=TW*(only?.19:.13),sw=TW*(only?.44:.2)-kw*(only?.5:.4),cw=(TW-kw-nw-gw-sw)/4,rows=S.rows.filter(r=>only?r.name.trim()||r.subs.length:has(r)),c=calc(),out=[];let x,y,cv;
   const F=(w,s)=>x.font=`${w} ${s}px Cairo, Tahoma, sans-serif`;
   const page=()=>{cv=mk('canvas',{width:W,height:H});x=cv.getContext('2d');x.direction='rtl';x.fillStyle='#fff';x.fillRect(0,0,W,H);x.textBaseline='middle';out.push(cv);y=P};
   const fit=(t,w)=>{t=String(t);if(x.measureText(t).width<=w)return t;while(t&&x.measureText(t+'…').width>w)t=t.slice(0,-1);return t+'…'};
@@ -169,7 +169,7 @@ async function exp(only){
   if(only&&!S.rows.some(r=>r.name.trim()||r.subs.length)){$('st').textContent='اكتبي اسم طالب واحد على الأقل الأول.';return}
   if(!only&&document.querySelector('input.bad')){$('st').textContent='في خانة مكتوب فيها حاجة مش رقم (باللون الأحمر). صلحيها الأول.';document.querySelector('input.bad').scrollIntoView({block:'center'});return}
   $('pdf').disabled=$('pdf2').disabled=true;$('st').textContent='بجهّز ملف PDF…';
-  try{const b=await makePdf(only),name=only?'أسماء الطلاب والمواد.pdf':(S.title.replace(/[^\p{L}\p{N} _-]/gu,' ').trim()||'حسابات الدروس')+'.pdf';
+  try{const b=await makePdf(only),name=only?'أسماء الطلاب والصفوف والمواد.pdf':(S.title.replace(/[^\p{L}\p{N} _-]/gu,' ').trim()||'حسابات الدروس')+'.pdf';
     if(dl)await dl.save({filename:name,data:b});else{const a=mk('a',{href:URL.createObjectURL(b),download:name});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}
     $('st').textContent='ملف PDF اتبعت للتنزيلات.'}
   catch(e){$('st').textContent=e?.code==='declined'?'اتلغى تنزيل الـPDF.':'الـPDF ما اتعملش. جربي تاني.'}
