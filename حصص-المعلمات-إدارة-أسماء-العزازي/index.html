@@ -4,7 +4,7 @@
 <title>حصص المعلمات (إدارة أسماء العزازي)</title>
 <meta name="description" content="جدول حصص المعلمات في كل شهر، ومجموع الحصص لكل صف ومادة">
 <meta property="og:title" content="حصص المعلمات (إدارة أسماء العزازي)"><meta property="og:description" content="جدول حصص المعلمات في كل شهر، ومجموع الحصص لكل صف ومادة"><meta property="og:site_name" content="أسماء العزازي"><meta property="og:locale" content="ar_EG">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232340c9'/%3E%3Cpath d='M7 9h18M7 16h18M7 23h18M19 9v14' stroke='%23fff' stroke-width='2.500'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.json"><link rel="icon" type="image/svg+xml" href="icon.svg"><meta name="theme-color" content="#2340c9"><meta name="apple-mobile-web-app-title" content="حصص المعلمات">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#10131f);--ink:light-dark(#12162b,#f1f3fc);--soft:light-dark(#555b75,#aab0ca);--line:light-dark(#8f96b3,#626a8c);--band:light-dark(#2340c9,#1c3092);--act:light-dark(#2340c9,#a9b8ff);--on:light-dark(#fff,#10131f);--sun:#ffd23f}
@@ -32,7 +32,7 @@ h1{font-size:34px;line-height:1.2;margin:0 0 16px}h1 small{font-size:18px;font-w
 main{padding-block:16px 48px}
 .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .add{min-height:48px;padding:8px 22px;border:0;border-radius:10px;background:var(--act);color:var(--on);font-weight:700;cursor:pointer}
-.acts{display:flex;gap:8px;flex-wrap:wrap}#pdf{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 16px;border:2px solid var(--act);border-radius:10px;background:none;color:var(--act);font-weight:700;cursor:pointer}button:disabled{opacity:.55}
+.acts{display:flex;gap:8px;flex-wrap:wrap}#pdf,#ins{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 16px;border:2px solid var(--act);border-radius:10px;background:none;color:var(--act);font-weight:700;cursor:pointer}button:disabled{opacity:.55}
 #state{color:var(--soft);font-size:14px;margin:0}
 #empty{padding:40px 0;text-align:center;color:var(--soft)}
 .tb{margin-top:16px;border:1px solid var(--line);border-radius:10px;overflow:clip}
@@ -59,7 +59,7 @@ h2{font-size:26px;line-height:1.25;margin:44px 0 0}
 #undo{min-height:44px;border:0;background:none;font-weight:700;text-decoration:underline;cursor:pointer}
 </style>
 <main class="in">
-<div class="bar"><div class="acts"><button class="add" id="add" type="button">+ إضافة معلمة</button><button id="pdf" type="button"><svg width="24" height="28" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 1h12l6 6v20H3zM15 1v6h6M12 11v9M8 16.500l4 4 4-4M8 24h8"/></svg>تصدير PDF</button></div><p id="state" role="status">جاري التحميل…</p></div>
+<div class="bar"><div class="acts"><button class="add" id="add" type="button">+ إضافة معلمة</button><button id="pdf" type="button"><svg width="24" height="28" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 1h12l6 6v20H3zM15 1v6h6M12 11v9M8 16.500l4 4 4-4M8 24h8"/></svg>تصدير PDF</button><button id="ins" type="button"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 4H2v14h22V4h-6M8 23h10M13 18v5M13 2v10M9 8.500l4 4 4-4"/></svg><span id="insT">تسطيب على الكمبيوتر</span></button></div><p id="state" role="status">جاري التحميل…</p></div>
 <p id="empty" hidden>لسه مفيش معلمات. اضغطي «إضافة معلمة» وابدئي بأول اسم.</p>
 <div class="tb" id="tw" hidden><table id="tt"><colgroup><col class="c1"><col class="c2"><col class="c3"><col span="4"><col class="c5"><col class="c6"></colgroup><thead><tr><th rowspan="2">اسم المعلمة</th><th rowspan="2">المادة</th><th rowspan="2">الصف</th><th colspan="4">عدد حصص الشهر</th><th rowspan="2" class="tl">المجموع</th><th rowspan="2" aria-label="مسح"></th></tr><tr><th>الأول</th><th>الثاني</th><th>الثالث</th><th>الرابع</th></tr></thead><tbody id="list"></tbody></table></div>
 <h2>مجموع الحصص لكل صف</h2>
@@ -249,6 +249,17 @@ function device(){
   return{collection:()=>({onSnapshot(ok,bad){cb=ok;try{emit()}catch(e){bad(e)}}}),doc:p=>{const i=p.split('/')[1];return{
     set:d=>change(a=>{a[i]=d}),update:d=>change(a=>{a[i]={...a[i],...d}}),delete:()=>change(a=>{delete a[i]})}}};
 }
+// التسطيب كبرنامج
+let ask=null;const ua=navigator.userAgent,ios=/iPhone|iPad/.test(ua),mob=ios||/Android/.test(ua);
+if(mob)$('insT').textContent='تسطيب على الموبايل';
+$('ins').hidden=matchMedia('(display-mode: standalone)').matches||!!navigator.standalone;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});
+addEventListener('appinstalled',()=>{$('ins').hidden=true;say('البرنامج اتسطّب. هتلاقي أيقونته على جهازك.')});
+$('ins').onclick=async()=>{
+  if(ask){const a=ask;ask=null;a.prompt();await a.userChoice.catch(()=>{});return}
+  say(ios?'اضغطي زرار المشاركة (مربع وسهم لفوق)، واختاري «إضافة إلى الشاشة الرئيسية».':mob?'اضغطي ⋮ فوق في Chrome، واختاري «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».':'لو متسطّب قبل كده، افتحيه من أيقونته. لو لأ، افتحي الرابط في Chrome أو Edge، واضغطي علامة التسطيب في آخر خانة العنوان.');
+};
+navigator.serviceWorker?.register('sw.js').catch(()=>{});
 navigator.storage?.persist?.().catch(()=>{});
 addEventListener('pagehide',()=>{for(const id of rows.keys())flush(id)});
 const wait=setTimeout(()=>{if(!loaded)say('التحميل بياخد وقت. اتأكدي من النت وإنك مسجلة دخول.')},10000);
