@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>شهادات أكاديمية بريق</title>
-<meta name="description" content="اختاري شكل الشهادة، واكتبي اسم الطالب واسم المعلمة، وحمّليها">
+<meta name="description" content="اختاري شكل الشهادة، واكتبي اسم الطالب والمادة واسم المعلمة، وحمّليها">
 <meta property="og:title" content="شهادات تقدير أكاديمية بريق"><meta property="og:description" content="10 أشكال لشهادات التقدير: اختاري الشكل، اكتبي الأسماء، وحمّليها"><meta property="og:site_name" content="أكاديمية بريق"><meta property="og:locale" content="ar_EG">
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/svg+xml" href="certificate-icon.svg"><meta name="apple-mobile-web-app-title" content="شهادات بريق"><meta name="theme-color" content="#24346e">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Baloo+Bhaijaan+2:wght@800&family=Cairo:wght@400;600;700;800&family=Lalezar&family=Marhey:wght@700&display=swap">
@@ -54,50 +54,56 @@ form{display:grid;gap:4px}label,.lab{font-weight:700}
 <div id="ed" hidden>
 <div class="top"><div class="in"><button id="back" type="button">كل الأشكال</button><button id="dl" type="button" aria-disabled="true"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2v11M6 9l5 5 5-5M3 19h16"/></svg>تحميل الشهادة</button></div></div>
 <main class="in">
-<div id="cert"><canvas id="cv" role="img" aria-label="معاينة الشهادة"></canvas><button class="spot" id="sN" type="button">اضغطي هنا واكتبي اسم الطالب</button><button class="spot" id="sT" type="button">اسم المعلمة</button></div>
+<div id="cert"><canvas id="cv" role="img" aria-label="معاينة الشهادة"></canvas><button class="spot" id="sN" type="button">اضغطي هنا واكتبي اسم الطالب</button><button class="spot" id="sM" type="button">المادة</button><button class="spot" id="sT" type="button">اسم المعلمة</button></div>
 <div class="fields">
 <div><div class="lab" id="gl">الشهادة لمين؟</div><div id="gen" role="group" aria-labelledby="gl"><button type="button" data-g="m" aria-pressed="false">طالب</button><button type="button" data-g="f" aria-pressed="false">طالبة</button></div></div>
 <form id="fN"><label for="iN" id="lN">اسم الطالب أو الطالبة</label><div class="row"><input id="iN" maxlength="60" autocomplete="off" enterkeyhint="done"><button>إضافة</button></div></form>
+<form id="fM"><label for="iM">اسم المادة (بينزل بعد «في مادة»)</label><div class="row"><input id="iM" maxlength="40" autocomplete="off" enterkeyhint="done"><button>إضافة</button></div></form>
 <form id="fT"><label for="iT">اسم المعلمة (بينزل بخط الإمضاء)</label><div class="row"><input id="iT" maxlength="40" autocomplete="off" enterkeyhint="done"><button>إضافة</button></div></form>
 <p id="msg" role="status"></p>
 </div>
 </main>
 </div>
-<script src="logo.js"></script><script src="designs.js"></script>
+<script src="logo.js"></script><script src="designs.js?v=3"></script>
 <script>
 {
-const $=i=>document.getElementById(i),v={name:'',teacher:'',g:''},say=t=>{$('msg').textContent=t};
+const $=i=>document.getElementById(i),v={name:'',subject:'',teacher:'',g:''},say=t=>{$('msg').textContent=t};
 let cur=-1,queue=Promise.resolve();
-try{v.teacher=localStorage.getItem('cert-teacher')||''}catch{}
+try{v.teacher=localStorage.getItem('cert-teacher')||'';v.subject=localStorage.getItem('cert-subject')||''}catch{}
 $('grid').innerHTML=DESIGNS.map((d,i)=>`<button type="button" data-i="${i}"><canvas></canvas><span><b>${i+1}</b>${d.name}</span></button>`).join('');
 (async()=>{for(const b of $('grid').children)await drawCert(b.firstChild,+b.dataset.i,{name:'',teacher:'',g:''},640).catch(()=>{})})();
 const draw=()=>{const i=cur;queue=queue.then(()=>i===cur&&i>=0?drawCert($('cv'),i,v,1400):0).catch(()=>say('الشهادة ما ظهرتش. حدّثي الصفحة.'));return queue};
+const ruler=document.createElement('canvas').getContext('2d');
 function spots(){
+  if(cur<0)return;
   const d=DESIGNS[cur],cx=d.cx||CX,put=(e,x,y,w,h,full)=>{Object.assign(e.style,{left:x/W*100+'%',top:y/H*100+'%',width:w/W*100+'%',height:h/H*100+'%'});e.classList.toggle('full',full);e.setAttribute('aria-label',full?'تعديل '+e.dataset.n:e.dataset.n);e.textContent=full?'':e.dataset.n};
   const nw=d.n.mw+40;$('sN').dataset.n=v.g==='f'?'اضغطي هنا واكتبي اسم الطالبة':'اضغطي هنا واكتبي اسم الطالب';$('sT').dataset.n='اسم المعلمة';
-  put($('sN'),cx-nw/2,704,nw,146,!!v.name);put($('sT'),cx-d.m.mw/2,d.m.y-88,d.m.mw,116,!!v.teacher);
+  put($('sN'),cx-nw/2,704,nw,146,!!v.name);const q=reason(ruler,d,v.subject);$('sM').dataset.n='المادة';put($('sM'),q.subX-q.subW/2-8,q.y-q.s*1.05,q.subW+16,q.s*1.45,!!v.subject);
+  put($('sT'),cx-d.m.mw/2,d.m.y-88,d.m.mw,116,!!v.teacher);
 }
 function ui(){
   for(const b of $('gen').children)b.setAttribute('aria-pressed',b.dataset.g===v.g);
   $('lN').textContent=v.g==='m'?'اسم الطالب':v.g==='f'?'اسم الطالبة':'اسم الطالب أو الطالبة';
-  $('dl').setAttribute('aria-disabled',!v.name);spots();draw();
+  $('dl').setAttribute('aria-disabled',!v.name);spots();draw().then(spots);
 }
 function route(){
   const m=/^#shape-(\d+)$/.exec(location.hash),i=m?+m[1]-1:-1;cur=DESIGNS[i]?i:-1;
   $('home').hidden=cur>=0;$('ed').hidden=cur<0;
-  if(cur>=0){$('iN').value=v.name;$('iT').value=v.teacher;say('');ui()}
+  if(cur>=0){$('iN').value=v.name;$('iM').value=v.subject;$('iT').value=v.teacher;say('');ui()}
   scrollTo(0,0);
 }
 $('grid').onclick=e=>{const b=e.target.closest('button');if(b)location.hash='shape-'+(+b.dataset.i+1)};
 $('back').onclick=()=>{location.hash='all'};
 $('gen').onclick=e=>{const g=e.target.dataset.g;if(g){v.g=v.g===g?'':g;ui()}};
 const tidy=t=>t.replace(/\s+/g,' ').trim();
-const add=(f,i,k,none,ok)=>{$(f).onsubmit=e=>{e.preventDefault();const t=tidy($(i).value);if(!t){say(none);$(i).focus();return}
-  v[k]=t;if(k==='teacher')try{localStorage.setItem('cert-teacher',t)}catch{}
+const add=(f,i,k,none,ok)=>{$(f).onsubmit=e=>{e.preventDefault();const t=k==='subject'?tidy($(i).value).replace(/^(في )?مادة /,''):tidy($(i).value);if(!t){say(none);$(i).focus();return}
+  v[k]=t;if(k!=='name')try{localStorage.setItem('cert-'+k,t)}catch{}
   $(i).blur();ui();say(ok());scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}};
-add('fN','iN','name','اكتبي الاسم الأول.',()=>v.teacher?'الاسم اتضاف. اضغطي «تحميل الشهادة» من فوق.':'الاسم اتضاف. ناقص اسم المعلمة.');
-add('fT','iT','teacher','اكتبي اسم المعلمة الأول.',()=>v.name?'الإمضاء اتضاف. اضغطي «تحميل الشهادة» من فوق.':'الإمضاء اتضاف. ناقص اسم الطالب.');
-$('sN').onclick=()=>$('iN').focus();$('sT').onclick=()=>$('iT').focus();
+const left=()=>{const m=[!v.name&&'اسم الطالب',!v.subject&&'اسم المادة',!v.teacher&&'اسم المعلمة'].filter(Boolean);return m.length?' ناقص '+m.join(' و')+'.':' اضغطي «تحميل الشهادة» من فوق.'};
+add('fN','iN','name','اكتبي الاسم الأول.',()=>'الاسم اتضاف.'+left());
+add('fM','iM','subject','اكتبي اسم المادة الأول.',()=>'المادة اتضافت.'+left());
+add('fT','iT','teacher','اكتبي اسم المعلمة الأول.',()=>'الإمضاء اتضاف.'+left());
+$('sN').onclick=()=>$('iN').focus();$('sM').onclick=()=>$('iM').focus();$('sT').onclick=()=>$('iT').focus();
 const ua=navigator.userAgent,ios=/iPhone|iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),mob=ios||/Android/.test(ua);
 async function give(b,name){
   if(ios){const f=new File([b],name,{type:'image/png'});if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')throw{code:'declined'}}}}
