@@ -17,6 +17,7 @@ h1{margin:0;font:400 30px/1.2 Lalezar,Cairo,sans-serif}
 main{max-width:760px;margin:auto;padding:20px 16px 60px}
 label{display:block;font-weight:700}
 input,select,textarea{display:block;width:100%;margin-top:4px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:17px}input,select{height:50px}
+.mth{margin-top:14px}
 .cls{margin:20px 0 0;padding:14px;border:2px solid var(--t);border-radius:16px}legend{padding:0 8px;font-weight:800;color:var(--t)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .st{display:grid;gap:8px;margin-top:14px;padding:12px;border-radius:14px;background:#fff;border:1.5px solid var(--line)}
@@ -37,6 +38,7 @@ input,select,textarea{display:block;width:100%;margin-top:4px;padding:8px 12px;b
 <div id="full" role="status"><h2 id="fh">جاري الفتح…</h2><p id="fp"></p></div>
 <form id="f" novalidate autocomplete="off" hidden>
 <label>اسم المعلمة<input id="name" maxlength="60"></label>
+<label class="mth">الشهر<select id="mo"></select></label>
 <div id="ls"></div>
 <button class="b2" id="more" type="button">+ إضافة صف أو مادة تانية</button>
 <button id="go">إرسال التقديرات</button>
@@ -52,6 +54,7 @@ const HOOK='https://hooks.zapier.com/hooks/catch/29806718/nHlE3uI0tnImthsS/';
 const INBOX='/'+encodeURIComponent('حصص-المعلمات-إدارة-أسماء-العزازي')+'/inbox/';
 const LV=['امتياز','جيد جدا','جيد','ضعيف'];
 const CLS=['الأول الابتدائي','الثاني الابتدائي','الثالث الابتدائي','الرابع الابتدائي','الخامس الابتدائي','السادس الابتدائي','الأول الإعدادي','الثاني الإعدادي','الثالث الإعدادي','الأول الثانوي','الثاني الثانوي','الثالث الثانوي'];
+const MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const SUB=c=>c<3?['عربي','رياضيات','انجليزي']:c<9?['عربي','رياضيات','انجليزي','علوم','دراسات']:['عربي','رياضيات','انجليزي','فرنساوي','ألماني','كيمياء','فيزياء','أحياء','دراسات'];
 const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
 const un64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
@@ -85,6 +88,16 @@ function num(){const a=[...$('ls').children];a.forEach((e,i)=>{e.querySelector('
 const read=()=>({n:tidy($('name').value),c:[...$('ls').children].map(e=>({i:e.dataset.i,g:e.querySelector('.g').value===''?-1:+e.querySelector('.g').value,s:e.querySelector('.s').value,l:[...e.querySelectorAll('.st')].map(s=>[tidy(s.querySelector('.nm').value),+s.dataset.v,tidy(s.querySelector('.nt').value)]).filter(s=>s[0]||s[1]>=0||s[2])}))});
 const keep=()=>{try{localStorage.setItem('marks-'+k,JSON.stringify(me))}catch{}};
 const draft=()=>{me={...me,...read()};keep()};
+// كل شهر ليه تقديراته. الشهر الجديد بييجي بنفس الأسماء من غير تقديرات
+const label=()=>{const z=me.sent&&Object.keys(me.sent).length;$('go').textContent=z?'إرسال التعديل':'إرسال التقديرات';return z};
+const show=()=>{$('ls').textContent='';$('mo').value=me.mo>=0?me.mo:'';(me.c?.length?me.c:[{}]).forEach(x=>group(x));draft();return label()};
+$('mo').innerHTML=opts(MON.map((t,i)=>[i,t]),'اختاري الشهر');
+$('mo').onchange=()=>{const x=$('mo').value,k=+x;if(x===''){if(me.mo>=0)$('mo').value=me.mo;return}if(k===me.mo)return;
+  draft();const had=me.mo>=0,z=Object.keys(me.sent||{}).length;me.box||={};let t='';
+  if(me.box[k]||(had&&z)){me.box[me.mo]={c:me.c,sent:me.sent||{}};const o=me.box[k];delete me.box[k];
+    if(o){me.c=o.c;me.sent=o.sent;t='دي تقديرات شهر '+MON[k]+' اللي كتبتيها قبل كده.'}
+    else{me.c=me.c.map(c=>({g:c.g,s:c.s,l:c.l.filter(s=>s[0]).map(s=>[s[0],-1,''])}));me.sent={};t='الأسماء زي ما هي. اختاري تقديرات شهر '+MON[k]+'.'}}
+  me.mo=k;show();say(t)};
 async function shut(){try{const r=await fetch(INBOX+k+'/state.json?t='+Date.now(),{cache:'no-store'});return r.ok&&(await r.json()).open===false}catch{return false}}
 const closed=()=>full('التسجيل اتقفل','لو محتاجة تضيفي أو تعدّلي حاجة، كلمي إدارة أكاديمية بريق.');
 async function seal(o){
@@ -96,11 +109,11 @@ async function seal(o){
 function parts(l){const size=x=>new TextEncoder().encode(JSON.stringify(x)).length,out=[[]];let n=0;for(const s of l){const z=size(s)+1;if(n+z>4800&&out.at(-1).length){out.push([]);n=0}out.at(-1).push(s);n+=z}return out}
 async function post(o){for(let i=0;;i++){try{const r=await fetch(HOOK,{method:'POST',body:new URLSearchParams({k,id:rnd(12),d:await seal(o)})});if(!r.ok)throw 0;return}catch(e){if(i>1)throw e;await new Promise(r=>setTimeout(r,1500*(i+1)))}}}
 $('more').onclick=()=>{group().querySelector('.g').focus()};
-$('f').addEventListener('input',draft);
+$('f').addEventListener('input',e=>{if(e.target.id!=='mo')draft()});
 $('f').onsubmit=async e=>{
   e.preventDefault();draft();
   const bad=(t,el)=>{say(t,1);el.focus();el.scrollIntoView({block:'center'})};
-  if(!me.n)return bad('اكتبي اسمك الأول.',$('name'));
+  if(!me.n)return bad('اكتبي اسمك الأول.',$('name'));if(!(me.mo>=0))return bad('اختاري الشهر.',$('mo'));
   const used=new Set();
   for(const c of $('ls').children){const g=c.querySelector('.g'),s=c.querySelector('.s');if(!g.value)return bad('اختاري الصف.',g);if(!s.value)return bad('اختاري المادة.',s);
     if(used.has(g.value+s.value))return bad('الصف والمادة دول متكررين. اكتبي الطلبة في مكان واحد.',g);used.add(g.value+s.value);
@@ -112,8 +125,8 @@ $('f').onsubmit=async e=>{
     me.t||=rnd(8);me.sent||={};const at=Date.now(),now=new Set(me.c.map(x=>x.i)),jobs=[];
     for(const x of me.c)jobs.push([x,parts(x.l)]);
     for(const [i,o] of Object.entries(me.sent))if(!now.has(i))jobs.push([{i,g:o.g,s:o.s,l:[]},[[]]]);
-    for(const [x,ps] of jobs){for(let p=0;p<ps.length;p++)await post({v:2,t:me.t,n:me.n,i:x.i,g:x.g,s:x.s,at,p,of:ps.length,l:ps[p]});if(x.l.length)me.sent[x.i]={g:x.g,s:x.s};else delete me.sent[x.i];keep()}
-    keep();$('go').textContent='إرسال التعديل';say('التقديرات اتبعتت، شكرًا ليكي. لو عايزة تعدّلي، افتحي نفس الرابط من نفس الجهاز.')
+    for(const [x,ps] of jobs){for(let p=0;p<ps.length;p++)await post({v:2,t:me.t,n:me.n,i:x.i,g:x.g,s:x.s,mo:me.mo,at,p,of:ps.length,l:ps[p]});if(x.l.length)me.sent[x.i]={g:x.g,s:x.s};else delete me.sent[x.i];keep()}
+    keep();$('go').textContent='إرسال التعديل';say('تقديرات شهر '+MON[me.mo]+' اتبعتت، شكرًا ليكي. للتعديل أو لشهر جديد، افتحي نفس الرابط من نفس الجهاز.')
   }catch{say('التقديرات ما اتبعتتش كلها. اتأكدي من النت ودوسي إرسال تاني.',1)}
   finally{$('go').disabled=false}
 };
@@ -133,8 +146,7 @@ async function start(){
   k=hex(new Uint8Array(await sub.digest('SHA-256',pub)).slice(0,8));
   if(await shut()){closed();return}
   try{me=JSON.parse(localStorage.getItem('marks-'+k))}catch{}me||={};
-  $('ls').textContent='';$('name').value=me.n||'';(me.c?.length?me.c:[{}]).forEach(group);
-  if(me.sent&&Object.keys(me.sent).length){$('go').textContent='إرسال التعديل';say('تقديراتك محفوظة هنا. عدّلي اللي عايزاه ودوسي إرسال التعديل.')}
+  $('name').value=me.n||'';if(show())say(me.mo>=0?'دي تقديرات شهر '+MON[me.mo]+'. للتعديل، غيّري ودوسي إرسال التعديل. لشهر جديد، اختاري الشهر من فوق.':'اختاري شهر التقديرات دي، ودوسي إرسال التعديل.')
   $('full').hidden=true;$('f').hidden=false}
 addEventListener('hashchange',()=>location.reload());start();
 }
