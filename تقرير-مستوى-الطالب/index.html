@@ -203,9 +203,13 @@ function build(){
   for(const [id,d] of Object.entries(D.docs))if(d.at<(best[cid(d)]?.at||0))delete D.docs[id];
   // النسخة القديمة من غير شهر بتتشال لما المعلمة تبعت نفس الصف بشهره
   for(const d of Object.values(best))if(d.mo>=0){const c=d.t+d.i+'|-1',o=best[c];if(o&&o.at<d.at){delete D.docs[o.id];delete best[c]}}
-  const m=new Map();for(const d of Object.values(best).sort((a,b)=>a.at-b.at))for(const p of Object.keys(d.parts).sort((a,b)=>a-b))for(const [name,lv,nt] of d.parts[p]){let key=d.g+'|'+norm(name);const raw=key;for(let i=0;D.alias[key]&&i<9;i++)key=D.alias[key];const base=key,mo=d.mo>=0?d.mo:D.old??-1;if(mo>=0)key+='|'+mo;const o=m.get(key)||{key,base,mo,at:0,g:d.g,name,m:{},n:{},raws:new Set()};o.at=Math.max(o.at,d.at);if(raw===base&&spell(name)>=spell(o.name))o.name=name;o.raws.add(raw);o.m[d.s]=lv;if(nt)o.n[d.s]=nt;else delete o.n[d.s];m.set(key,o)}
+  // التقدير اللي اتبعت من غير شهر بينضم لشهر نفس الطالب اللي اختارته أي معلمة (أول شهر وصل)
+  const baseOf=(g,name)=>{let k=g+'|'+norm(name);for(let i=0;D.alias[k]&&i<9;i++)k=D.alias[k];return k},all=Object.values(best).sort((a,b)=>(a.mo>=0)-(b.mo>=0)||a.at-b.at),first={};
+  for(const d of all)if(d.mo>=0)for(const l of Object.values(d.parts))for(const [name] of l)first[baseOf(d.g,name)]??=d.mo;
+  const m=new Map();for(const d of all)for(const p of Object.keys(d.parts).sort((a,b)=>a-b))for(const [name,lv,nt] of d.parts[p]){const raw=d.g+'|'+norm(name),base=baseOf(d.g,name),mo=d.mo>=0?d.mo:first[base]??D.old??-1;let key=base;if(mo>=0)key+='|'+mo;const o=m.get(key)||{key,base,mo,at:0,g:d.g,name,m:{},n:{},raws:new Set()};o.at=Math.max(o.at,d.at);if(raw===base&&spell(name)>=spell(o.name))o.name=name;o.raws.add(raw);o.m[d.s]=lv;if(nt)o.n[d.s]=nt;else delete o.n[d.s];m.set(key,o)}
   list=[...m.values()].sort((a,b)=>a.g-b.g||a.name.localeCompare(b.name,'ar')||b.at-a.at);
-  for(const o of list)if(o.key!==o.base&&!list.some(x=>x.key===o.base)){if(D.own[o.base]&&!D.own[o.key]){D.own[o.key]=D.own[o.base];delete D.own[o.key].mo;delete D.own[o.base]}if(v.src===o.base)v.src=o.key}}
+  for(const o of list)if(o.key!==o.base&&!list.some(x=>x.key===o.base)){if(D.own[o.base]&&!D.own[o.key]){D.own[o.key]=D.own[o.base];delete D.own[o.key].mo;delete D.own[o.base]}if(v.src===o.base)v.src=o.key}
+  if(v.src&&!list.some(o=>o.key===v.src)){const b=v.src.split('|').slice(0,2).join('|'),a=single(list.filter(o=>o.base===b))[0];if(a)v.src=a.key}}
 // كل طالب مرة واحدة، بآخر شهر وصل
 const single=a=>{const m=new Map();for(const o of a){const p=m.get(o.base);if(!p||o.at>p.at)m.set(o.base,o)}return[...m.values()]};
 const spell=t=>(t.match(/[أإآةي]/g)||[]).length;
@@ -276,7 +280,7 @@ let sureK=0;$('kP').onclick=async()=>{const a=$('kI').value.trim().split('.');if
     try{const r=await fetch(INBOX+K.k+'/state.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=JSON.parse(new TextDecoder().decode(un64((await r.json()).content.replace(/\s/g,''))));K.open=j.open!==false;put('level-key',K)}}catch{}
     note=await sync()||'الجهاز ده بقى شغال على نفس الكود.'})};
 let sureN=0;$('tN').onclick=()=>{if(!sureN){sureN=setTimeout(()=>{sureN=0;$('tN').textContent='بدء تقييم جديد'},5000);$('tN').textContent='هيمسح التقديرات اللي وصلت. دوسي تاني للتأكيد';return}clearTimeout(sureN);sureN=0;$('tN').textContent='بدء تقييم جديد';D={mv:1,seen:D.seen,docs:{},alias:D.alias,own:{},since:Date.now()};v.src='';build();keep();save();note='التقديرات القديمة اتشالت. لما المعلمات يعدّلوا ويبعتوا، الجديدة هتوصل.';draws()};
-build();v.mo=list.find(o=>o.key===v.src)?.mo??-1;draws();setTimeout(quiet,600);setInterval(()=>{if(!document.hidden)quiet()},180000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>60000)quiet()});
+build();v.mo=-1;if(list.some(o=>o.key===v.src))open(v.src);else draws();setTimeout(quiet,600);setInterval(()=>{if(!document.hidden)quiet()},180000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>60000)quiet()});
 }
 // ---------- التسطيب ----------
 let ask=null;const how=t=>{$('how').textContent=t;$('how').hidden=false},on=matchMedia('(display-mode: standalone)').matches||!!navigator.standalone;
