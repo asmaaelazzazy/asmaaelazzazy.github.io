@@ -117,9 +117,19 @@ $('f').onsubmit=async e=>{
   }catch{say('التقديرات ما اتبعتتش كلها. اتأكدي من النت ودوسي إرسال تاني.',1)}
   finally{$('go').disabled=false}
 };
+// مفتاح الرابط ممكن ييجي مختصر (44 حرف) أو كامل (87 حرف)، حتى لو اتلزق وراه كلام
+function full65(u){if(u.length===65)return u;if(u.length!==33||(u[0]!==2&&u[0]!==3))throw 0;
+  const P=2n**256n-2n**224n+2n**192n+2n**96n-1n,B=0x5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604bn,m=a=>((a%P)+P)%P,x=BigInt('0x'+hex(u.slice(1)));
+  let b=m(x*x*x-3n*x+B),e=(P+1n)/4n,y=1n;for(;e;e>>=1n){if(e&1n)y=y*b%P;b=b*b%P}if((y&1n)!==BigInt(u[0]&1))y=P-y;
+  return Uint8Array.from([4,...u.slice(1),...y.toString(16).padStart(64,'0').match(/../g).map(h=>parseInt(h,16))])}
+async function find(){
+  let h=location.href;try{h=decodeURIComponent(h)}catch{}h=h.slice(h.indexOf('github.io')+1);
+  const a=[...h.matchAll(/[?#&]t=([\w-]{44})/g),...h.matchAll(/#([\w-]{87})/g),...h.matchAll(/(B[\w-]{86})/g)].map(m=>m[1]);try{a.push(localStorage.getItem('marks-last')||'')}catch{}
+  for(const t of a)try{const p=full65(un64(t));if(p.length!==65)continue;await sub.importKey('raw',p,{name:'ECDH',namedCurve:'P-256'},false,[]);try{localStorage.setItem('marks-last',t)}catch{}return p}catch{}
+  return null}
 async function start(){
-  try{pub=un64(location.hash.slice(1));if(pub.length!==65)throw 0;await sub.importKey('raw',pub,{name:'ECDH',namedCurve:'P-256'},false,[])}
-  catch{full('الرابط ناقص','اطلبي من إدارة الأكاديمية تبعت لك الرابط تاني، وافتحيه زي ما هو.');return}
+  pub=await find();
+  if(!pub){full('الرابط ناقص','الرابط اتقص وهو بيتنسخ. افتحي الأداة، ودوسي «نسخ رابط المعلمات» أو «إرسال واتساب»، وافتحي الرابط زي ما وصل. لو إنتِ معلمة، اطلبي الرابط تاني من إدارة الأكاديمية.');return}
   k=hex(new Uint8Array(await sub.digest('SHA-256',pub)).slice(0,8));
   if(await shut()){closed();return}
   try{me=JSON.parse(localStorage.getItem('marks-'+k))}catch{}me||={};
