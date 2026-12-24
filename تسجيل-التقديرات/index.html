@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تسجيل تقديرات الطلبة - أكاديمية بريق</title>
+<meta name="description" content="اختاري الصف والمادة، واكتبي أسماء الطلبة وتقدير كل واحد">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="تسجيل تقديرات الطلبة"><meta property="og:description" content="اختاري الصف والمادة، واكتبي أسماء الطلبة وتقدير كل واحد"><meta property="og:site_name" content="أكاديمية بريق"><meta property="og:locale" content="ar_EG"><meta name="theme-color" content="#1F7F86">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&family=Lalezar&display=swap">
+<style>
+:root{color-scheme:light;--o:#E2592A;--t:#1F7F86;--n:#17333B;--c:#fdf8ec;--line:#b9c9c6}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--c);color:var(--n);font:400 16px/1.6 Cairo,Tahoma,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+header{background:var(--t);color:#fff}header div{display:flex;align-items:center;gap:14px;max-width:760px;margin:auto;padding:14px 16px}
+#lg{flex:none;width:96px;height:76px;padding:5px;border-radius:12px;background:#fff;border:3px solid var(--o)}
+h1{margin:0;font:400 30px/1.2 Lalezar,Cairo,sans-serif}
+main{max-width:760px;margin:auto;padding:20px 16px 60px}
+label{display:block;font-weight:700}
+input,select,textarea{display:block;width:100%;margin-top:4px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:17px}input,select{height:50px}
+.cls{margin:20px 0 0;padding:14px;border:2px solid var(--t);border-radius:16px}legend{padding:0 8px;font-weight:800;color:var(--t)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.st{display:grid;gap:8px;margin-top:14px;padding:12px;border-radius:14px;background:#fff;border:1.5px solid var(--line)}
+.top{display:flex;gap:8px;align-items:center}.top b{flex:none;width:26px;text-align:center;color:var(--t)}.top input{margin:0}
+.del{flex:none;width:44px;height:44px;border:0;border-radius:12px;background:none;font-size:24px;line-height:1;color:#8a3a1f}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.seg button{min-height:46px;padding:2px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-weight:700;font-size:14px}
+.seg [aria-pressed=true]{background:var(--t);border-color:var(--t);color:#fff}.seg [data-v="1"][aria-pressed=true]{background:var(--n);border-color:var(--n)}.seg [data-v="2"][aria-pressed=true],.seg [data-v="3"][aria-pressed=true]{background:var(--o);border-color:var(--o)}
+.st .nt{height:44px;margin:0;font-size:15px}
+.b2{min-height:48px;padding:4px 16px;border:2px solid var(--t);border-radius:12px;background:none;color:var(--t);font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.acts .b2{flex:1 1 150px}.rm{border-color:transparent;color:#8a3a1f;text-decoration:underline}
+#more{width:100%;margin-top:16px}#go{width:100%;min-height:58px;margin-top:16px;border:0;border-radius:14px;background:var(--o);color:#fff;font-size:20px;font-weight:800}button:disabled{opacity:.55}
+#msg{min-height:26px;margin:12px 0 0;font-weight:700}#msg.bad{color:#b3340f}
+#full{padding:48px 0;text-align:center}#full h2{margin:0 0 8px;font-size:26px}
+.pst{margin-top:12px}.pst textarea{min-height:130px}
+</style></head><body>
+<header><div><img id="lg" alt="لوجو أكاديمية بريق"><h1>تسجيل تقديرات الطلبة</h1></div></header>
+<main>
+<div id="full" role="status"><h2 id="fh">جاري الفتح…</h2><p id="fp"></p></div>
+<form id="f" novalidate autocomplete="off" hidden>
+<label>اسم المعلمة<input id="name" maxlength="60"></label>
+<div id="ls"></div>
+<button class="b2" id="more" type="button">+ إضافة صف أو مادة تانية</button>
+<button id="go">إرسال التقديرات</button>
+<p id="msg" role="status"></p>
+</form>
+</main>
+<script src="../%D8%AA%D9%82%D8%B1%D9%8A%D8%B1-%D9%85%D8%B3%D8%AA%D9%88%D9%89-%D8%A7%D9%84%D8%B7%D8%A7%D9%84%D8%A8/logo.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),sub=crypto.subtle;
+$('lg').src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1188 912" fill-rule="evenodd"><path d="${LOGO.s}" fill="#f6cabc"/><path d="${LOGO.a}" fill="#E2592A"/><path d="${LOGO.m}" fill="#1F7F86"/><path d="${LOGO.l}" fill="#9ac6c9"/></svg>`);
+const HOOK='https://hooks.zapier.com/hooks/catch/29806718/nHlE3uI0tnImthsS/';
+const INBOX='/'+encodeURIComponent('حصص-المعلمات-إدارة-أسماء-العزازي')+'/inbox/';
+const LV=['امتياز','جيد جدا','جيد','ضعيف'];
+const CLS=['الأول الابتدائي','الثاني الابتدائي','الثالث الابتدائي','الرابع الابتدائي','الخامس الابتدائي','السادس الابتدائي','الأول الإعدادي','الثاني الإعدادي','الثالث الإعدادي','الأول الثانوي','الثاني الثانوي','الثالث الثانوي'];
+const SUB=c=>c<3?['عربي','رياضيات','انجليزي']:c<9?['عربي','رياضيات','انجليزي','علوم','دراسات']:['عربي','رياضيات','انجليزي','فرنساوي','ألماني','كيمياء','فيزياء','أحياء','دراسات'];
+const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
+const un64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const hex=u=>[...u].map(b=>b.toString(16).padStart(2,'0')).join(''),rnd=n=>hex(crypto.getRandomValues(new Uint8Array(n))),tidy=t=>t.replace(/\s+/g,' ').trim();
+const same=t=>tidy(t).replace(/[\u064B-\u065F\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s/g,'');
+let pub,k,me;
+const full=(h,p)=>{$('f').hidden=true;$('full').hidden=false;$('fh').textContent=h;$('fp').textContent=p};
+const say=(t,bad)=>{$('msg').textContent=t;$('msg').className=bad?'bad':''};
+const opts=(a,first)=>`<option value="">${first}</option>`+a.map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
+function student(box,x=['',-1,'']){
+  const e=document.createElement('div');e.className='st';e.dataset.v=x[1];
+  e.innerHTML=`<div class="top"><b></b><input class="nm" maxlength="60" aria-label="اسم الطالب" placeholder="اسم الطالب"><button class="del" type="button" aria-label="مسح الطالب">×</button></div><div class="seg" role="group" aria-label="التقدير">${LV.map((l,i)=>`<button type="button" data-v="${i}" aria-pressed="${x[1]===i}">${l}</button>`).join('')}</div><input class="nt" maxlength="120" aria-label="ملاحظة" placeholder="ملاحظة (اختياري)">`;
+  e.querySelector('.nm').value=x[0];e.querySelector('.nt').value=x[2]||'';
+  e.querySelector('.del').onclick=()=>{e.remove();if(!box.children.length)student(box);count(box)};
+  e.querySelector('.seg').onclick=q=>{const b=q.target.closest('button');if(!b)return;e.dataset.v=e.dataset.v===b.dataset.v?-1:b.dataset.v;for(const c of b.parentNode.children)c.setAttribute('aria-pressed',String(c.dataset.v===e.dataset.v));draft()};
+  box.append(e);count(box);return e}
+const count=box=>[...box.children].forEach((e,i)=>{e.querySelector('b').textContent=i+1});
+function group(x={}){
+  const e=document.createElement('fieldset');e.className='cls';e.dataset.i=x.i||rnd(5);
+  e.innerHTML=`<legend></legend><div class="two"><label>الصف<select class="g">${opts(CLS.map((c,i)=>[i,c]),'اختاري الصف')}</select></label><label>المادة<select class="s"></select></label></div><div class="sts"></div><div class="acts"><button class="b2 add" type="button">+ إضافة طالب</button><button class="b2 many" type="button">لصق أسماء كتير</button></div><div class="pst" hidden><label>كل اسم في سطر<textarea></textarea></label><div class="acts"><button class="b2 put" type="button">إضافة الأسماء</button></div></div><button class="b2 rm" type="button">مسح الصف ده كله</button>`;
+  const q=c=>e.querySelector(c),box=q('.sts'),subs=()=>{const o=q('.s').value,g=q('.g').value;q('.s').innerHTML=opts((g===''?SUB(4):SUB(+g)).map(t=>[t,t]),'اختاري المادة');q('.s').value=o;if(q('.s').selectedIndex<0)q('.s').value=''};
+  subs();if(x.g>=0){q('.g').value=x.g;subs();q('.s').value=x.s||''}
+  (x.l?.length?x.l:[undefined]).forEach(y=>student(box,y));
+  q('.g').onchange=()=>{subs();draft()};
+  q('.add').onclick=()=>{if(box.children.length<80)student(box).querySelector('.nm').focus()};
+  q('.many').onclick=()=>{q('.pst').hidden=!q('.pst').hidden;if(!q('.pst').hidden)q('textarea').focus()};
+  q('.put').onclick=()=>{const a=q('textarea').value.split('\n').map(t=>tidy(t.replace(/^\s*[\d٠-٩]+\s*[-.)،:]?\s*/,'')).slice(0,60)).filter(Boolean),has=new Set([...box.querySelectorAll('.nm')].map(n=>same(n.value)));for(const t of a)if(!has.has(same(t))&&box.children.length<80){has.add(same(t));const free=[...box.children].find(s=>!s.querySelector('.nm').value&&s.dataset.v==='-1');if(free)free.querySelector('.nm').value=t;else student(box,[t,-1,''])}q('textarea').value='';q('.pst').hidden=true;draft()};
+  let sure=0;q('.rm').onclick=()=>{if(!sure){sure=1;q('.rm').textContent='دوسي تاني للتأكيد';setTimeout(()=>{sure=0;q('.rm').textContent='مسح الصف ده كله'},4000);return}e.remove();num();draft()};
+  $('ls').append(e);num();return e}
+function num(){const a=[...$('ls').children];a.forEach((e,i)=>{e.querySelector('legend').textContent=a.length>1?'الصف رقم '+(i+1):'الصف والمادة';e.querySelector('.rm').hidden=a.length<2});$('more').disabled=a.length>=15}
+const read=()=>({n:tidy($('name').value),c:[...$('ls').children].map(e=>({i:e.dataset.i,g:e.querySelector('.g').value===''?-1:+e.querySelector('.g').value,s:e.querySelector('.s').value,l:[...e.querySelectorAll('.st')].map(s=>[tidy(s.querySelector('.nm').value),+s.dataset.v,tidy(s.querySelector('.nt').value)]).filter(s=>s[0]||s[1]>=0||s[2])}))});
+const keep=()=>{try{localStorage.setItem('marks-'+k,JSON.stringify(me))}catch{}};
+const draft=()=>{me={...me,...read()};keep()};
+async function shut(){try{const r=await fetch(INBOX+k+'/state.json?t='+Date.now(),{cache:'no-store'});return r.ok&&(await r.json()).open===false}catch{return false}}
+const closed=()=>full('التسجيل اتقفل','لو محتاجة تضيفي أو تعدّلي حاجة، كلمي إدارة أكاديمية بريق.');
+async function seal(o){
+  const EC={name:'ECDH',namedCurve:'P-256'},peer=await sub.importKey('raw',pub,EC,false,[]),p=await sub.generateKey(EC,true,['deriveBits']);
+  const bits=await sub.deriveBits({name:'ECDH',public:peer},p.privateKey,256),key=await sub.importKey('raw',await sub.digest('SHA-256',bits),'AES-GCM',false,['encrypt']),iv=crypto.getRandomValues(new Uint8Array(12));
+  const a=[await sub.exportKey('raw',p.publicKey),iv,await sub.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(o)))].map(x=>new Uint8Array(x)),u=new Uint8Array(a.reduce((n,x)=>n+x.length,0));
+  let i=0;for(const x of a){u.set(x,i);i+=x.length}return b64(u)}
+// كل رسالة ليها حجم أقصى، فالصف الكبير بيتقسم أجزاء
+function parts(l){const size=x=>new TextEncoder().encode(JSON.stringify(x)).length,out=[[]];let n=0;for(const s of l){const z=size(s)+1;if(n+z>4800&&out.at(-1).length){out.push([]);n=0}out.at(-1).push(s);n+=z}return out}
+async function post(o){for(let i=0;;i++){try{const r=await fetch(HOOK,{method:'POST',body:new URLSearchParams({k,id:rnd(12),d:await seal(o)})});if(!r.ok)throw 0;return}catch(e){if(i>1)throw e;await new Promise(r=>setTimeout(r,1500*(i+1)))}}}
+$('more').onclick=()=>{group().querySelector('.g').focus()};
+$('f').addEventListener('input',draft);
+$('f').onsubmit=async e=>{
+  e.preventDefault();draft();
+  const bad=(t,el)=>{say(t,1);el.focus();el.scrollIntoView({block:'center'})};
+  if(!me.n)return bad('اكتبي اسمك الأول.',$('name'));
+  const used=new Set();
+  for(const c of $('ls').children){const g=c.querySelector('.g'),s=c.querySelector('.s');if(!g.value)return bad('اختاري الصف.',g);if(!s.value)return bad('اختاري المادة.',s);
+    if(used.has(g.value+s.value))return bad('الصف والمادة دول متكررين. اكتبي الطلبة في مكان واحد.',g);used.add(g.value+s.value);
+    const seen=new Set();let any=0;for(const q of c.querySelectorAll('.st')){const n=q.querySelector('.nm'),t=tidy(n.value),v=+q.dataset.v;if(!t&&v<0&&!q.querySelector('.nt').value.trim())continue;if(!t)return bad('اكتبي اسم الطالب.',n);if(v<0)return bad('اختاري تقدير '+t+'.',q.querySelector('.seg button'));if(seen.has(same(t)))return bad('اسم '+t+' مكتوب مرتين.',n);seen.add(same(t));any=1}
+    if(!any)return bad('اكتبي طالب واحد على الأقل.',c.querySelector('.nm'))}
+  $('go').disabled=true;say('جاري الإرسال…');
+  try{
+    if(await shut()){closed();return}
+    me.t||=rnd(8);me.sent||={};const at=Date.now(),now=new Set(me.c.map(x=>x.i)),jobs=[];
+    for(const x of me.c)jobs.push([x,parts(x.l)]);
+    for(const [i,o] of Object.entries(me.sent))if(!now.has(i))jobs.push([{i,g:o.g,s:o.s,l:[]},[[]]]);
+    for(const [x,ps] of jobs){for(let p=0;p<ps.length;p++)await post({v:2,t:me.t,n:me.n,i:x.i,g:x.g,s:x.s,at,p,of:ps.length,l:ps[p]});if(x.l.length)me.sent[x.i]={g:x.g,s:x.s};else delete me.sent[x.i];keep()}
+    keep();$('go').textContent='إرسال التعديل';say('التقديرات اتبعتت، شكرًا ليكي. لو عايزة تعدّلي، افتحي نفس الرابط من نفس الجهاز.')
+  }catch{say('التقديرات ما اتبعتتش كلها. اتأكدي من النت ودوسي إرسال تاني.',1)}
+  finally{$('go').disabled=false}
+};
+async function start(){
+  try{pub=un64(location.hash.slice(1));if(pub.length!==65)throw 0;await sub.importKey('raw',pub,{name:'ECDH',namedCurve:'P-256'},false,[])}
+  catch{full('الرابط ناقص','اطلبي من إدارة الأكاديمية تبعت لك الرابط تاني، وافتحيه زي ما هو.');return}
+  k=hex(new Uint8Array(await sub.digest('SHA-256',pub)).slice(0,8));
+  if(await shut()){closed();return}
+  try{me=JSON.parse(localStorage.getItem('marks-'+k))}catch{}me||={};
+  $('ls').textContent='';$('name').value=me.n||'';(me.c?.length?me.c:[{}]).forEach(group);
+  if(me.sent&&Object.keys(me.sent).length){$('go').textContent='إرسال التعديل';say('تقديراتك محفوظة هنا. عدّلي اللي عايزاه ودوسي إرسال التعديل.')}
+  $('full').hidden=true;$('f').hidden=false}
+addEventListener('hashchange',()=>location.reload());start();
+}
+</script></body></html>
