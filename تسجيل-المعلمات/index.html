@@ -16,7 +16,7 @@ h1{font-size:32px;line-height:1.2;margin-block:0 4px}header p{margin-block:0}
 main{padding:20px 16px 48px}label{display:block;font-size:14px;color:var(--soft)}
 input,select{display:block;width:100%;height:48px;margin-top:4px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:16px}
 fieldset{margin:18px 0 0;padding:14px;border:1px solid var(--line);border-radius:10px}legend{padding:0 6px;font-weight:700}
-.two,.four{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px}.four{grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px}.four select{padding:0 4px;text-align:center}
+.two,.four{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px}.four{grid-template-columns:repeat(5,1fr);gap:6px;margin-top:4px}.four select{padding:0 2px;text-align:center}
 .q{margin:14px 0 0;font-size:14px;font-weight:500}
 .x{min-height:44px;margin-top:6px;padding:0;border:0;background:none;color:var(--soft);text-decoration:underline;cursor:pointer}
 #more{width:100%;min-height:48px;margin-top:14px;border:2px solid var(--act);border-radius:10px;background:none;color:var(--act);font-weight:700;cursor:pointer}
@@ -51,7 +51,7 @@ const opts=(a,first)=>`<option value="">${first}</option>`+a.map(x=>`<option>${x
 const nums=opts([1,2,3,4,5,6,7,8,9,10],'—');
 function line(x={}){
   const e=document.createElement('fieldset');e.dataset.i=x.i||rnd(5);
-  e.innerHTML=`<legend></legend><div class="two"><label>المادة<input class="s" maxlength="60" autocomplete="off"></label><label>الصف<select class="g">${opts(grades,'اختاري الصف')}</select></label></div><p class="q">عدد حصص الشهر</p><div class="four">${['الأول','الثاني','الثالث','الرابع'].map(m=>`<label>${m}<select class="m">${nums}</select></label>`).join('')}</div><button class="x" type="button">مسح الصف ده</button>`;
+  e.innerHTML=`<legend></legend><div class="two"><label>المادة<input class="s" maxlength="60" autocomplete="off"></label><label>الصف<select class="g">${opts(grades,'اختاري الصف')}</select></label></div><p class="q">عدد حصص الشهر</p><div class="four">${['الأول','الثاني','الثالث','الرابع','الخامس'].map(m=>`<label>${m}<select class="m">${nums}</select></label>`).join('')}</div><button class="x" type="button">مسح الصف ده</button>`;
   e.querySelector('.s').value=x.s||'';e.querySelector('.g').value=x.g||'';e.querySelectorAll('.m').forEach((q,i)=>{q.value=x.m?.[i]||''});
   e.querySelector('.x').onclick=()=>{e.remove();num()};
   $('ls').append(e);num();return e;
