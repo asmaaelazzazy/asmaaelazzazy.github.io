@@ -20,19 +20,19 @@ button,input,select{font:inherit;color:inherit}
 <style>
 header{background:var(--band);color:#fff;padding-block:24px 20px}
 h1{font-size:34px;line-height:1.2;margin:0 0 16px}h1 small{font-size:18px;font-weight:500;white-space:nowrap}
-.sum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0}
+.sum{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:0}@media(max-width:600px){.sum{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 6px}}
 .sum div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
 .sum dt{font-size:13px}.sum dd{margin:0;font-size:28px;font-weight:700;line-height:1.2}
 .sum div:last-child dd{color:var(--sun)}
 </style>
 <header><div class="in"><h1>حصص المعلمات <small>(إدارة أسماء العزازي)</small></h1>
-<dl class="sum"><div><dt>الشهر الأول</dt><dd id="t1">0</dd></div><div><dt>الشهر الثاني</dt><dd id="t2">0</dd></div><div><dt>الشهر الثالث</dt><dd id="t3">0</dd></div><div><dt>الشهر الرابع</dt><dd id="t4">0</dd></div><div><dt>المجموع</dt><dd id="t0">0</dd></div></dl>
+<dl class="sum"><div><dt>الشهر الأول</dt><dd id="t1">0</dd></div><div><dt>الشهر الثاني</dt><dd id="t2">0</dd></div><div><dt>الشهر الثالث</dt><dd id="t3">0</dd></div><div><dt>الشهر الرابع</dt><dd id="t4">0</dd></div><div><dt>الشهر الخامس</dt><dd id="t5">0</dd></div><div><dt>المجموع</dt><dd id="t0">0</dd></div></dl>
 </div></header>
 <style>
 main{padding-block:16px 48px}
 .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .add{min-height:48px;padding:8px 22px;border:0;border-radius:10px;background:var(--act);color:var(--on);font-weight:700;cursor:pointer}
-.acts{display:flex;gap:8px;flex-wrap:wrap}#pdf,#ins{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 16px;border:2px solid var(--act);border-radius:10px;background:none;color:var(--act);font-weight:700;cursor:pointer}button:disabled{opacity:.55}
+.acts{display:flex;gap:8px;flex-wrap:wrap}#pdf,#ins,#insD{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 16px;border:2px solid var(--act);border-radius:10px;background:none;color:var(--act);font-weight:700;cursor:pointer}button:disabled{opacity:.55}
 #reg{margin-top:16px;padding:14px;border:2px solid var(--line);border-radius:10px}#reg h2{margin:0;font-size:20px}#reg p{margin:4px 0 12px;color:var(--soft);font-size:14px}
 #reg .acts>*{display:flex;align-items:center;min-height:46px;padding:6px 16px;border:2px solid var(--act);border-radius:10px;background:none;color:var(--act);font-weight:700;text-decoration:none;cursor:pointer}
 #reg #stop{border-color:var(--ink);color:var(--ink)}#reg.shut{background:light-dark(#eceef6,#1c2136)}#reg .acts>[hidden]{display:none}
@@ -52,9 +52,9 @@ thead th{background:var(--band);color:#fff;font-size:14px;font-weight:500;paddin
 .pick.nil{color:var(--soft)}
 #tt b{font-size:18px}
 .del{width:100%;height:56px;padding:0;border:0;background:none;color:var(--soft);font-size:22px;cursor:pointer}
-.c1{width:20%}.c2{width:15%}.c3{width:18%}.c5{width:9%}.c6{width:6%}.k1{width:23%}.k2{width:21%}.k4{width:13%}
+.c1{width:18%}.c2{width:14%}.c3{width:17%}.c5{width:9%}.c6{width:5%}.k1{width:22%}.k2{width:19%}.k4{width:12%}.n{display:none}
 @media(max-width:700px){main.in{padding-inline:8px}thead th{font-size:11px;padding:6px 1px}#tt tbody{font-size:13px}#tt textarea{padding:10px 2px;line-height:18px}#tt textarea:focus{font-size:16px}#tt .m{font-size:16px}#tt b{font-size:15px}
-.c1{width:18.5%}.c2{width:15%}.c3{width:16%}.c5{width:11%}.c6{width:5.5%}#tt .tl{font-size:10px;white-space:nowrap}#gt{font-size:13px}}
+.c1{width:17%}.c2{width:15%}.c3{width:16%}.c5{width:11%}.c6{width:5.5%}.w{display:none}.n{display:inline;font-size:13px}#tt .tl{font-size:10px;white-space:nowrap}#gt{font-size:13px}}
 h2{font-size:26px;line-height:1.25;margin:44px 0 0}
 #gt td,#gt tbody th{padding:9px 4px}#gt tbody th{font-weight:700}#gt .all{font-weight:700}
 #gt .gs td{background:light-dark(#e6eaff,#222b56);font-weight:700}#gt .no{color:var(--soft)}
@@ -62,30 +62,30 @@ h2{font-size:26px;line-height:1.25;margin:44px 0 0}
 #undo{min-height:44px;border:0;background:none;font-weight:700;text-decoration:underline;cursor:pointer}
 </style>
 <main class="in">
-<div class="bar"><div class="acts"><button class="add" id="add" type="button">+ إضافة معلمة</button><button id="pdf" type="button"><svg width="24" height="28" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 1h12l6 6v20H3zM15 1v6h6M12 11v9M8 16.500l4 4 4-4M8 24h8"/></svg>تصدير PDF</button><button id="ins" type="button"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 4H2v14h22V4h-6M8 23h10M13 18v5M13 2v10M9 8.500l4 4 4-4"/></svg><span id="insT">تسطيب على الكمبيوتر</span></button></div><p id="state" role="status">جاري التحميل…</p></div>
+<div class="bar"><div class="acts"><button class="add" id="add" type="button">+ إضافة معلمة</button><button id="pdf" type="button"><svg width="24" height="28" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 1h12l6 6v20H3zM15 1v6h6M12 11v9M8 16.500l4 4 4-4M8 24h8"/></svg>تصدير PDF</button><button id="ins" type="button"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 4H2v14h22V4h-6M8 23h10M13 18v5M13 2v10M9 8.500l4 4 4-4"/></svg><span id="insT">تسطيب على الكمبيوتر</span></button><button id="insD" type="button" hidden>تسطيب على الكمبيوتر</button></div><p id="state" role="status">جاري التحميل…</p></div>
 <section id="reg"><h2 id="regH">تسجيل المعلمات</h2><p id="regP" role="status"></p>
 <div class="acts"><button id="link" type="button">نسخ رابط التسجيل</button><a id="wa" target="_blank" rel="noopener" href="#" hidden>إرسال على واتساب</a><button id="stop" type="button" hidden>إيقاف التسجيل</button></div></section>
 <p id="empty" hidden>لسه مفيش معلمات. اضغطي «إضافة معلمة» وابدئي بأول اسم.</p>
-<div class="tb" id="tw" hidden><table id="tt"><colgroup><col class="c1"><col class="c2"><col class="c3"><col span="4"><col class="c5"><col class="c6"></colgroup><thead><tr><th rowspan="2">اسم المعلمة</th><th rowspan="2">المادة</th><th rowspan="2">الصف</th><th colspan="4">عدد حصص الشهر</th><th rowspan="2" class="tl">المجموع</th><th rowspan="2" aria-label="مسح"></th></tr><tr><th>الأول</th><th>الثاني</th><th>الثالث</th><th>الرابع</th></tr></thead><tbody id="list"></tbody></table></div>
+<div class="tb" id="tw" hidden><table id="tt"><colgroup><col class="c1"><col class="c2"><col class="c3"><col span="5"><col class="c5"><col class="c6"></colgroup><thead><tr><th rowspan="2">اسم المعلمة</th><th rowspan="2">المادة</th><th rowspan="2">الصف</th><th colspan="5">عدد حصص الشهر</th><th rowspan="2" class="tl">المجموع</th><th rowspan="2" aria-label="مسح"></th></tr><tr><th><span class="w">الأول</span><span class="n">1</span></th><th><span class="w">الثاني</span><span class="n">2</span></th><th><span class="w">الثالث</span><span class="n">3</span></th><th><span class="w">الرابع</span><span class="n">4</span></th><th><span class="w">الخامس</span><span class="n">5</span></th></tr></thead><tbody id="list"></tbody></table></div>
 <h2>مجموع الحصص لكل صف</h2>
-<div class="tb"><table id="gt"><colgroup><col class="k1"><col class="k2"><col span="4"><col class="k4"></colgroup><thead><tr><th rowspan="2">الصف</th><th rowspan="2">المادة</th><th colspan="4">مجموع حصص الشهر</th><th rowspan="2">كل الشهور</th></tr><tr><th>الأول</th><th>الثاني</th><th>الثالث</th><th>الرابع</th></tr></thead><tbody id="gb"></tbody></table></div>
+<div class="tb"><table id="gt"><colgroup><col class="k1"><col class="k2"><col span="5"><col class="k4"></colgroup><thead><tr><th rowspan="2">الصف</th><th rowspan="2">المادة</th><th colspan="5">مجموع حصص الشهر</th><th rowspan="2">كل الشهور</th></tr><tr><th><span class="w">الأول</span><span class="n">1</span></th><th><span class="w">الثاني</span><span class="n">2</span></th><th><span class="w">الثالث</span><span class="n">3</span></th><th><span class="w">الرابع</span><span class="n">4</span></th><th><span class="w">الخامس</span><span class="n">5</span></th></tr></thead><tbody id="gb"></tbody></table></div>
 </main>
 <div id="toast" role="status" hidden><span>اتمسحت المعلمة</span><button id="undo" type="button">تراجع</button></div>
 <script>
 {
 const $=i=>document.getElementById(i);
 const grades=['الأول الابتدائي','الثاني الابتدائي','الثالث الابتدائي','الرابع الابتدائي','الخامس الابتدائي','السادس الابتدائي','الأول الإعدادي','الثاني الإعدادي','الثالث الإعدادي','الأول الثانوي','الثاني الثانوي','الثالث الثانوي'];
-const months=['الأول','الثاني','الثالث','الرابع'];
-const keys=['name','subject','grade','m1','m2','m3','m4'];
+const months=['الأول','الثاني','الثالث','الرابع','الخامس'];
+const keys=['name','subject','grade','m1','m2','m3','m4','m5'];
 const rows=new Map(); // id -> {el,data,seen,busy,chain,patch,timer}
 let db=null,loaded=false,failed=false,gone=new Set(),last=null,toastT;
 const opts=(a,first)=>`<option value="">${first}</option>`+a.map(x=>`<option>${x}</option>`).join('');
 const nums=opts([1,2,3,4,5,6,7,8,9,10],'—');
 const say=t=>{$('state').textContent=t};
-const sum=d=>[1,2,3,4].reduce((s,i)=>s+(+d['m'+i]||0),0);
+const sum=d=>[1,2,3,4,5].reduce((s,i)=>s+(+d['m'+i]||0),0);
 function totals(){
   const all=[...rows.values()].map(r=>r.data);
-  for(let i=1;i<5;i++)$('t'+i).textContent=all.reduce((s,d)=>s+(+d['m'+i]||0),0);
+  for(let i=1;i<6;i++)$('t'+i).textContent=all.reduce((s,d)=>s+(+d['m'+i]||0),0);
   $('t0').textContent=all.reduce((s,d)=>s+sum(d),0);
   for(const r of rows.values())r.el.querySelector('b').textContent=sum(r.data);
   $('empty').hidden=!loaded||rows.size>0;$('tw').hidden=!rows.size;
@@ -98,22 +98,22 @@ const cells=a=>a.map(n=>`<td>${n}</td>`).join('')+`<td class="all">${a.reduce((x
 function groups(all){
   const by=new Map();
   for(const d of all){
-    const g=d.grade||'',name=String(d.subject||'').trim(),m=[1,2,3,4].map(i=>+d['m'+i]||0);
+    const g=d.grade||'',name=String(d.subject||'').trim(),m=[1,2,3,4,5].map(i=>+d['m'+i]||0);
     if(!name&&!sum(d))continue;
         if(!by.has(g))by.set(g,new Map());
-    const subs=by.get(g),k=norm(name),o=subs.get(k)||{name:name||'من غير مادة',m:[0,0,0,0]};
+    const subs=by.get(g),k=norm(name),o=subs.get(k)||{name:name||'من غير مادة',m:[0,0,0,0,0]};
     m.forEach((n,i)=>o.m[i]+=n);subs.set(k,o);
   }
   // ثانوي و«من غير صف» يظهروا بس لو فيهم حصص
   const show=grades.filter((g,i)=>i<9||by.has(g));if(by.has(''))show.push('');
   return show.map(g=>({g,t:g?'الصف '+g:'من غير صف',l:[...(by.get(g)?.values()||[])]}));
 }
-const total=l=>[0,1,2,3].map(i=>l.reduce((s,o)=>s+o.m[i],0));
+const total=l=>[0,1,2,3,4].map(i=>l.reduce((s,o)=>s+o.m[i],0));
 function summary(all){
   const show=groups(all);
   $('gb').innerHTML=show.map(x=>{
     const {t,l}=x;
-    if(!l.length)return`<tr><th scope="row">${t}</th><td class="sb no">لا توجد حصص</td>${'<td class="no">—</td>'.repeat(5)}</tr>`;
+    if(!l.length)return`<tr><th scope="row">${t}</th><td class="sb no">لا توجد حصص</td>${'<td class="no">—</td>'.repeat(6)}</tr>`;
     const many=l.length>1;
     return l.map((o,i)=>`<tr>${i?'':`<th scope="rowgroup" rowspan="${l.length+many}"${x===show.at(-1)?' class="end"':''}>${t}</th>`}<td class="sb">${esc(o.name)}</td>${cells(o.m)}</tr>`).join('')
       +(many?`<tr class="gs"><td class="sb">مجموع الصف</td>${cells(total(l))}</tr>`:'');
@@ -203,23 +203,23 @@ async function pages(){
   const row=(vals,ws,h,o)=>{let r=W-P;vals.forEach((v,i)=>{cell(v,r,y,ws[i]*TW,h,{...o,...(i===vals.length-1?{b:1}:{})});r-=ws[i]*TW});y+=h};
   const HD={bg:'#2340c9',fg:'#fff',b:1,z:25},mm=months.map(m=>'الشهر '+m);
   const title=(t,z)=>{font(1,z);x.fillStyle='#12162b';x.fillText(t,W/2,y+z/2);y+=z*1.7};
-  const A=[.2,.15,.19,.09,.09,.09,.09,.1],B=[.24,.22,.105,.105,.105,.105,.12];
+  const A=[.18,.14,.17,.08,.08,.08,.08,.08,.11],B=[.22,.2,.092,.092,.092,.092,.092,.12];
   const h1=()=>row(['اسم المعلمة','المادة','الصف',...mm,'المجموع'],A,82,HD),h2=()=>row(['الصف','المادة',...mm,'كل الشهور'],B,82,HD);
   page();title('حصص المعلمات (إدارة أسماء العزازي)',44);
   font(0,25);x.fillStyle='#555b75';x.fillText('التاريخ: '+new Date().toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'long',year:'numeric'}),W/2,y+4);y+=50;h1();
   const list=[...rows.values()].map(r=>r.data).filter(d=>String(d.name||'').trim()||String(d.subject||'').trim()||sum(d)).sort((a,b)=>(a.at||0)-(b.at||0));
-  list.forEach((d,k)=>{if(y+72>H-P){page();h1()}row([d.name||'',d.subject||'',d.grade||'',...[1,2,3,4].map(i=>+d['m'+i]||'—'),sum(d)],A,72,{bg:k%2?'#f3f5ff':'#fff'})});
+  list.forEach((d,k)=>{if(y+72>H-P){page();h1()}row([d.name||'',d.subject||'',d.grade||'',...[1,2,3,4,5].map(i=>+d['m'+i]||'—'),sum(d)],A,72,{bg:k%2?'#f3f5ff':'#fff'})});
   const G=groups(list),rh=58;
   if(y+60+90+82+rh*4>H-P)page();else y+=60;
   title('مجموع الحصص لكل صف',36);h2();
   for(const {t,l} of G){
-    const many=l.length>1,R=l.length?l.map(o=>[o.name,...o.m,o.m.reduce((a,b)=>a+b,0)]):[['لا توجد حصص','—','—','—','—','—']];
+    const many=l.length>1,R=l.length?l.map(o=>[o.name,...o.m,o.m.reduce((a,b)=>a+b,0)]):[['لا توجد حصص','—','—','—','—','—','—']];
     if(many){const m=total(l);R.push(['مجموع الصف',...m,m.reduce((a,b)=>a+b,0)])}
     if(y+Math.min(R.length*rh,H-2*P-82)>H-P){page();h2()}
     for(let i=0;i<R.length;){ // الصف الطويل جدًا بيكمل في صفحة تانية
       const n=Math.min(R.length-i,Math.floor((H-P-y)/rh));
       cell(t,W-P,y,B[0]*TW,n*rh,{b:1,z:27});
-      for(const v of R.slice(i,i+n)){let r=W-P-B[0]*TW;const g=many&&v===R.at(-1);v.forEach((c,j)=>{const w=B[j+1]*TW;cell(c,r,y,w,rh,{z:27,b:g||j===5,bg:g?'#e6eaff':'#fff',fg:l.length?'#12162b':'#555b75'});r-=w});y+=rh}
+      for(const v of R.slice(i,i+n)){let r=W-P-B[0]*TW;const g=many&&v===R.at(-1);v.forEach((c,j)=>{const w=B[j+1]*TW;cell(c,r,y,w,rh,{z:27,b:g||j===6,bg:g?'#e6eaff':'#fff',fg:l.length?'#12162b':'#555b75'});r-=w});y+=rh}
       i+=n;if(i<R.length){page();h2()}
     }
   }
@@ -303,7 +303,7 @@ async function unseal(o,d){
 function clean(p){
   const id=x=>/^[a-z0-9]{4,20}$/.test(x),txt=(x,n)=>String(x||'').replace(/\s+/g,' ').trim().slice(0,n);
   if(!p||!id(p.t)||!Number.isSafeInteger(p.at)||!Array.isArray(p.l)||!txt(p.n,80))return null;
-  const l=p.l.slice(0,12).filter(x=>x&&id(x.i)&&grades.includes(x.g)&&Array.isArray(x.m)).map(x=>({i:x.i,s:txt(x.s,60),g:x.g,m:[0,1,2,3].map(i=>Number.isInteger(x.m[i])&&x.m[i]>0&&x.m[i]<=10?x.m[i]:0)}));
+  const l=p.l.slice(0,12).filter(x=>x&&id(x.i)&&grades.includes(x.g)&&Array.isArray(x.m)).map(x=>({i:x.i,s:txt(x.s,60),g:x.g,m:[0,1,2,3,4].map(i=>Number.isInteger(x.m[i])&&x.m[i]>0&&x.m[i]<=10?x.m[i]:0)}));
   return l.length?{t:p.t,at:p.at,n:txt(p.n,80),l}:null;
 }
 let syncing=null,lastSync=0;
@@ -322,7 +322,7 @@ const sync=()=>syncing||=(async()=>{
     await db.bulk(a=>{for(const p of fresh){
       const pre='r'+p.t+'x',keep=new Set(p.l.map(x=>pre+x.i));
       for(const id of Object.keys(a))if(id.startsWith(pre)&&!keep.has(id))delete a[id];
-      p.l.forEach((x,i)=>{const id=pre+x.i;gone.delete(id);a[id]={at:a[id]?.at||Date.now()+i,name:p.n,subject:x.s,grade:x.g,m1:x.m[0],m2:x.m[1],m3:x.m[2],m4:x.m[3]}});
+      p.l.forEach((x,i)=>{const id=pre+x.i;gone.delete(id);a[id]={at:a[id]?.at||Date.now()+i,name:p.n,subject:x.s,grade:x.g,m1:x.m[0],m2:x.m[1],m3:x.m[2],m4:x.m[3],m5:x.m[4]}});
     }});
     setR(x=>{x.seen=[...new Set([...x.seen,...done])];x.last=last});
     if(fresh.length){note='وصل تسجيل: '+[...new Set(fresh.map(p=>p.n))].join('، ');drawReg()}
@@ -334,6 +334,11 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now(
 // التسطيب كبرنامج
 let ask=null;const ua=navigator.userAgent,ios=/iPhone|iPad/.test(ua),mob=ios||/Android/.test(ua);
 if(mob)$('insT').textContent='تسطيب على الموبايل';
+$('insD').hidden=!mob;
+$('insD').onclick=async()=>{
+  const u=location.origin+location.pathname,how='افتحيه على الكمبيوتر من Chrome أو Edge، واضغطي «تسطيب على الكمبيوتر» من هناك.';
+  try{await navigator.clipboard.writeText(u);say('رابط الأداة اتنسخ. ابعتيه لنفسك و'+how)}catch{say('الرابط: '+u+' '+how)}
+};
 $('ins').hidden=matchMedia('(display-mode: standalone)').matches||!!navigator.standalone;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});
 addEventListener('appinstalled',()=>{$('ins').hidden=true;say('البرنامج اتسطّب. هتلاقي أيقونته على جهازك.')});
