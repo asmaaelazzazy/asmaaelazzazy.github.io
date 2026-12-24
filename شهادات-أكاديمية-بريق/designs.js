@@ -149,7 +149,7 @@ const DESIGNS=[
  +badge(118,108,330,258,'#d9a53a')+R(CX-560,690,1120,170,85,'#fff','stroke="url(#g)" stroke-width="7"')+line(1262,560,'#b57e1d')},
  t:{y:335,s:200,f:'Aref Ruqaa',w:700,c:'#98264f'},sub:{y:478,s:54,c:'#86601a'},to:{y:610,s:62,c:'#b03561'},n:{y:806,s:108,f:'Aref Ruqaa',w:700,c:'#741a3b',mw:1020},r:{y:950,s:56,c:'#54303e',l:82},ml:{y:1122,s:46,c:'#86601a'},m:{y:1228,s:78,f:'Aref Ruqaa',w:700,c:'#98264f',mw:540}},
 ];
-const FONTS=['700 40px Cairo','400 40px "Aref Ruqaa"','700 40px "Aref Ruqaa"','400 40px Lalezar','700 40px Marhey','800 40px "Baloo Bhaijaan 2"'];
+const FONTS=['900 40px Cairo','800 40px Cairo','700 40px Cairo','400 40px "Aref Ruqaa"','700 40px "Aref Ruqaa"','400 40px Lalezar','700 40px Marhey','800 40px "Baloo Bhaijaan 2"'];
 const pics={};
 const load=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
 const pic=i=>pics[i]||=load('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${DESIGNS[i].bg()}</svg>`));
@@ -169,11 +169,12 @@ const logoPic=i=>logos[i]||=load('data:image/svg+xml;charset=utf-8,'+encodeURICo
 const REASON='تقديرًا للتفوق الدراسي في مادة';
 function reason(x,d,sub){
   const cx=d.cx||CX;let s=d.r.s,a,b,g;
-  do{x.font=`700 ${s}px "Cairo", Cairo, Tahoma, sans-serif`;a=x.measureText(REASON).width;b=sub?x.measureText(sub).width:s*6;g=s*.3;if(a+g+b<=1160||s<=30)break;s-=2}while(true);
+  do{x.font=`700 ${s}px "Cairo", Cairo, Tahoma, sans-serif`;a=x.measureText(REASON).width;b=sub?x.measureText(sub).width:s*6;g=s*.3;if(a+g+b<=(d.r.mw||1160)||s<=30)break;s-=2}while(true);
   const right=cx+(a+g+b)/2;return{s,y:d.r.y-(d.r.s-s)*.3,textX:right-a/2,subX:right-a-g-b/2,subW:b};
 }
 // v = {name, subject, teacher, g:'' | 'm' | 'f', hint:true يورّي مكان الأسماء}
 async function drawCert(cv,i,v,width){
+  if(DESIGNS[i].img)return drawPhoto(cv,i,v,width);
   const d=DESIGNS[i],[bg,lg]=await Promise.all([pic(i),logoPic(i),...FONTS.map(f=>document.fonts.load(f,'شهادة'))]),k=width/W,x=cv.getContext('2d');
   cv.width=width;cv.height=Math.round(H*k);x.setTransform(k,0,0,k,0,0);x.drawImage(bg,0,0,W,H);
   const [bx,by,bw,bh]=logoBox[i],lw=bw-44,lh=lw*lg.height/lg.width;x.drawImage(lg,bx+22,by+(bh-lh)/2,lw,lh);
@@ -189,4 +190,41 @@ async function drawCert(cv,i,v,width){
   else{x.save();x.strokeStyle=d.r.c;x.lineWidth=5;x.lineCap='round';x.setLineDash([1,14]);x.beginPath();x.moveTo(q.subX-q.subW/2,q.y+4);x.lineTo(q.subX+q.subW/2,q.y+4);x.stroke();x.restore()}
   say('مع أطيب الأمنيات بدوام النجاح والتوفيق',{...d.r,y:d.r.y+d.r.l});
   say('المعلمة',{...d.ml,y:d.ml.y-10});if(v.teacher)sign(x,v.teacher,cx,d.m.y,d.m.mw);
+}
+
+// الشهادات 11 لـ 18: خلفيات مجانية من magnific.com (Designed by Magnific)، كل خلفية في ملفين bg-*a.js و bg-*b.js
+// L مكان اللوجو، lc ألوانه، t العنوان، sub سطر الأكاديمية، to إلى الطالب، n الاسم، r المادة، ml كلمة المعلمة، m الإمضاء
+const BGS={};
+DESIGNS.push(...[
+{name:'ألعاب ومدرسة',img:1,cx:1010,L:[70,60,300,232],lc:['#0277bd','#f57c1f'],bd:'#1ebec1',t:[285,175,'#f57c1f','#fff','#0aa9c9'],sub:[406,46,'#0277bd'],to:[488,54,'#e8452c'],n:[610,98,'#0b5c96',900],r:[715,46,'#23415c',66],ml:[868,42,'#0277bd'],m:[965,520],mx:890},
+{name:'أدوات مدرسية',img:2,cx:1015,L:[330,262,280,216],lc:['#2f5aa8','#e8452c'],bd:'#4a72b8',t:[425,160,'#e8452c','#fff','#2f5aa8',1080],sub:[551,50,'#2f5aa8'],to:[640,58,'#e0508f'],n:[775,104,'#24498c',1000],r:[895,50,'#3b3f52',74],ml:[1055,44,'#2f5aa8'],m:[1150,600]},
+{name:'أتوبيس المدرسة',img:5,cx:755,cxt:830,L:[60,50,280,216],lc:['#1a7ab0','#f57c1f'],bd:'#f5a623',t:[232,150,'#f57c1f','#fff','#0aa9c9'],sub:[361,44,'#1a7ab0'],to:[440,52,'#e8452c'],n:[555,92,'#0b5c96',980],r:[660,42,'#23415c',62],ml:[800,40,'#1a7ab0'],m:[890,460],mx:860},
+{name:'صاروخ وكواكب',img:7,cx:1085,L:[60,40,300,232],lc:['#0067a3','#ee6a45'],bd:'#8f86c4',t:[325,150,'#ee6a45','#fff','#0067a3',1165],sub:[466,46,'#0067a3'],to:[550,54,'#8a5aa8'],n:[675,98,'#0a4c78',900],r:[800,46,'#2b3a55',68],ml:[960,42,'#0067a3'],m:[1055,540]},
+{name:'رحلة الفضاء',img:8,cx:1035,L:[50,40,300,232],lc:['#0c5a78','#f57c1f'],bd:'#f5a623',t:[325,175,'#f57c1f','#fff','#0aa9c9'],sub:[471,50,'#0c5a78'],to:[560,58,'#e0357f'],n:[690,102,'#0a4a66',1050],r:[820,48,'#21414f',72],ml:[985,44,'#0c5a78'],m:[1085,560]},
+{name:'نجوم وأطفال',img:14,cx:1080,L:[60,36,300,232],lc:['#1c8aa3','#ee7a1f'],bd:'#f5a623',t:[350,185,'#e8452c','#fff','#5b2d91'],sub:[491,52,'#1c8aa3'],to:[582,60,'#d6246e'],n:[715,108,'#5b2d91',1050],r:[845,50,'#3d3557',74],ml:[1015,44,'#1c8aa3'],m:[1115,560],mx:1230},
+{name:'البومة الحكيمة',img:18,cx:1060,L:[395,470,270,212],lc:['#4e7d00','#c2602a'],bd:'#c2602a',t:[400,195,'#f7b21b','#fff','#7a3f1d'],sub:[596,48,'#a3491b',0,1150],to:[682,56,'#4e8a00'],n:[815,104,'#7a3f1d',1050],r:[940,48,'#4a3524',72],ml:[1095,44,'#4e8a00'],m:[1195,580]},
+{name:'الفراشات',img:48,cx:900,L:[36,30,300,232],lc:['#5a2d91','#f0357f'],bd:'#f49ac0',t:[330,180,'#f0358c','#fff','#241063'],sub:[471,48,'#5a2d91'],to:[558,56,'#e07a00'],n:[690,102,'#241063',900],r:[815,48,'#3a2f5c',72],ml:[985,44,'#5a2d91'],m:[1085,520]}
+].map(d=>({...d,n:{y:d.n[0]-4,s:Math.round(d.n[1]*.86),c:d.n[2],mw:d.n[3]},r:{y:d.r[0],s:d.r[1],c:d.r[2],l:d.r[3],mw:1040},m:{y:d.m[0],mw:d.m[1]}})));
+DESIGNS.slice(10).forEach(d=>{LOGO_COLORS.push(d.lc);logoBox.push(d.L)});
+const part=f=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=f;s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.append(s)});
+const bgFile=n=>Promise.all(['a','b'].map(p=>part(`bg-${n}${p}.js`)));
+async function drawPhoto(cv,i,v,width){
+  const d=DESIGNS[i],[bg,lg]=await Promise.all([pics[i]||(pics[i]=bgFile(d.img).then(()=>load('data:image/webp;base64,'+BGS[d.img].join(''))).catch(e=>{delete pics[i];throw e})),logoPic(i),...FONTS.map(f=>document.fonts.load(f,'شهادة'))]),k=width/W,x=cv.getContext('2d');
+  cv.width=width;cv.height=Math.round(H*k);x.setTransform(k,0,0,k,0,0);x.imageSmoothingQuality='high';x.drawImage(bg,0,0,W,H);
+  const [bx,by,bw,bh]=d.L,lw=bw-40,lh=lw*lg.height/lg.width,q0=32;
+  x.beginPath();x.moveTo(bx+q0,by);x.arcTo(bx+bw,by,bx+bw,by+bh,q0);x.arcTo(bx+bw,by+bh,bx,by+bh,q0);x.arcTo(bx,by+bh,bx,by,q0);x.arcTo(bx,by,bx+bw,by,q0);x.closePath();
+  x.fillStyle='#fff';x.fill();x.lineWidth=8;x.strokeStyle=d.bd;x.stroke();x.drawImage(lg,bx+20,by+(bh-lh)/2,lw,lh);
+  x.direction='rtl';x.textAlign='center';x.textBaseline='alphabetic';x.lineJoin='round';
+  const say=(t,y,s0,c,o={})=>{let s=s0;const F=()=>x.font=`${o.w||700} ${s}px "Cairo", Tahoma, sans-serif`;F();while(s>24&&x.measureText(t).width>(o.mw||1100)){s-=2;F()}
+    const X=o.x||d.cx;y-=(s0-s)*.3;if(o.st){x.strokeStyle=o.sh;x.lineWidth=s*.3;x.strokeText(t,X+s*.015,y+s*.05);x.strokeStyle=o.st;x.lineWidth=s*.13;x.strokeText(t,X,y)}x.fillStyle=c;x.fillText(t,X,y)};
+  const dots=(X,y,w,c)=>{x.save();x.strokeStyle=c;x.lineWidth=5;x.lineCap='round';x.setLineDash([1,14]);x.beginPath();x.moveTo(X-w/2,y);x.lineTo(X+w/2,y);x.stroke();x.restore()};
+  const T=d.t,mx=d.mx||d.cx;say('شهادة تقدير',T[0]-6,Math.round(T[1]*.78),T[2],{w:900,st:T[3],sh:T[4],x:T[5]||d.cxt});
+  say('تتقدم أكاديمية بريق بخالص الشكر والتقدير',d.sub[0],d.sub[1],d.sub[2],{x:d.sub[4]});
+  say({m:'إلى الطالب',f:'إلى الطالبة'}[v.g]||'إلى الطالب / الطالبة',d.to[0],d.to[1],d.to[2]);
+  if(v.name)say(v.name,d.n.y,d.n.s,d.n.c,{w:800,mw:d.n.mw});
+  const q=reason(x,d,v.subject);x.fillStyle=d.r.c;x.fillText(REASON,q.textX,q.y);
+  if(v.subject){x.fillStyle=d.to[2];x.fillText(v.subject,q.subX,q.y)}else dots(q.subX,q.y+4,q.subW,d.r.c);
+  say('مع أطيب الأمنيات بدوام النجاح والتوفيق',d.r.y+d.r.l,d.r.s,d.r.c);
+  say('المعلمة',d.ml[0],d.ml[1],d.ml[2],{x:mx});if(v.teacher)sign(x,v.teacher,mx,d.m.y,d.m.mw);else dots(mx,d.m.y+10,420,d.ml[2]);
+  x.direction='ltr';x.textAlign='right';x.font='700 24px Arial, sans-serif';x.lineWidth=6;x.strokeStyle='#fff';x.strokeText('Designed by Magnific',W-24,H-18);x.fillStyle='#333';x.fillText('Designed by Magnific',W-24,H-18);
 }
