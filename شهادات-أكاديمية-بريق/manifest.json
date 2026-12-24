@@ -11,7 +11,7 @@
  "background_color": "#ffffff",
  "theme_color": "#24346e",
  "icons": [
-  {"src": "award-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
-  {"src": "award-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable"}
+  {"src": "cap-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
+  {"src": "cap-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable"}
  ]
 }
