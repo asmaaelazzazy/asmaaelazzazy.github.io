@@ -1,0 +1,16 @@
+{
+ "name": "شهادات أكاديمية بريق",
+ "short_name": "شهادات بريق",
+ "description": "اختاري شكل الشهادة، واكتبي الأسماء، وحمّليها",
+ "lang": "ar",
+ "dir": "rtl",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#24346e",
+ "icons": [
+  {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+ ]
+}
