@@ -44,10 +44,8 @@ input,select{height:52px}textarea{min-height:110px;resize:vertical;display:block
 #tm h2{margin:0;font:400 26px/1.3 Lalezar,Cairo,sans-serif;color:var(--t)}#tS{margin:2px 0 12px}
 .bt{display:flex;flex-wrap:wrap;gap:8px}.bt button,.bt a{display:grid;place-items:center;min-height:46px;padding:4px 16px;border:1.5px solid var(--t);border-radius:12px;background:none;color:var(--t);font-weight:700;text-decoration:none}
 .bt .main{background:var(--t);color:#fff}.bt button:disabled{opacity:.5}
-#tS{overflow-wrap:anywhere}#tU{margin-top:12px}#tF{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-#tL{display:grid;gap:8px;max-height:420px;margin-top:12px;overflow:auto}
-#tL button{display:grid;gap:4px;width:100%;padding:10px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--c);text-align:start}
-#tL button[aria-pressed=true]{border-color:var(--o);box-shadow:inset 0 0 0 1.5px var(--o)}
+#tS{overflow-wrap:anywhere}#tU{margin-top:12px}#tL{display:grid;gap:8px;margin-top:10px}#tL p{margin:0;font-size:14px;color:#47616a}
+#tL button{display:grid;gap:4px;width:100%;padding:10px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;text-align:start}
 #tL b{font-size:17px}#tL small{font-size:13px;color:#47616a}#tL .mk{display:flex;flex-wrap:wrap;gap:5px}
 #tL i{padding:1px 9px;border-radius:9px;font-style:normal;font-size:13px;font-weight:700;color:#fff;background:var(--t)}#tL i.v1{background:var(--n)}#tL i.v2,#tL i.v3{background:#c9481c}#tL i.no{background:none;color:#47616a;box-shadow:inset 0 0 0 1px var(--line)}
 #mg{margin-top:12px;padding:12px;border-radius:14px;background:#eaf4f3}#mg .bt{margin-top:8px}
@@ -67,18 +65,16 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:700}details p{margin:
 <h2 id="tH">تقديرات المعلمات</h2><p id="tS" role="status"></p>
 <div class="bt"><button class="main" id="tC" type="button">نسخ رابط المعلمات</button><a id="tW" target="_blank" rel="noopener" hidden>إرسال واتساب</a><button id="tR" type="button" hidden>تحديث</button><button id="tX" type="button" hidden></button></div>
 <input id="tU" readonly dir="ltr" aria-label="النص المطلوب نسخه" hidden>
-<div id="tF" hidden><div><label for="tG">الصف</label><select id="tG"></select></div><div><label for="tQ">بحث بالاسم</label><input id="tQ" type="search" autocomplete="off"></div></div>
-<div id="tL"></div>
-<div id="mg" hidden><label for="mS">نفس الطالب مكتوب باسم تاني؟ اختاريه عشان يتجمعوا</label><select id="mS"></select><div class="bt"><button id="mB" type="button">دمج الاسمين</button><button id="mU" type="button" hidden>فك الدمج</button></div></div>
 <details><summary>جهاز تاني أو تقييم جديد</summary>
 <p>التقديرات بتوصل للجهاز اللي عليه كود الأداة. عشان تفتحيها على جهاز تاني، انسخي الكود من هنا والصقيه هناك. الكود ده ليكي إنتِ بس، ماتبعتيهوش لحد.</p>
 <div class="bt"><button id="kC" type="button">نسخ كود الأداة</button></div>
 <label for="kI" style="margin-top:12px">لصق كود من جهاز تاني</label><input id="kI" autocomplete="off" dir="ltr"><div class="bt"><button id="kP" type="button">تشغيل على الجهاز ده</button></div>
-<p style="margin-top:16px">تقييم جديد: بيفضّي قايمة الطلبة عندك، وأي تقديرات تتبعت بعد كده تنزل من الأول.</p><div class="bt"><button id="tN" type="button">بدء تقييم جديد</button></div></details>
+<p style="margin-top:16px">تقييم جديد: بيشيل التقديرات اللي وصلت، وأي تقديرات تتبعت بعد كده تتحسب من الأول.</p><div class="bt"><button id="tN" type="button">بدء تقييم جديد</button></div></details>
 </div></section>
 <main class="in">
 <form id="f" autocomplete="off">
-<div><label for="nm">اسم الطالب أو الطالبة</label><input id="nm" maxlength="60" enterkeyhint="done"></div>
+<div><label for="nm">اسم الطالب أو الطالبة</label><input id="nm" maxlength="60" enterkeyhint="search" autocomplete="off"><div id="tL" role="group" aria-label="طلبة متسجلين" hidden></div>
+<div id="mg" hidden><label for="mS">نفس الطالب متسجل باسم تاني؟ اختاريه عشان يتجمعوا</label><select id="mS"></select><div class="bt"><button id="mB" type="button">دمج الاسمين</button><button id="mU" type="button" hidden>فك الدمج</button></div></div></div>
 <div><div class="lab" id="gl">التقرير لمين؟</div><div class="seg" id="gen" role="group" aria-labelledby="gl"><button type="button" data-v="m">طالب</button><button type="button" data-v="f">طالبة</button></div></div>
 <div><div class="lab" id="sl">المرحلة</div><div class="seg" id="st" role="group" aria-labelledby="sl"><button type="button" data-v="0">ابتدائية</button><button type="button" data-v="1">إعدادية</button><button type="button" data-v="2">ثانوية</button></div></div>
 <div><label for="cl">الصف</label><select id="cl"></select></div>
@@ -158,8 +154,9 @@ let q=0;
 const draw=()=>{const n=++q;ready.catch(()=>{}).then(()=>{if(n===q)paint($('cv'),1)}).catch(()=>say('المعاينة ما ظهرتش. حدّثي الصفحة.'))};
 const save=()=>{try{localStorage.setItem('level-report',JSON.stringify(v))}catch{}hook();draw()};
 function ui(){$('nm').value=v.name;$('nt').value=v.notes;press('gen',v.g);press('st',v.st);press('ty',v.ty);classes();subjects();save()}
-$('f').onsubmit=e=>{e.preventDefault();$('nm').blur()};
-$('nm').oninput=e=>{v.name=e.target.value.replace(/\s+/g,' ').trim();save()};
+let typed=()=>{},entered=()=>{};
+$('f').onsubmit=e=>{e.preventDefault();entered();$('nm').blur()};
+$('nm').oninput=e=>{v.name=e.target.value.replace(/\s+/g,' ').trim();typed();save()};
 $('nt').oninput=e=>{v.notes=e.target.value;save()};
 const pick=(id,fn)=>{$(id).onclick=e=>{const b=e.target.closest('button');if(b){fn(b.dataset.v);say('')}}};
 pick('gen',k=>{v.g=v.g===k?'':k;press('gen',v.g);save()});
@@ -167,7 +164,7 @@ pick('st',k=>{v.st=+k;if(v.c>=0&&stageOf(v.c)!==v.st)v.c=-1;if(v.c<0)v.ty=[0,0,2
 pick('ty',k=>{v.ty=+k;press('ty',v.ty);subjects();save()});
 $('cl').onchange=e=>{v.c=+e.target.value;if(v.c>=0){v.st=stageOf(v.c);v.ty=typeOf(v.c)}press('st',v.st);press('ty',v.ty);classes();subjects();save();say('')};
 $('sub').onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset.s,k=+b.dataset.v;if(v.m[s]===k)delete v.m[s];else v.m[s]=k;for(const c of b.parentNode.children)c.setAttribute('aria-pressed',String(v.m[s]===+c.dataset.v));save();say('')};
-let sure=0;$('new').onclick=()=>{if(!sure){sure=setTimeout(()=>{sure=0;$('new').textContent='تقرير جديد'},4000);$('new').textContent='هيمسح اللي مكتوب. دوسي تاني للتأكيد';return}clearTimeout(sure);sure=0;$('new').textContent='تقرير جديد';v={...blank(),st:v.st,c:v.c,ty:v.ty};ui();for(const b of $('tL').children)b.setAttribute('aria-pressed','false');$('mg').hidden=true;say('');$('nm').focus()};
+let sure=0;$('new').onclick=()=>{if(!sure){sure=setTimeout(()=>{sure=0;$('new').textContent='تقرير جديد'},4000);$('new').textContent='هيمسح اللي مكتوب. دوسي تاني للتأكيد';return}clearTimeout(sure);sure=0;$('new').textContent='تقرير جديد';v={...blank(),st:v.st,c:v.c,ty:v.ty};ui();$('tL').hidden=$('mg').hidden=true;say('');$('nm').focus()};
 const ua=navigator.userAgent,ios=/iPhone|iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),mob=ios||/Android/.test(ua);
 async function give(b,name){if(ios){const f=new File([b],name,{type:b.type});if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return 'التقرير جاهز.'}catch(e){if(e.name==='AbortError')return 'التحميل اتلغى.'}}}
   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000);return 'التقرير نزل في التنزيلات.'}
@@ -203,24 +200,35 @@ function build(){
   list=[...m.values()].sort((a,b)=>a.g-b.g||a.name.localeCompare(b.name,'ar'))}
 const spell=t=>(t.match(/[أإآةي]/g)||[]).length;
 const autoNote=o=>TYP[typeOf(o.g)].s.filter(s=>o.n[s]).map(s=>s+': '+o.n[s]).join('\n').slice(0,450);
-function open(key,quietly){const o=list.find(x=>x.key===key);if(!o)return;const w=D.own[key]||{},m={...o.m};for(const [s,q] of Object.entries(w.m||{}))if(q<0)delete m[s];else m[s]=q;
-  v={name:w.name??o.name,g:w.g||'',st:stageOf(o.g),c:o.g,ty:w.ty??typeOf(o.g),m,notes:w.notes??autoNote(o),src:key};ui();draws();if(quietly)return;say('');$('f').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}
+function open(key){const o=list.find(x=>x.key===key);if(!o)return;const w=D.own[key]||{},m={...o.m};for(const [s,q] of Object.entries(w.m||{}))if(q<0)delete m[s];else m[s]=q;
+  v={name:w.name??o.name,g:w.g||'',st:stageOf(o.g),c:o.g,ty:w.ty??typeOf(o.g),m,notes:w.notes??autoNote(o),src:key};look=false;ui();draws();say('')}
 // تعديلات صاحبة الأداة على الطالب بتتحفظ لوحدها، وما بتضيعش لما المعلمة تبعت تاني
 hook=()=>{const o=v.src&&list.find(x=>x.key===v.src);if(!o)return;const w={},m={};for(const s of ALL){const a=o.m[s]??-1,b=v.m[s]??-1;if(a!==b)m[s]=b}if(Object.keys(m).length)w.m=m;if(v.g)w.g=v.g;if(v.name!==o.name)w.name=v.name;if(v.ty!==typeOf(o.g))w.ty=v.ty;if(v.notes!==autoNote(o))w.notes=v.notes;if(Object.keys(w).length)D.own[v.src]=w;else delete D.own[v.src];keep()};
+const words=t=>t.trim().split(/\s+/).map(norm).filter(Boolean);
+const found=q=>{const w=words(q),n=norm(q);if(n.length<2)return[];const start=o=>norm(o.name).startsWith(n)?0:1;
+  return list.filter(o=>{const a=words(o.name);return norm(o.name).includes(n)||w.every(x=>a.some(y=>y.startsWith(x)))}).sort((a,b)=>start(a)-start(b))};
+let look=false;
+function results(){
+  const box=$('tL'),hits=look&&!v.src?found($('nm').value):[],few=hits.slice(0,6),ask=look&&!v.src&&list.length&&norm($('nm').value).length>1;box.hidden=!ask;if(!ask){box.innerHTML='';return}
+  box.innerHTML=few.map(o=>`<button type="button" data-k="${esc(o.key)}"><b>${esc(o.name)}</b><small>${CLS[o.g]}</small><span class="mk">${TYP[typeOf(o.g)].s.filter(s=>o.m[s]>=0).map(s=>`<i class="v${o.m[s]}">${s}: ${LV[o.m[s]]}</i>`).join('')}</span></button>`).join('')+(hits.length>6?`<p>في ${hits.length-6} كمان. كمّلي الاسم.</p>`:hits.length?'':'<p>مفيش تقديرات متسجلة بالاسم ده.</p>')}
 function draws(){
-  const has=!!K,shut=has&&!K.open;$('tS').textContent=note||(!has?'انسخي الرابط وابعتيه للمعلمات. كل معلمة تسجل تقديرات طلبتها، وتنزل هنا لوحدها.':list.length?'دوسي على الطالب، والتقرير يتملى لوحده.'+(shut?' التسجيل مقفول.':''):shut?'التسجيل مقفول. الرابط مش شغال عند المعلمات.':'لسه مفيش تقديرات وصلت.');
+  const has=!!K,shut=has&&!K.open,cnt=list.length,num=cnt===1?'طالب واحد':cnt===2?'طالبين':cnt<11?cnt+' طلبة':cnt+' طالب';
+  $('tS').textContent=note||(!has?'انسخي الرابط وابعتيه للمعلمات. كل معلمة تسجل تقديرات طلبتها، وتوصل للأداة لوحدها.':cnt?`متسجل ${num}. اكتبي اسم الطالب في الخانة اللي تحت، وتقديراته تنزل لوحدها.`+(shut?' التسجيل مقفول.':''):shut?'التسجيل مقفول. الرابط مش شغال عند المعلمات.':'لسه مفيش تقديرات وصلت.');
   $('tC').hidden=shut;$('tW').hidden=!has||shut;$('tR').hidden=!has;$('tX').hidden=!has;$('tX').textContent=shut?'فتح التسجيل تاني':'إيقاف التسجيل';$('tX').disabled=$('tR').disabled=!!busy;if(has)$('tW').href='https://wa.me/?text='+encodeURIComponent('سجّلي تقديرات طلبتك من هنا:\n'+link());
-  $('tF').hidden=!list.length;const g=$('tG').value;$('tG').innerHTML='<option value="">كل الصفوف</option>'+[...new Set(list.map(o=>o.g))].map(i=>`<option value="${i}">${CLS[i]}</option>`).join('');$('tG').value=g;if($('tG').selectedIndex<0)$('tG').value='';
-  const q=norm($('tQ').value),c=$('tG').value,show=list.filter(o=>(c===''||o.g===+c)&&norm(o.name).includes(q));
-  $('tL').innerHTML=show.map(o=>`<button type="button" data-k="${esc(o.key)}" aria-pressed="${v.src===o.key}"><b>${esc(o.name)}</b><small>${CLS[o.g]}</small><span class="mk">${TYP[typeOf(o.g)].s.map(s=>o.m[s]>=0?`<i class="v${o.m[s]}">${s}: ${LV[o.m[s]]}</i>`:typeOf(o.g)===2?'':`<i class="no">${s}: لسه</i>`).join('')}</span></button>`).join('')||(list.length?'<p>مفيش طالب بالاسم ده.</p>':'');
-  const cur=list.find(o=>o.key===v.src),mates=cur?list.filter(o=>o.g===cur.g&&o!==cur):[];$('mg').hidden=!cur||(!mates.length&&cur.raws.size<2);if(cur){$('mS').innerHTML='<option value="">اختاري الاسم التاني</option>'+mates.map(o=>`<option value="${esc(o.key)}">${esc(o.name)}</option>`).join('');$('mU').hidden=cur.raws.size<2}}
+  results();
+  const cur=list.find(o=>o.key===v.src),mates=cur?list.filter(o=>o.g===cur.g&&o!==cur&&words(o.name)[0]===words(cur.name)[0]):[];$('mg').hidden=!cur||(!mates.length&&cur.raws.size<2);if(cur){$('mS').innerHTML='<option value="">اختاري الاسم التاني</option>'+mates.map(o=>`<option value="${esc(o.key)}">${esc(o.name)}</option>`).join('');$('mU').hidden=cur.raws.size<2}}
+// الكتابة في خانة الاسم هي البحث. لو اتكتب اسم طالب تاني، تقديرات اللي قبله بتتشال
+typed=()=>{const n=norm(v.name),o=v.src&&list.find(x=>x.key===v.src);
+  if(o&&(n.length<2||n.slice(0,2)!==norm(o.name).slice(0,2))){v={...blank(),name:v.name,st:v.st,c:v.c,ty:v.ty};press('gen','');$('nt').value='';subjects();draws()}
+  look=true;if(!v.src){const h=found(v.name);if(h.length===1&&norm(h[0].name)===n){open(h[0].key);return}}results()};
+entered=()=>{if(v.src||!look)return;const h=found(v.name),x=h.filter(o=>norm(o.name)===norm(v.name));if(x.length===1||h.length===1)open((x[0]||h[0]).key)};
 let run=null,last=0;
 const sync=()=>run||=(async()=>{if(!K)return'';last=Date.now();
   const res=await fetch(INBOX+K.k+'?t='+Date.now(),{cache:'no-store'});if(res.status===404)return'';if(!res.ok)throw 0;
   const seen=new Set(D.seen),files=(await res.json()).filter(f=>/^[0-9a-f]{24}\.json$/.test(f.name)&&!seen.has(f.name.slice(0,24))&&f.size<9000).slice(0,300),who=new Set();
   const one=async f=>{let j;try{const q=await fetch(f.download_url);if(!q.ok)return;j=await q.json()}catch{return}let p=null;try{p=clean(await unseal(j.d))}catch{}D.seen.push(f.name.slice(0,24));if(!p||p.at<D.since)return;const d=D.docs[p.t+p.i+p.at]||={t:p.t,i:p.i,n:p.n,g:p.g,s:p.s,at:p.at,of:p.of,parts:{}};d.parts[p.p]=p.l;who.add(p.n)};
   for(let i=0;i<files.length;i+=6)await Promise.all(files.slice(i,i+6).map(one));
-  if(files.length){build();keep();draws();if(who.size&&v.src)open(v.src,1)}return who.size?'وصلت تقديرات من: '+[...who].join('، '):''})().finally(()=>{run=null});
+  if(files.length){build();keep();draws();if(who.size&&v.src)open(v.src)}return who.size?'وصلت تقديرات من: '+[...who].join('، '):''})().finally(()=>{run=null});
 const quiet=()=>sync().then(t=>{if(t){note=t;draws()}}).catch(()=>{});
 const copy=async(t,ok)=>{try{await navigator.clipboard.writeText(t);note=ok}catch{const i=$('tU');i.hidden=false;i.value=t;i.focus();i.select();i.setSelectionRange(0,t.length);let ok2=false;try{ok2=document.execCommand('copy')}catch{}note=ok2?ok:'المتصفح منع النسخ. دوسي دوسة طويلة على الخانة اللي تحت، واختاري «تحديد الكل» وبعدها «نسخ».';i.hidden=ok2}draws()};
 const job=async(t,fn)=>{busy=1;note=t;draws();try{await fn()}catch{note='ما نفعش. اتأكدي من النت وجربي تاني.'}busy=0;draws()};
@@ -228,8 +236,7 @@ $('tC').onclick=async()=>{await ensure();copy(link(),'الرابط اتنسخ. �
 $('tR').onclick=()=>job('بشوف الجديد…',async()=>{note=await sync()||'مفيش جديد لحد دلوقتي.'});
 $('tX').onclick=()=>{const op=!K.open;job(op?'بفتح التسجيل…':'بوقف التسجيل…',async()=>{if(!op)await sync();const at=Date.now(),key=await sub.importKey('jwk',jwk(),{name:'ECDSA',...EC},false,['sign']),sg=await sub.sign({name:'ECDSA',hash:'SHA-256'},key,new TextEncoder().encode(`${K.k}|${op?1:0}|${at}`));
   const r=await fetch(HOOK,{method:'POST',body:new URLSearchParams({k:K.k,id:'state',d:b64(new TextEncoder().encode(JSON.stringify({p:K.pub,open:op,at,s:b64(sg)})))})});if(!r.ok)throw 0;K.open=op;put('level-key',K);note=op?'التسجيل اتفتح. الرابط هيرجع يشتغل خلال دقايق.':'التسجيل اتقفل. الرابط هيقف عند المعلمات خلال دقايق، والتقديرات اللي وصلت موجودة.'})};
-$('tG').onchange=$('tQ').oninput=draws;
-$('tL').onclick=e=>{const b=e.target.closest('button');if(b)open(b.dataset.k)};
+$('tL').onclick=e=>{const b=e.target.closest('button');if(b){open(b.dataset.k);$('nm').blur()}};
 $('mB').onclick=()=>{const b=$('mS').value;if(!b)return;D.alias[b]=v.src;delete D.own[b];build();keep();note='الاسمين اتجمعوا في طالب واحد.';open(v.src)};
 $('mU').onclick=()=>{for(const a of Object.keys(D.alias))if(D.alias[a]===v.src)delete D.alias[a];build();keep();note='الدمج اتفك.';open(v.src)};
 $('kC').onclick=async()=>{await ensure();copy('BRQ1.'+[K.x,K.y,K.d].join('.'),'كود الأداة اتنسخ. الصقيه في الأداة على الجهاز التاني، وماتبعتيهوش لحد.')};
@@ -238,7 +245,7 @@ let sureK=0;$('kP').onclick=async()=>{const a=$('kI').value.trim().split('.');if
   await job('بجيب التقديرات…',async()=>{const old=K?.d;try{await setKey({x:a[1],y:a[2],d:a[3]})}catch{note='الكود مش مظبوط. انسخيه من الجهاز الأول تاني.';return}if(old!==K.d){D={seen:[],docs:{},alias:{},own:{},since:0};v.src='';keep();build()}$('kI').value='';
     try{const r=await fetch(INBOX+K.k+'/state.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=JSON.parse(new TextDecoder().decode(un64((await r.json()).content.replace(/\s/g,''))));K.open=j.open!==false;put('level-key',K)}}catch{}
     note=await sync()||'الجهاز ده بقى شغال على نفس الكود.'})};
-let sureN=0;$('tN').onclick=()=>{if(!sureN){sureN=setTimeout(()=>{sureN=0;$('tN').textContent='بدء تقييم جديد'},5000);$('tN').textContent='هيفضّي القايمة عندك. دوسي تاني للتأكيد';return}clearTimeout(sureN);sureN=0;$('tN').textContent='بدء تقييم جديد';D={seen:D.seen,docs:{},alias:D.alias,own:{},since:Date.now()};v.src='';build();keep();save();note='القايمة فضيت. لما المعلمات يعدّلوا ويبعتوا، التقديرات الجديدة هتنزل هنا.';draws()};
+let sureN=0;$('tN').onclick=()=>{if(!sureN){sureN=setTimeout(()=>{sureN=0;$('tN').textContent='بدء تقييم جديد'},5000);$('tN').textContent='هيمسح التقديرات اللي وصلت. دوسي تاني للتأكيد';return}clearTimeout(sureN);sureN=0;$('tN').textContent='بدء تقييم جديد';D={seen:D.seen,docs:{},alias:D.alias,own:{},since:Date.now()};v.src='';build();keep();save();note='التقديرات القديمة اتشالت. لما المعلمات يعدّلوا ويبعتوا، الجديدة هتوصل.';draws()};
 build();draws();setTimeout(quiet,600);setInterval(()=>{if(!document.hidden)quiet()},180000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>60000)quiet()});
 }
 // ---------- التسطيب ----------
