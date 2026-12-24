@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تسجيل حصص المعلمات (إدارة أسماء العزازي)</title>
+<meta name="description" content="سجّلي اسمك ومادتك وصفك وعدد حصصك في كل شهر">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="تسجيل حصص المعلمات (إدارة أسماء العزازي)"><meta property="og:description" content="سجّلي اسمك ومادتك وصفك وعدد حصصك في كل شهر"><meta property="og:site_name" content="أسماء العزازي"><meta property="og:locale" content="ar_EG">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10131f);--ink:light-dark(#12162b,#f1f3fc);--soft:light-dark(#555b75,#aab0ca);--line:light-dark(#8f96b3,#626a8c);--band:light-dark(#2340c9,#1c3092);--act:light-dark(#2340c9,#a9b8ff);--on:light-dark(#fff,#10131f);--bad:light-dark(#b3261e,#ffb4ab)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Readex Pro",Tahoma,sans-serif}
+button,input,select{font:inherit;color:inherit}:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+header{background:var(--band);color:#fff;padding:24px 16px}header>*,main{max-width:620px;margin-inline:auto}
+h1{font-size:32px;line-height:1.2;margin-block:0 4px}header p{margin-block:0}
+main{padding:20px 16px 48px}label{display:block;font-size:14px;color:var(--soft)}
+input,select{display:block;width:100%;height:48px;margin-top:4px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:16px}
+fieldset{margin:18px 0 0;padding:14px;border:1px solid var(--line);border-radius:10px}legend{padding:0 6px;font-weight:700}
+.two,.four{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px}.four{grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px}.four select{padding:0 4px;text-align:center}
+.q{margin:14px 0 0;font-size:14px;font-weight:500}
+.x{min-height:44px;margin-top:6px;padding:0;border:0;background:none;color:var(--soft);text-decoration:underline;cursor:pointer}
+#more{width:100%;min-height:48px;margin-top:14px;border:2px solid var(--act);border-radius:10px;background:none;color:var(--act);font-weight:700;cursor:pointer}
+#go{width:100%;min-height:54px;margin-top:14px;border:0;border-radius:10px;background:var(--act);color:var(--on);font-size:18px;font-weight:700;cursor:pointer}button:disabled{opacity:.55}
+#msg{min-height:26px;margin:12px 0 0;font-weight:500}#msg.bad{color:var(--bad)}
+#full{padding:48px 0;text-align:center}#full h2{font-size:26px;margin:0 0 8px}
+</style></head><body>
+<header><h1>تسجيل حصص المعلمات</h1><p>إدارة أسماء العزازي</p></header>
+<main>
+<div id="full" role="status"><h2 id="fh">جاري الفتح…</h2><p id="fp"></p></div>
+<form id="f" novalidate hidden>
+<label>اسم المعلمة<input id="name" autocomplete="name" maxlength="80"></label>
+<div id="ls"></div>
+<button id="more" type="button">+ إضافة صف أو مادة تانية</button>
+<button id="go">تسجيل</button>
+<p id="msg" role="status"></p>
+</form>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),sub=crypto.subtle;
+const HOOK='https://hooks.zapier.com/hooks/catch/29806718/nHlE3uI0tnImthsS/';
+const INBOX='/'+encodeURIComponent('حصص-المعلمات-إدارة-أسماء-العزازي')+'/inbox/';
+const grades=['الأول الابتدائي','الثاني الابتدائي','الثالث الابتدائي','الرابع الابتدائي','الخامس الابتدائي','السادس الابتدائي','الأول الإعدادي','الثاني الإعدادي','الثالث الإعدادي','الأول الثانوي','الثاني الثانوي','الثالث الثانوي'];
+const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
+const un64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const hex=u=>[...u].map(b=>b.toString(16).padStart(2,'0')).join(''),rnd=n=>hex(crypto.getRandomValues(new Uint8Array(n)));
+let pub,k,me;
+const full=(h,p)=>{$('f').hidden=true;$('full').hidden=false;$('fh').textContent=h;$('fp').textContent=p};
+const say=(t,bad)=>{$('msg').textContent=t;$('msg').className=bad?'bad':''};
+const opts=(a,first)=>`<option value="">${first}</option>`+a.map(x=>`<option>${x}</option>`).join('');
+const nums=opts([1,2,3,4,5,6,7,8,9,10],'—');
+function line(x={}){
+  const e=document.createElement('fieldset');e.dataset.i=x.i||rnd(5);
+  e.innerHTML=`<legend></legend><div class="two"><label>المادة<input class="s" maxlength="60" autocomplete="off"></label><label>الصف<select class="g">${opts(grades,'اختاري الصف')}</select></label></div><p class="q">عدد حصص الشهر</p><div class="four">${['الأول','الثاني','الثالث','الرابع'].map(m=>`<label>${m}<select class="m">${nums}</select></label>`).join('')}</div><button class="x" type="button">مسح الصف ده</button>`;
+  e.querySelector('.s').value=x.s||'';e.querySelector('.g').value=x.g||'';e.querySelectorAll('.m').forEach((q,i)=>{q.value=x.m?.[i]||''});
+  e.querySelector('.x').onclick=()=>{e.remove();num()};
+  $('ls').append(e);num();return e;
+}
+function num(){const a=[...$('ls').children];a.forEach((e,i)=>{e.querySelector('legend').textContent=a.length>1?'الصف رقم '+(i+1):'المادة والصف';e.querySelector('.x').hidden=a.length<2});$('more').disabled=a.length>=12}
+const read=()=>({n:$('name').value.trim(),l:[...$('ls').children].map(e=>({i:e.dataset.i,s:e.querySelector('.s').value.trim(),g:e.querySelector('.g').value,m:[...e.querySelectorAll('.m')].map(q=>+q.value||0)}))});
+const keep=o=>{try{localStorage.setItem('join-'+k,JSON.stringify(o))}catch{}};
+async function shut(){try{const r=await fetch(INBOX+k+'/state.json?t='+Date.now(),{cache:'no-store'});return r.ok&&(await r.json()).open===false}catch{return false}}
+const closed=()=>full('التسجيل اتقفل','لو محتاجة تضيفي أو تعدّلي حاجة، كلمي أستاذة أسماء العزازي.');
+async function seal(o){
+  const EC={name:'ECDH',namedCurve:'P-256'},peer=await sub.importKey('raw',pub,EC,false,[]),p=await sub.generateKey(EC,true,['deriveBits']);
+  const bits=await sub.deriveBits({name:'ECDH',public:peer},p.privateKey,256),key=await sub.importKey('raw',await sub.digest('SHA-256',bits),'AES-GCM',false,['encrypt']),iv=crypto.getRandomValues(new Uint8Array(12));
+  const a=[await sub.exportKey('raw',p.publicKey),iv,await sub.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(o)))].map(x=>new Uint8Array(x)),u=new Uint8Array(a.reduce((n,x)=>n+x.length,0));
+  let i=0;for(const x of a){u.set(x,i);i+=x.length}return b64(u);
+}
+$('more').onclick=()=>line().querySelector('.s').focus();
+$('f').onsubmit=async e=>{
+  e.preventDefault();const v=read();
+  if(!v.n){say('اكتبي اسمك الأول.',1);$('name').focus();return}
+  for(const x of $('ls').children)for(const [c,t] of [['.s','اكتبي المادة.'],['.g','اختاري الصف.']]){const q=x.querySelector(c);if(!q.value.trim()){say(t,1);q.focus();return}}
+  $('go').disabled=true;say('جاري التسجيل…');
+  try{
+    if(await shut()){closed();return}
+    me={t:me?.t||rnd(8),...v};keep(me);
+    const r=await fetch(HOOK,{method:'POST',body:new URLSearchParams({k,id:rnd(12),d:await seal({...me,at:Date.now()})})});if(!r.ok)throw 0;
+    me.sent=1;keep(me);$('go').textContent='حفظ التعديل';say('تسجيلك اتبعت لأستاذة أسماء. لو عايزة تعدّلي، افتحي نفس الرابط من نفس الجهاز.');
+  }catch{say('التسجيل ما اتبعتش. اتأكدي من النت وجربي تاني.',1)}
+  $('go').disabled=false;
+};
+async function start(){
+  try{pub=un64(location.hash.slice(1));if(pub.length!==65)throw 0;await sub.importKey('raw',pub,{name:'ECDH',namedCurve:'P-256'},false,[])}
+  catch{full('الرابط ناقص','اطلبي من أستاذة أسماء العزازي تبعت لك رابط التسجيل تاني، وافتحيه زي ما هو.');return}
+  k=hex(new Uint8Array(await sub.digest('SHA-256',pub)).slice(0,8));
+  if(await shut()){closed();return}
+  try{me=JSON.parse(localStorage.getItem('join-'+k))}catch{}
+  $('ls').textContent='';$('name').value=me?.n||'';(me?.l?.length?me.l:[{}]).forEach(line);
+  if(me?.sent){$('go').textContent='حفظ التعديل';say('إنتِ مسجلة قبل كده. عدّلي اللي عايزاه واضغطي حفظ التعديل.')}
+  $('full').hidden=true;$('f').hidden=false;
+}
+addEventListener('hashchange',()=>location.reload());start();
+}
+</script></body></html>
