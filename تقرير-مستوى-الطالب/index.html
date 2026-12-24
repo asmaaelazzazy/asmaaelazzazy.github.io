@@ -2,10 +2,10 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>تقرير مستوى الطالب - أكاديمية بريق</title>
-<meta name="description" content="اكتبي اسم الطالب، واختاري المرحلة والصف وتقدير كل مادة، وحمّلي التقرير PDF">
-<meta property="og:title" content="تقرير مستوى الطالب"><meta property="og:description" content="اكتبي الاسم، واختاري الصف وتقدير كل مادة، وحمّلي التقرير PDF"><meta property="og:site_name" content="أكاديمية بريق"><meta property="og:locale" content="ar_EG">
+<meta name="description" content="اكتبي اسم الطالب، واختاري المرحلة والصف وتقدير كل مادة، وحمّلي التقرير صورة">
+<meta property="og:title" content="تقرير مستوى الطالب"><meta property="og:description" content="اكتبي الاسم، واختاري الصف وتقدير كل مادة، وحمّلي التقرير صورة"><meta property="og:site_name" content="أكاديمية بريق"><meta property="og:locale" content="ar_EG">
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/svg+xml" href="icon.svg"><meta name="apple-mobile-web-app-title" content="تقرير المستوى"><meta name="theme-color" content="#1F7F86">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&family=Lalezar&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Lalezar&display=swap">
 <style>
 :root{color-scheme:light;--o:#E2592A;--t:#1F7F86;--n:#17333B;--c:#fdf8ec;--line:#b9c9c6}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -46,7 +46,7 @@ input,select{height:52px}textarea{min-height:110px;resize:vertical;display:block
 <header><div class="in">
 <img id="lg" alt="لوجو أكاديمية بريق"><h1>تقرير مستوى الطالب</h1>
 <div class="acts">
-<button id="dl" type="button"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v13M8.500 11.500L14 17l5.500-5.500M4 24h20"/></svg>تحميل PDF</button>
+<button id="dl" type="button"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v13M8.500 11.500L14 17l5.500-5.500M4 24h20"/></svg>تحميل كصورة</button>
 <button id="im" type="button"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="14" height="24" rx="3"/><path d="M14 7v8M11 12l3 3 3-3M12.500 22h3"/></svg>تسطيب على الموبايل</button>
 <button id="ic" type="button"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="24" height="16" rx="2.500"/><path d="M14 7.500v7M11 12l3 3 3-3M9 25h10M14 20v5"/></svg>تسطيب على الكمبيوتر</button>
 </div><p id="how" role="status" hidden></p>
@@ -83,11 +83,17 @@ const W=1240,H=1754,O='#E2592A',T='#1F7F86',N='#17333B',C='#fdf8ec',LC=[T,N,O,O]
 const hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),pale=(c,k)=>'#'+hx(c).map(q=>Math.round(255-(255-q)*k).toString(16).padStart(2,'0')).join('');
 const logoSrc='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1188" height="912" viewBox="0 0 1188 912" fill-rule="evenodd"><path d="${LOGO.s}" fill="${pale(O,.32)}"/><path d="${LOGO.a}" fill="${O}"/><path d="${LOGO.m}" fill="${T}"/><path d="${LOGO.l}" fill="${pale(T,.45)}"/><path d="M936 494C900 520 896 602 930 632M990 506C950 500 928 536 934 570C940 602 968 608 986 594V560H940" fill="none" stroke="${T}" stroke-width="5" stroke-linecap="round" opacity=".7"/></svg>`);
 $('lg').src=logoSrc;
-const logo=new Image(),ready=Promise.all([new Promise((r,j)=>{logo.onload=r;logo.onerror=j;logo.src=logoSrc}),...['400 40px Lalezar','700 40px Cairo','800 40px Cairo','600 40px Cairo','400 40px "Aref Ruqaa"'].map(f=>document.fonts.load(f,'تقرير').catch(()=>{}))]);
+const logo=new Image(),ready=Promise.all([new Promise((r,j)=>{logo.onload=r;logo.onerror=j;logo.src=logoSrc}),...['400 40px Lalezar','700 40px Cairo','800 40px Cairo','600 40px Cairo'].map(f=>document.fonts.load(f,'تقرير').catch(()=>{}))]);
 const box=(x,a,b,w,h,r,fill,line,lw)=>{x.beginPath();x.roundRect(a,b,w,h,r);if(fill){x.fillStyle=fill;x.fill()}if(line){x.strokeStyle=line;x.lineWidth=lw;x.stroke()}};
 const fit=(x,t,mw,s,wt,fam)=>{do x.font=`${wt} ${s}px ${fam}`;while(x.measureText(t).width>mw&&(s-=2)>18);return s};
 const CA='Cairo, Tahoma, sans-serif',LA='Lalezar, Cairo, sans-serif';
 function wrap(x,t,mw){const out=[];for(const p of t.split('\n')){let l='';for(let w of p.split(/\s+/)){while(x.measureText(w).width>mw){let k=w.length;while(k>1&&x.measureText(w.slice(0,k)).width>mw)k--;if(l){out.push(l);l=''}out.push(w.slice(0,k));w=w.slice(k)}const q=l?l+' '+w:w;if(x.measureText(q).width>mw){out.push(l);l=w}else l=q}out.push(l)}return out}
+// إمضاء بخط الإيد: قلم سمكه بيتغير مع اتجاه الحركة
+const SIG=[[9,[196,-128],[176,-60],[168,34],[150,52],[128,20],[116,-6],[104,26],[88,-4],[74,28],[56,-2],[34,40],[6,-66],[34,-96],[40,-40],[-6,34],[-46,28],[-60,-112],[-66,24],[-92,44],[-112,2],[-136,40],[-168,8],[-190,74],[-266,84],[-286,24],[-206,-14],[-40,4],[130,2],[292,-40]],[5.5,[70,-150],[-40,-128],[-190,-60],[-252,30],[-160,104],[40,84],[250,40]],[6,[-18,-60],[-28,-92],[-6,-104]],[8,[-120,-34],[-136,-52]],[8,[-168,-30],[-184,-46]]];
+function sign(x,cx,cy,k){x.save();x.translate(cx,cy);x.scale(k,k);x.rotate(-.16);x.fillStyle=N;
+  for(const [w,...P] of SIG){const p=[],n=P.length;for(let i=0;i<n-1;i++){const a=P[Math.max(0,i-1)],b=P[i],c=P[i+1],d=P[Math.min(n-1,i+2)];for(let t=0;t<1;t+=.02)p.push([0,1].map(j=>.5*(2*b[j]+(c[j]-a[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t*t+(3*b[j]-a[j]-3*c[j]+d[j])*t*t*t)))}p.push(P[n-1]);
+    for(let i=1;i<p.length;i++){const [a,b]=p[i-1],[c,d]=p[i],u=i/p.length,tip=Math.min(1,u/.06,(1-u)/.12),q=Math.max(.8,w*(.22+.78*Math.abs(Math.sin(Math.atan2(d-b,c-a)-.9)))*(.25+.75*tip)/2),m=Math.max(1,Math.hypot(c-a,d-b)/1.2);for(let j=0;j<m;j++){x.beginPath();x.arc(a+(c-a)*j/m,b+(d-b)*j/m,q,0,7);x.fill()}}}
+  x.restore()}
 function paint(cv,k){
   cv.width=W*k;cv.height=H*k;const x=cv.getContext('2d');x.scale(k,k);x.direction='rtl';x.textBaseline='alphabetic';
   x.fillStyle=C;x.fillRect(0,0,W,H);
@@ -110,12 +116,12 @@ function paint(cv,k){
     for(let j=0;j<4;j++){const cx=R-sw-cw*(j+.5),r=Math.min(36,rh*.32);x.beginPath();x.arc(cx,my,r,0,7);if(v.m[s]===j){x.fillStyle=LC[j];x.fill();x.beginPath();x.moveTo(cx-r*.48,my+r*.04);x.lineTo(cx-r*.12,my+r*.4);x.lineTo(cx+r*.5,my-r*.36);x.strokeStyle='#fff';x.lineWidth=r*.24;x.lineCap=x.lineJoin='round';x.stroke()}else{x.strokeStyle='#c4d3d1';x.lineWidth=3;x.stroke()}}});
   x.strokeStyle='#cfdddb';x.lineWidth=2;for(let j=0;j<4;j++){x.beginPath();x.moveTo(R-sw-cw*j,y0+hh);x.lineTo(R-sw-cw*j,y0+th);x.stroke()}x.restore();box(x,L,y0,R-L,th,22,null,N,4);
   // الملاحظات
-  if(note){const ny=y0+th+46,nh=1490-ny;box(x,L,ny,R-L,nh,22,'#fff',O,4);x.font=`700 30px ${CA}`;const lw=x.measureText('ملاحظات').width+52;box(x,R-lw-26,ny-26,lw,52,26,O);x.textAlign='center';x.fillStyle='#fff';x.fillText('ملاحظات',R-26-lw/2,ny+10);
+  if(note){const ny=y0+th+46,nh=1460-ny;box(x,L,ny,R-L,nh,22,'#fff',O,4);x.font=`700 30px ${CA}`;const lw=x.measureText('ملاحظات').width+52;box(x,R-lw-26,ny-26,lw,52,26,O);x.textAlign='center';x.fillStyle='#fff';x.fillText('ملاحظات',R-26-lw/2,ny+10);
     let s=36,ls;for(;;s-=2){x.font=`600 ${s}px ${CA}`;ls=wrap(x,note,R-L-76);if(ls.length*s*1.55<=nh-56||s<=16)break}
     x.textAlign='right';x.fillStyle=N;ls.forEach((t,i)=>x.fillText(t,R-38,ny+44+s*.95+i*s*1.55))}
   // التوقيع
-  x.textAlign='center';x.fillStyle=T;x.font=`700 36px ${CA}`;x.fillText('مديرة الأكاديمية',360,1560);
-  x.fillStyle=N;x.font='400 74px "Aref Ruqaa", Cairo, sans-serif';x.fillText('أستاذة أسماء العزازي',360,1650);
+  x.textAlign='center';x.fillStyle=T;x.font=`700 38px ${CA}`;x.fillText('مديرة الأكاديمية',900,1575);
+  x.fillStyle=N;x.font=`800 42px ${CA}`;x.fillText('أستاذة أسماء العزازي',900,1632);sign(x,370,1600,.74);
   x.fillStyle=T;x.fillRect(0,H-34,W,34);x.fillStyle=O;x.fillRect(0,H-44,W,10);
 }
 // ---------- الصفحة ----------
@@ -138,11 +144,6 @@ pick('ty',k=>{v.ty=+k;press('ty',v.ty);subjects();save()});
 $('cl').onchange=e=>{v.c=+e.target.value;if(v.c>=0){v.st=stageOf(v.c);v.ty=typeOf(v.c)}press('st',v.st);press('ty',v.ty);classes();subjects();save();say('')};
 $('sub').onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset.s,k=+b.dataset.v;if(v.m[s]===k)delete v.m[s];else v.m[s]=k;for(const c of b.parentNode.children)c.setAttribute('aria-pressed',String(v.m[s]===+c.dataset.v));save();say('')};
 let sure=0;$('new').onclick=()=>{if(!sure){sure=setTimeout(()=>{sure=0;$('new').textContent='تقرير جديد'},4000);$('new').textContent='هيمسح اللي مكتوب. دوسي تاني للتأكيد';return}clearTimeout(sure);sure=0;$('new').textContent='تقرير جديد';v={...blank(),st:v.st,c:v.c,ty:v.ty};ui();say('');$('nm').focus()};
-// ملف PDF بصفحة A4 واحدة
-function pdf(jpg,w,h){const enc=new TextEncoder,parts=[],off=[];let n=0;const put=p=>{const b=typeof p==='string'?enc.encode(p):p;parts.push(b);n+=b.length},obj=(i,s)=>{off[i]=n;put(`${i} 0 obj\n${s}\nendobj\n`)},cs='q 595.28 0 0 841.89 0 0 cm /I Do Q';
-  put('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,'<</Type/Pages/Kids[3 0 R]/Count 1>>');obj(3,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</I 4 0 R>>>>/Contents 5 0 R>>');
-  off[4]=n;put(`4 0 obj\n<</Type/XObject/Subtype/Image/Width ${w}/Height ${h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpg.length}>>\nstream\n`);put(jpg);put('\nendstream\nendobj\n');
-  obj(5,`<</Length ${cs.length}>>\nstream\n${cs}\nendstream`);const x=n;put('xref\n0 6\n0000000000 65535 f \n'+[1,2,3,4,5].map(i=>String(off[i]).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);return new Blob(parts,{type:'application/pdf'})}
 const ua=navigator.userAgent,ios=/iPhone|iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),mob=ios||/Android/.test(ua);
 async function give(b,name){if(ios){const f=new File([b],name,{type:b.type});if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return 'التقرير جاهز.'}catch(e){if(e.name==='AbortError')return 'التحميل اتلغى.'}}}
   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000);return 'التقرير نزل في التنزيلات.'}
@@ -151,8 +152,8 @@ $('dl').onclick=async()=>{
   if(!v.name)return stop('اكتبي اسم الطالب الأول.',$('nm'));if(v.c<0)return stop('اختاري الصف الأول.',$('cl'));
   const miss=TYP[v.ty].s.filter(s=>!(v.m[s]>=0));if(miss.length===TYP[v.ty].s.length)return stop('اختاري تقدير مادة واحدة على الأقل.',$('sub'));
   $('dl').disabled=true;say('بجهّز التقرير…');
-  try{await ready;const c=document.createElement('canvas');paint(c,2);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.93));if(!b)throw 0;
-    const t=await give(pdf(new Uint8Array(await b.arrayBuffer()),c.width,c.height),'تقرير مستوى - '+v.name.replace(/[^\p{L}\p{M}\p{N} _-]/gu,' ').trim()+'.pdf');say(t+(miss.length?' مواد من غير تقدير ومش ظاهرة: '+miss.join('، ')+'.':''))}
+  try{await ready;const c=document.createElement('canvas');paint(c,2);const b=await new Promise(r=>c.toBlob(r,'image/png'));if(!b)throw 0;
+    const t=await give(b,'تقرير مستوى - '+v.name.replace(/[^\p{L}\p{M}\p{N} _-]/gu,' ').trim()+'.png');say(t+(miss.length?' مواد من غير تقدير ومش ظاهرة: '+miss.join('، ')+'.':''))}
   catch{say('التحميل ما تمش. جربي تاني.')}
   $('dl').disabled=false};
 // ---------- التسطيب ----------
