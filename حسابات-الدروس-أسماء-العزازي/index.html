@@ -15,7 +15,7 @@ main{max-width:1060px;margin:auto;padding:20px max(12px,2vw) 90px}
 #title{flex:1 1 260px;min-width:0;font:800 24px/1.4 Cairo,Tahoma,sans-serif;border:0;border-bottom:2px solid transparent;background:none;color:inherit;padding:4px 2px}
 #title:hover,#title:focus{border-color:var(--line)}
 button{font:600 15px/1.3 Cairo,Tahoma,sans-serif;min-height:44px;padding:8px 18px;border-radius:8px;border:1px solid var(--line);background:var(--in);color:var(--ink);cursor:pointer}
-button.main{background:#16404d;border-color:#16404d;color:#fff}button:disabled{opacity:.5}
+#ins svg{flex:none}#ins{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#f2b134;border-color:#f2b134;color:#16303a}button.main{background:#16404d;border-color:#16404d;color:#fff}button:disabled{opacity:.5}
 :focus-visible{outline:3px solid #2f8f9d;outline-offset:1px}
 #st{color:var(--mut);font-size:14px;min-height:21px;margin:0 0 10px}
 table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
@@ -37,9 +37,9 @@ tfoot th,#sum tbody th{text-align:right;padding:4px 8px}
 .tot th,.tot td{color:var(--exp);background:var(--soft);font-weight:800;height:44px}.r th{font-weight:800!important}
 .pro th,.pro td{background:var(--prob);color:var(--pro);font-weight:800;font-size:18px;height:52px}.pro th{font-weight:800!important}.pro td.neg{color:var(--neg)}
 #toast{position:fixed;inset-inline:12px;bottom:16px;margin:auto;max-width:420px;background:#16303a;color:#fff;border-radius:10px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}#toast button{background:none;color:#fff;border-color:#7da0ab}
-@media(max-width:560px){main{padding-inline:8px}col.k{width:13%}col.n{width:31%}col.n2{width:44%}col.s,col.g,.sj{display:none}select.mg{display:block!important}.ms{display:flex!important}col.x{width:26px}thead th{font-size:12px;padding:7px 2px}td input{font-size:16px;padding:0 1px}td.nm input{padding:0 6px 0 2px}td.nm>span{display:none}tfoot th,#sum tbody th{font-size:13px;padding:4px 5px}tfoot td,.r td,.tot td{font-size:14px}.pro td{font-size:15px}.bar button{flex:1}#title{font-size:21px;flex-basis:100%}}
+@media(max-width:560px){main{padding-inline:8px}col.k{width:13%}col.n{width:31%}col.n2{width:44%}col.s,col.g,.sj{display:none}select.mg{display:block!important}.ms{display:flex!important}col.x{width:26px}thead th{font-size:12px;padding:7px 2px}td input{font-size:16px;padding:0 1px}td.nm input{padding:0 6px 0 2px}td.nm>span{display:none}tfoot th,#sum tbody th{font-size:13px;padding:4px 5px}tfoot td,.r td,.tot td{font-size:14px}.pro td{font-size:15px}.bar button{flex:1}#ins{flex:1 1 100%!important}#title{font-size:21px;flex-basis:100%}}
 .bk{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:28px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}.bk span{flex:1 1 260px}</style></head><body><main>
-<div class="bar"><input id="title" aria-label="عنوان الكشف" value="حسابات الدروس (أسماء العزازي)"><button class="main" id="pdf">PDF الحسابات كاملة</button><button id="pdf2">PDF الاسم والصف والمواد</button><button id="ins">تسطيب البرنامج</button></div>
+<div class="bar"><input id="title" aria-label="عنوان الكشف" value="حسابات الدروس (أسماء العزازي)"><button class="main" id="pdf">PDF الحسابات كاملة</button><button id="pdf2">PDF الاسم والصف والمواد</button><button id="ins"><svg width="18" height="24" viewBox="0 0 20 26" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="16" height="22" rx="3"/><path d="M10 7v8M6.500 11.500l3.500 3.500 3.500-3.500M8 20h4"/></svg><span id="insT">تسطيب على الكمبيوتر</span></button></div>
 <p id="st" role="status">بحمّل البيانات…</p>
 <table id="stu"><colgroup><col class="k"><col class="n"><col class="g"><col class="s"><col><col><col><col><col class="x"></colgroup>
 <thead><tr><th scope="col">الكود</th><th scope="col">اسم الطالب</th><th scope="col" class="sj">الصف</th><th scope="col" class="sj">المواد</th><th scope="col">اشتراك الشهر الأول</th><th scope="col">اشتراك الشهر التاني</th><th scope="col">اشتراك الشهر التالت</th><th scope="col">اشتراك الشهر الرابع</th><th aria-label="حذف"></th></tr></thead>
@@ -178,7 +178,7 @@ async function exp(only){
 $('pdf').onclick=()=>exp(false);$('pdf2').onclick=()=>exp(true);
 let ask=null;const app=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 const HOW=/iPhone|iPad/.test(navigator.userAgent)?'اضغطي زرار المشاركة (مربع وسهم لفوق)، واختاري «إضافة إلى الشاشة الرئيسية».':/Android/.test(navigator.userAgent)?'اضغطي ⋮ فوق في Chrome، واختاري «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».':'افتحي الرابط في Chrome أو Edge، واضغطي علامة التسطيب في آخر خانة العنوان.';
-$('ins').hidden=app();addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});addEventListener('appinstalled',()=>{$('ins').hidden=true;$('st').textContent='البرنامج اتسطّب. هتلاقي أيقونته على جهازك.'});
+if(/iPhone|iPad|Android/.test(navigator.userAgent))$('insT').textContent='تسطيب على الموبايل';$('ins').hidden=app();addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});addEventListener('appinstalled',()=>{$('ins').hidden=true;$('st').textContent='البرنامج اتسطّب. هتلاقي أيقونته على جهازك.'});
 $('ins').onclick=async()=>{if(!ask){$('st').textContent=HOW;return}const a=ask;ask=null;a.prompt();await a.userChoice.catch(()=>{})};
 $('bk').onclick=()=>{const a=mk('a',{href:URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'})),download:'نسخة حسابات الدروس '+new Date().toLocaleDateString('en-CA')+'.json'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000);$('st').textContent='النسخة الاحتياطية اتبعت للتنزيلات.'};
 $('rs').onclick=()=>$('rf').click();
