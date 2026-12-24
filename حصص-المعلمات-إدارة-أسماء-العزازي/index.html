@@ -5,7 +5,7 @@
 <meta name="description" content="جدول حصص المعلمات في كل شهر، ومجموع الحصص لكل صف ومادة">
 <meta property="og:title" content="حصص المعلمات (إدارة أسماء العزازي)"><meta property="og:description" content="جدول حصص المعلمات في كل شهر، ومجموع الحصص لكل صف ومادة"><meta property="og:site_name" content="أسماء العزازي"><meta property="og:locale" content="ar_EG">
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/svg+xml" href="icon.svg"><meta name="theme-color" content="#2340c9"><meta name="apple-mobile-web-app-title" content="حصص المعلمات">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&family=Cairo:wght@400;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#10131f);--ink:light-dark(#12162b,#f1f3fc);--soft:light-dark(#555b75,#aab0ca);--line:light-dark(#8f96b3,#626a8c);--band:light-dark(#2340c9,#1c3092);--act:light-dark(#2340c9,#a9b8ff);--on:light-dark(#fff,#10131f);--sun:#ffd23f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -52,12 +52,13 @@ thead th{background:var(--band);color:#fff;font-size:14px;font-weight:500;paddin
 .pick.nil{color:var(--soft)}
 #tt b{font-size:18px}
 .del{width:100%;height:56px;padding:0;border:0;background:none;color:var(--soft);font-size:22px;cursor:pointer}
-.c1{width:18%}.c2{width:14%}.c3{width:17%}.c5{width:9%}.c6{width:5%}.k1{width:22%}.k2{width:19%}.k4{width:12%}.n{display:none}
+.c1{width:18%}.c2{width:14%}.c3{width:17%}.c5{width:9%}.c6{width:5%}.k1{width:22%}.k2{width:19%}.k4{width:12%}
 @media(max-width:700px){main.in{padding-inline:8px}thead th{font-size:11px;padding:6px 1px}#tt tbody{font-size:13px}#tt textarea{padding:10px 2px;line-height:18px}#tt textarea:focus{font-size:16px}#tt .m{font-size:16px}#tt b{font-size:15px}
-.c1{width:17%}.c2{width:15%}.c3{width:16%}.c5{width:11%}.c6{width:5.5%}.w{display:none}.n{display:inline;font-size:13px}#tt .tl{font-size:10px;white-space:nowrap}#gt{font-size:13px}}
+table{font-family:Cairo,"Readex Pro",Tahoma,sans-serif}.c1{width:15%}.c2{width:14.5%}.c3{width:14%}.m5{width:9.7%}.c5{width:10.3%}.c6{width:5%}#gt .m5{width:10.5%}thead tr+tr th{font-size:min(10px,2.55vw);padding-inline:0;white-space:nowrap}#tt thead th[rowspan]{padding-inline:0}#tt .tl{font-size:min(10px,2.55vw);white-space:nowrap}#gt{font-size:13px}}
 h2{font-size:26px;line-height:1.25;margin:44px 0 0}
 #gt td,#gt tbody th{padding:9px 4px}#gt tbody th{font-weight:700}#gt .all{font-weight:700}
 #gt .gs td{background:light-dark(#e6eaff,#222b56);font-weight:700}#gt .no{color:var(--soft)}
+@media(max-width:380px){#tt tbody{font-size:12px}}
 #toast{position:fixed;inset-inline:16px;bottom:16px;max-width:420px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:8px 16px;border-radius:10px;background:var(--ink);color:var(--bg)}
 #undo{min-height:44px;border:0;background:none;font-weight:700;text-decoration:underline;cursor:pointer}
 </style>
@@ -66,9 +67,9 @@ h2{font-size:26px;line-height:1.25;margin:44px 0 0}
 <section id="reg"><h2 id="regH">تسجيل المعلمات</h2><p id="regP" role="status"></p>
 <div class="acts"><button id="link" type="button">نسخ رابط التسجيل</button><a id="wa" target="_blank" rel="noopener" href="#" hidden>إرسال على واتساب</a><button id="stop" type="button" hidden>إيقاف التسجيل</button></div></section>
 <p id="empty" hidden>لسه مفيش معلمات. اضغطي «إضافة معلمة» وابدئي بأول اسم.</p>
-<div class="tb" id="tw" hidden><table id="tt"><colgroup><col class="c1"><col class="c2"><col class="c3"><col span="5"><col class="c5"><col class="c6"></colgroup><thead><tr><th rowspan="2">اسم المعلمة</th><th rowspan="2">المادة</th><th rowspan="2">الصف</th><th colspan="5">عدد حصص الشهر</th><th rowspan="2" class="tl">المجموع</th><th rowspan="2" aria-label="مسح"></th></tr><tr><th><span class="w">الأول</span><span class="n">1</span></th><th><span class="w">الثاني</span><span class="n">2</span></th><th><span class="w">الثالث</span><span class="n">3</span></th><th><span class="w">الرابع</span><span class="n">4</span></th><th><span class="w">الخامس</span><span class="n">5</span></th></tr></thead><tbody id="list"></tbody></table></div>
+<div class="tb" id="tw" hidden><table id="tt"><colgroup><col class="c1"><col class="c2"><col class="c3"><col span="4"><col class="m5"><col class="c5"><col class="c6"></colgroup><thead><tr><th rowspan="2">اسم المعلمة</th><th rowspan="2">المادة</th><th rowspan="2">الصف</th><th colspan="5">عدد حصص الشهر</th><th rowspan="2" class="tl">المجموع</th><th rowspan="2" aria-label="مسح"></th></tr><tr><th>الأول</th><th>الثاني</th><th>الثالث</th><th>الرابع</th><th>الخامس</th></tr></thead><tbody id="list"></tbody></table></div>
 <h2>مجموع الحصص لكل صف</h2>
-<div class="tb"><table id="gt"><colgroup><col class="k1"><col class="k2"><col span="5"><col class="k4"></colgroup><thead><tr><th rowspan="2">الصف</th><th rowspan="2">المادة</th><th colspan="5">مجموع حصص الشهر</th><th rowspan="2">كل الشهور</th></tr><tr><th><span class="w">الأول</span><span class="n">1</span></th><th><span class="w">الثاني</span><span class="n">2</span></th><th><span class="w">الثالث</span><span class="n">3</span></th><th><span class="w">الرابع</span><span class="n">4</span></th><th><span class="w">الخامس</span><span class="n">5</span></th></tr></thead><tbody id="gb"></tbody></table></div>
+<div class="tb"><table id="gt"><colgroup><col class="k1"><col class="k2"><col span="4"><col class="m5"><col class="k4"></colgroup><thead><tr><th rowspan="2">الصف</th><th rowspan="2">المادة</th><th colspan="5">مجموع حصص الشهر</th><th rowspan="2">كل الشهور</th></tr><tr><th>الأول</th><th>الثاني</th><th>الثالث</th><th>الرابع</th><th>الخامس</th></tr></thead><tbody id="gb"></tbody></table></div>
 </main>
 <div id="toast" role="status" hidden><span>اتمسحت المعلمة</span><button id="undo" type="button">تراجع</button></div>
 <script>
