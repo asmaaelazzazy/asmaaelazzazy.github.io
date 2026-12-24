@@ -24,7 +24,7 @@ input,select,textarea{display:block;width:100%;margin-top:4px;padding:8px 12px;b
 .del{flex:none;width:44px;height:44px;border:0;border-radius:12px;background:none;font-size:24px;line-height:1;color:#8a3a1f}
 .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.seg button{min-height:46px;padding:2px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-weight:700;font-size:14px}
 .seg [aria-pressed=true]{background:var(--t);border-color:var(--t);color:#fff}.seg [data-v="1"][aria-pressed=true]{background:var(--n);border-color:var(--n)}.seg [data-v="2"][aria-pressed=true],.seg [data-v="3"][aria-pressed=true]{background:var(--o);border-color:var(--o)}
-.st .nt{height:44px;margin:0;font-size:15px}
+.nl{font-size:15px}.st .nt{min-height:72px;font-size:16px;font-weight:400;resize:vertical}
 .b2{min-height:48px;padding:4px 16px;border:2px solid var(--t);border-radius:12px;background:none;color:var(--t);font-weight:700}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.acts .b2{flex:1 1 150px}.rm{border-color:transparent;color:#8a3a1f;text-decoration:underline}
 #more{width:100%;margin-top:16px}#go{width:100%;min-height:58px;margin-top:16px;border:0;border-radius:14px;background:var(--o);color:#fff;font-size:20px;font-weight:800}button:disabled{opacity:.55}
@@ -63,7 +63,7 @@ const say=(t,bad)=>{$('msg').textContent=t;$('msg').className=bad?'bad':''};
 const opts=(a,first)=>`<option value="">${first}</option>`+a.map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
 function student(box,x=['',-1,'']){
   const e=document.createElement('div');e.className='st';e.dataset.v=x[1];
-  e.innerHTML=`<div class="top"><b></b><input class="nm" maxlength="60" aria-label="اسم الطالب" placeholder="اسم الطالب"><button class="del" type="button" aria-label="مسح الطالب">×</button></div><div class="seg" role="group" aria-label="التقدير">${LV.map((l,i)=>`<button type="button" data-v="${i}" aria-pressed="${x[1]===i}">${l}</button>`).join('')}</div><input class="nt" maxlength="120" aria-label="ملاحظة" placeholder="ملاحظة (اختياري)">`;
+  e.innerHTML=`<div class="top"><b></b><input class="nm" maxlength="60" aria-label="اسم الطالب" placeholder="اسم الطالب"><button class="del" type="button" aria-label="مسح الطالب">×</button></div><div class="seg" role="group" aria-label="التقدير">${LV.map((l,i)=>`<button type="button" data-v="${i}" aria-pressed="${x[1]===i}">${l}</button>`).join('')}</div><label class="nl">ملاحظات عن الطالب (اختياري)<textarea class="nt" rows="2" maxlength="150"></textarea></label>`;
   e.querySelector('.nm').value=x[0];e.querySelector('.nt').value=x[2]||'';
   e.querySelector('.del').onclick=()=>{e.remove();if(!box.children.length)student(box);count(box)};
   e.querySelector('.seg').onclick=q=>{const b=q.target.closest('button');if(!b)return;e.dataset.v=e.dataset.v===b.dataset.v?-1:b.dataset.v;for(const c of b.parentNode.children)c.setAttribute('aria-pressed',String(c.dataset.v===e.dataset.v));draft()};
@@ -77,8 +77,8 @@ function group(x={}){
   (x.l?.length?x.l:[undefined]).forEach(y=>student(box,y));
   q('.g').onchange=()=>{subs();draft()};
   q('.add').onclick=()=>{if(box.children.length<80)student(box).querySelector('.nm').focus()};
-  q('.many').onclick=()=>{q('.pst').hidden=!q('.pst').hidden;if(!q('.pst').hidden)q('textarea').focus()};
-  q('.put').onclick=()=>{const a=q('textarea').value.split('\n').map(t=>tidy(t.replace(/^\s*[\d٠-٩]+\s*[-.)،:]?\s*/,'')).slice(0,60)).filter(Boolean),has=new Set([...box.querySelectorAll('.nm')].map(n=>same(n.value)));for(const t of a)if(!has.has(same(t))&&box.children.length<80){has.add(same(t));const free=[...box.children].find(s=>!s.querySelector('.nm').value&&s.dataset.v==='-1');if(free)free.querySelector('.nm').value=t;else student(box,[t,-1,''])}q('textarea').value='';q('.pst').hidden=true;draft()};
+  q('.many').onclick=()=>{q('.pst').hidden=!q('.pst').hidden;if(!q('.pst').hidden)q('.pst textarea').focus()};
+  q('.put').onclick=()=>{const a=q('.pst textarea').value.split('\n').map(t=>tidy(t.replace(/^\s*[\d٠-٩]+\s*[-.)،:]?\s*/,'')).slice(0,60)).filter(Boolean),has=new Set([...box.querySelectorAll('.nm')].map(n=>same(n.value)));for(const t of a)if(!has.has(same(t))&&box.children.length<80){has.add(same(t));const free=[...box.children].find(s=>!s.querySelector('.nm').value&&s.dataset.v==='-1');if(free)free.querySelector('.nm').value=t;else student(box,[t,-1,''])}q('.pst textarea').value='';q('.pst').hidden=true;draft()};
   let sure=0;q('.rm').onclick=()=>{if(!sure){sure=1;q('.rm').textContent='دوسي تاني للتأكيد';setTimeout(()=>{sure=0;q('.rm').textContent='مسح الصف ده كله'},4000);return}e.remove();num();draft()};
   $('ls').append(e);num();return e}
 function num(){const a=[...$('ls').children];a.forEach((e,i)=>{e.querySelector('legend').textContent=a.length>1?'الصف رقم '+(i+1):'الصف والمادة';e.querySelector('.rm').hidden=a.length<2});$('more').disabled=a.length>=15}
