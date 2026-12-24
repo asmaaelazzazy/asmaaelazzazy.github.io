@@ -165,7 +165,14 @@ function sign(x,t,cx,y,mw){
 const logos={},hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),pale=(c,k)=>'#'+hx(c).map(v=>Math.round(255-(255-v)*k).toString(16).padStart(2,'0')).join('');
 const logoSvg=(m,a,s=pale(a,.5),l=pale(m,.62))=>`<svg xmlns="http://www.w3.org/2000/svg" width="1188" height="912" viewBox="0 0 1188 912" fill-rule="evenodd"><path d="${LOGO.s}" fill="${s}"/><path d="${LOGO.a}" fill="${a}"/><path d="${LOGO.m}" fill="${m}"/><path d="${LOGO.l}" fill="${l}"/><path d="M936 494C900 520 896 602 930 632M990 506C950 500 928 536 934 570C940 602 968 608 986 594V560H940" fill="none" stroke="${m}" stroke-width="5" stroke-linecap="round" opacity=".7"/></svg>`;
 const logoPic=i=>logos[i]||=load('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(logoSvg(...LOGO_COLORS[i])));
-// v = {name, teacher, g:'' | 'm' | 'f', hint:true يورّي مكان الأسماء}
+// سطر المادة: «تقديرًا للتفوق الدراسي في مادة» وبعده اسم المادة أو مكانها الفاضي
+const REASON='تقديرًا للتفوق الدراسي في مادة';
+function reason(x,d,sub){
+  const cx=d.cx||CX;let s=d.r.s,a,b,g;
+  do{x.font=`700 ${s}px "Cairo", Cairo, Tahoma, sans-serif`;a=x.measureText(REASON).width;b=sub?x.measureText(sub).width:s*6;g=s*.3;if(a+g+b<=1160||s<=30)break;s-=2}while(true);
+  const right=cx+(a+g+b)/2;return{s,y:d.r.y-(d.r.s-s)*.3,textX:right-a/2,subX:right-a-g-b/2,subW:b};
+}
+// v = {name, subject, teacher, g:'' | 'm' | 'f', hint:true يورّي مكان الأسماء}
 async function drawCert(cv,i,v,width){
   const d=DESIGNS[i],[bg,lg]=await Promise.all([pic(i),logoPic(i),...FONTS.map(f=>document.fonts.load(f,'شهادة'))]),k=width/W,x=cv.getContext('2d');
   cv.width=width;cv.height=Math.round(H*k);x.setTransform(k,0,0,k,0,0);x.drawImage(bg,0,0,W,H);
@@ -177,6 +184,9 @@ async function drawCert(cv,i,v,width){
   say('شهادة تقدير',d.t);say('تتقدم أكاديمية بريق بخالص الشكر والتقدير',d.sub);
   say({m:'إلى الطالب',f:'إلى الطالبة'}[v.g]||'إلى الطالب / الطالبة',d.to);
   if(v.name)say(v.name,d.n);
-  say('تقديرًا للتفوق والاجتهاد والتميز الدراسي',d.r);say('مع أطيب الأمنيات بدوام النجاح والتوفيق',{...d.r,y:d.r.y+d.r.l});
+  const q=reason(x,d,v.subject);x.fillStyle=d.r.c;x.fillText(REASON,q.textX,q.y);
+  if(v.subject){x.fillStyle=d.to.c;x.fillText(v.subject,q.subX,q.y)}
+  else{x.save();x.strokeStyle=d.r.c;x.lineWidth=5;x.lineCap='round';x.setLineDash([1,14]);x.beginPath();x.moveTo(q.subX-q.subW/2,q.y+4);x.lineTo(q.subX+q.subW/2,q.y+4);x.stroke();x.restore()}
+  say('مع أطيب الأمنيات بدوام النجاح والتوفيق',{...d.r,y:d.r.y+d.r.l});
   say('المعلمة',{...d.ml,y:d.ml.y-10});if(v.teacher)sign(x,v.teacher,cx,d.m.y,d.m.mw);
 }
