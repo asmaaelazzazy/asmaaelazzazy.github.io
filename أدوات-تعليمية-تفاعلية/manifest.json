@@ -1,0 +1,17 @@
+{
+ "name": "أدوات تعليمية تفاعلية",
+ "short_name": "أدوات تعليمية تفاعلية",
+ "description": "اختبارات إلكترونية وألعاب تعليمية من ملف الدرس",
+ "lang": "ar",
+ "dir": "rtl",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#1f7f86",
+ "theme_color": "#1f7f86",
+ "icons": [
+  {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
+  {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable"}
+ ]
+}
