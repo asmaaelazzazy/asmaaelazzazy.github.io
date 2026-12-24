@@ -44,7 +44,8 @@ input,select{height:52px}textarea{min-height:110px;resize:vertical;display:block
 #tm h2{margin:0;font:400 26px/1.3 Lalezar,Cairo,sans-serif;color:var(--t)}#tS{margin:2px 0 12px}
 .bt{display:flex;flex-wrap:wrap;gap:8px}.bt button,.bt a{display:grid;place-items:center;min-height:46px;padding:4px 16px;border:1.5px solid var(--t);border-radius:12px;background:none;color:var(--t);font-weight:700;text-decoration:none}
 .bt .main{background:var(--t);color:#fff}.bt button:disabled{opacity:.5}
-#tS{overflow-wrap:anywhere}#tU{margin-top:12px}#tL{display:grid;gap:8px;margin-top:10px}#tL p{margin:0;font-size:14px;color:#47616a}
+#tS{overflow-wrap:anywhere}#tU{margin-top:12px}#nF p{margin:8px 0;font-size:14px;color:#47616a}#nF button{min-height:44px;padding:0 16px;border:1.5px solid var(--t);border-radius:12px;background:#fff;color:var(--t);font:700 15px Cairo,sans-serif;cursor:pointer}
+#tL{display:grid;gap:8px;margin-top:10px}#tL p{margin:0;font-size:14px;color:#47616a}
 #tL button{display:grid;gap:4px;width:100%;padding:10px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;text-align:start}
 #tL b{font-size:17px}#tL small{font-size:13px;color:#47616a}#tL .mk{display:flex;flex-wrap:wrap;gap:5px}
 #tL i{padding:1px 9px;border-radius:9px;font-style:normal;font-size:13px;font-weight:700;color:#fff;background:var(--t)}#tL i.v1{background:var(--n)}#tL i.v2,#tL i.v3{background:#c9481c}#tL i.no{background:none;color:#47616a;box-shadow:inset 0 0 0 1px var(--line)}
@@ -80,7 +81,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:700}details p{margin:
 <div><label for="cl">الصف</label><select id="cl"></select></div>
 <div><div class="lab" id="tl">نوع التقرير</div><div class="seg" id="ty" role="group" aria-labelledby="tl"></div><p class="hint">بيتحدد لوحده حسب الصف، وتقدري تغيّريه.</p></div>
 <div><div class="lab">المواد والتقدير</div><div id="sub"></div><p class="hint">المادة اللي من غير تقدير مش هتظهر في التقرير. للإلغاء، دوسي على التقدير تاني.</p></div>
-<div><label for="nt">ملاحظات (اختياري)</label><textarea id="nt" maxlength="1250"></textarea></div>
+<div><label for="nt">ملاحظات (اختياري)</label><textarea id="nt" maxlength="1500"></textarea><div id="nF" hidden><p id="nP"></p><button id="nB" type="button"></button></div></div>
 <p id="msg" role="status"></p>
 <button id="new" type="button">تقرير جديد</button>
 </form>
@@ -154,12 +155,12 @@ let q=0;
 const draw=()=>{const n=++q;ready.catch(()=>{}).then(()=>{if(n===q)paint($('cv'),1)}).catch(()=>say('المعاينة ما ظهرتش. حدّثي الصفحة.'))};
 const save=()=>{try{localStorage.setItem('level-report',JSON.stringify(v))}catch{}hook();draw()};
 function ui(){$('nm').value=v.name;$('nt').value=v.notes;press('gen',v.g);press('st',v.st);press('ty',v.ty);classes();subjects();save()}
-let typed=()=>{},entered=()=>{};
+let typed=()=>{},entered=()=>{},noted=()=>{},turned=f=>f();
 $('f').onsubmit=e=>{e.preventDefault();entered();$('nm').blur()};
 $('nm').oninput=e=>{v.name=e.target.value.replace(/\s+/g,' ').trim();typed();save()};
-$('nt').oninput=e=>{v.notes=e.target.value;save()};
+$('nt').oninput=e=>{v.notes=e.target.value;save();noted()};
 const pick=(id,fn)=>{$(id).onclick=e=>{const b=e.target.closest('button');if(b){fn(b.dataset.v);say('')}}};
-pick('gen',k=>{v.g=v.g===k?'':k;press('gen',v.g);save()});
+pick('gen',k=>{turned(()=>{v.g=v.g===k?'':k});press('gen',v.g);save()});
 pick('st',k=>{v.st=+k;if(v.c>=0&&stageOf(v.c)!==v.st)v.c=-1;if(v.c<0)v.ty=[0,0,2][v.st];press('st',v.st);press('ty',v.ty);classes();subjects();save()});
 pick('ty',k=>{v.ty=+k;press('ty',v.ty);subjects();save()});
 $('cl').onchange=e=>{v.c=+e.target.value;if(v.c>=0){v.st=stageOf(v.c);v.ty=typeOf(v.c)}press('st',v.st);press('ty',v.ty);classes();subjects();save();say('')};
@@ -199,11 +200,30 @@ function build(){
   const m=new Map();for(const d of Object.values(best).sort((a,b)=>a.at-b.at))for(const p of Object.keys(d.parts).sort((a,b)=>a-b))for(const [name,lv,nt] of d.parts[p]){let key=d.g+'|'+norm(name);const raw=key;for(let i=0;D.alias[key]&&i<9;i++)key=D.alias[key];const o=m.get(key)||{key,g:d.g,name,m:{},n:{},raws:new Set()};if(raw===key&&spell(name)>=spell(o.name))o.name=name;o.raws.add(raw);o.m[d.s]=lv;if(nt)o.n[d.s]=nt;else delete o.n[d.s];m.set(key,o)}
   list=[...m.values()].sort((a,b)=>a.g-b.g||a.name.localeCompare(b.name,'ar'))}
 const spell=t=>(t.match(/[أإآةي]/g)||[]).length;
-const autoNote=o=>TYP[typeOf(o.g)].s.filter(s=>o.n[s]).map(s=>s+': '+o.n[s]).join('\n').slice(0,1250);
+const plain=o=>TYP[typeOf(o.g)].s.filter(s=>o.n[s]).map(s=>s+': '+o.n[s]).join('\n').slice(0,1250);
+// اختصار الملاحظة: بياخد أهم جملتين من كلام المعلمة نفسه، وأي استدراك (لكن، بس، إلا) بيفضل موجود
+const LINK=/^(و.{2,}|في|عشان|علشان|لأن|مع|قبل|بعد|من|اللي|على|لحد|زي|لما)$/,BUT=/^(و?لكن|بس|إلا|الا|ماعدا|باستثناء)$/,NEED=/محتاج|ضعيف|لازم|مش |صعوب|ينقص|تأخ|غياب|بيغيب|يراجع|تراجع|ممتاز|متفوق|شاطر|اتحسن|تحسن/;
+const trim=(a,n)=>{if(a.length<=n)return a;for(let i=n;i>=3;i--)if(LINK.test(a[i])&&!LINK.test(a[i-1]))return a.slice(0,i);return a};
+function brief(t){
+  const w=t.split(/\s+/);if(w.length<=9)return t;const c=[];
+  for(const p of t.replace(/(^|\s)(بصراحة|الحقيقة|يعني|الشهر ده)(?=\s|$)/g,' ').split(/[.،,؛;!\n]+/)){let a=[];for(const x of p.split(/\s+/).filter(Boolean)){if(BUT.test(x)&&a.length){c.push(a);a=[]}a.push(x)}if(a.length)c.push(a)}
+  if(!c.length)return t;const mark=(a,i)=>(i&&BUT.test(a[0])?9:0)+(NEED.test(a.join(' ')+' ')?3:0)+(i?0:2),two=c.map((a,i)=>[mark(a,i),i]).sort((a,b)=>b[0]-a[0]||a[1]-b[1]).slice(0,2).map(x=>x[1]).sort((a,b)=>a-b);
+  // الاستدراك مالوش معنى من غير الجملة اللي قبله
+  const keep=new Set(two);for(const i of two)if(i&&BUT.test(c[i][0]))keep.add(i-1);
+  let out='';for(const i of [...keep].sort((a,b)=>a-b)){const q=trim(c[i],keep.size>1?6:9).join(' ');out+=(out?BUT.test(c[i][0])?' ':'، ':'')+q}
+  return out.length<t.length?out:t}
+const sheSays=/(^|\s)(الطالبة|البنت|محتاجة|شاطرة|مجتهدة|متفوقة|مستواها|خطها|عندها)(?=\s|$|[.،,])/;
+function autoNote(o,g,full){
+  const l=TYP[typeOf(o.g)].s.filter(s=>o.n[s]),who=(g?g==='f':l.some(s=>sheSays.test(o.n[s])))?'الطالبة':'الطالب',long=!full&&l.length>1&&l.reduce((n,s)=>n+o.n[s].split(/\s+/).length,0)>24,nm=words(o.name);
+  return l.map(s=>{const a=o.n[s].split(/\s+/);if(a.length>1&&/^(الطالبة?|الطالبه|الولد|البنت|هو|هي)$/.test(a[0]))a.shift();let k=0;while(k<nm.length&&k<a.length-1&&norm(a[k])===nm[k])k++;const t=a.slice(k).join(' ');return`في مادة ال${s} ${who} ${long?brief(t):t}`}).join('\n').slice(0,1500)}
+const isAuto=(o,t)=>t===autoNote(o,v.g)||t===autoNote(o,v.g,1)||t===plain(o);
+function noteBar(){const o=v.src&&list.find(x=>x.key===v.src),a=o&&autoNote(o,v.g),b=o&&autoNote(o,v.g,1);$('nF').hidden=!o||a===b||(v.notes!==a&&v.notes!==b);if($('nF').hidden)return;const f=v.notes===b;$('nP').textContent=f?'دي ملاحظات المعلمات كاملة.':'الملاحظات الطويلة اتختصرت. راجعيها قبل ما تحمّلي التقرير.';$('nB').textContent=f?'اختصار الملاحظات':'عرض الملاحظات كاملة'}
+noted=noteBar;turned=f=>{const o=v.src&&list.find(x=>x.key===v.src),a=o&&isAuto(o,v.notes);f();if(a){v.notes=autoNote(o,v.g,v.full);$('nt').value=v.notes}noteBar()};
+$('nB').onclick=()=>{const o=list.find(x=>x.key===v.src);if(!o)return;v.full=!v.full;v.notes=autoNote(o,v.g,v.full);$('nt').value=v.notes;save();noteBar()};
 function open(key){const o=list.find(x=>x.key===key);if(!o)return;const w=D.own[key]||{},m={...o.m};for(const [s,q] of Object.entries(w.m||{}))if(q<0)delete m[s];else m[s]=q;
-  v={name:w.name??o.name,g:w.g||'',st:stageOf(o.g),c:o.g,ty:w.ty??typeOf(o.g),m,notes:w.notes??autoNote(o),src:key};look=false;ui();draws();say('')}
+  v={name:w.name??o.name,g:w.g||'',st:stageOf(o.g),c:o.g,ty:w.ty??typeOf(o.g),m,full:!!w.full,notes:w.notes??autoNote(o,w.g||'',w.full),src:key};look=false;ui();draws();noteBar();say('')}
 // تعديلات صاحبة الأداة على الطالب بتتحفظ لوحدها، وما بتضيعش لما المعلمة تبعت تاني
-hook=()=>{const o=v.src&&list.find(x=>x.key===v.src);if(!o)return;const w={},m={};for(const s of ALL){const a=o.m[s]??-1,b=v.m[s]??-1;if(a!==b)m[s]=b}if(Object.keys(m).length)w.m=m;if(v.g)w.g=v.g;if(v.name!==o.name)w.name=v.name;if(v.ty!==typeOf(o.g))w.ty=v.ty;if(v.notes!==autoNote(o))w.notes=v.notes;if(Object.keys(w).length)D.own[v.src]=w;else delete D.own[v.src];keep()};
+hook=()=>{const o=v.src&&list.find(x=>x.key===v.src);if(!o)return;const w={},m={};for(const s of ALL){const a=o.m[s]??-1,b=v.m[s]??-1;if(a!==b)m[s]=b}if(Object.keys(m).length)w.m=m;if(v.g)w.g=v.g;if(v.name!==o.name)w.name=v.name;if(v.ty!==typeOf(o.g))w.ty=v.ty;if(v.full)w.full=true;if(!isAuto(o,v.notes))w.notes=v.notes;if(Object.keys(w).length)D.own[v.src]=w;else delete D.own[v.src];keep()};
 const words=t=>t.trim().split(/\s+/).map(norm).filter(Boolean);
 const found=q=>{const w=words(q),n=norm(q);if(n.length<2)return[];const start=o=>norm(o.name).startsWith(n)?0:1;
   return list.filter(o=>{const a=words(o.name);return norm(o.name).includes(n)||w.every(x=>a.some(y=>y.startsWith(x)))}).sort((a,b)=>start(a)-start(b))};
@@ -219,7 +239,7 @@ function draws(){
   const cur=list.find(o=>o.key===v.src),mates=cur?list.filter(o=>o.g===cur.g&&o!==cur&&words(o.name)[0]===words(cur.name)[0]):[];$('mg').hidden=!cur||(!mates.length&&cur.raws.size<2);if(cur){$('mS').innerHTML='<option value="">اختاري الاسم التاني</option>'+mates.map(o=>`<option value="${esc(o.key)}">${esc(o.name)}</option>`).join('');$('mU').hidden=cur.raws.size<2}}
 // الكتابة في خانة الاسم هي البحث. لو اتكتب اسم طالب تاني، تقديرات اللي قبله بتتشال
 typed=()=>{const n=norm(v.name),o=v.src&&list.find(x=>x.key===v.src);
-  if(o&&(n.length<2||n.slice(0,2)!==norm(o.name).slice(0,2))){v={...blank(),name:v.name,st:v.st,c:v.c,ty:v.ty};press('gen','');$('nt').value='';subjects();draws()}
+  if(o&&(n.length<2||n.slice(0,2)!==norm(o.name).slice(0,2))){v={...blank(),name:v.name,st:v.st,c:v.c,ty:v.ty};press('gen','');$('nt').value='';subjects();draws();noteBar()}
   look=true;if(!v.src){const h=found(v.name);if(h.length===1&&norm(h[0].name)===n){open(h[0].key);return}}results()};
 entered=()=>{if(v.src||!look)return;const h=found(v.name),x=h.filter(o=>norm(o.name)===norm(v.name));if(x.length===1||h.length===1)open((x[0]||h[0]).key)};
 let run=null,last=0;
