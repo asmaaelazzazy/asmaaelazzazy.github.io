@@ -1,0 +1,17 @@
+{
+ "name": "تقرير مستوى الطالب - أكاديمية بريق",
+ "short_name": "تقرير المستوى",
+ "description": "اكتبي الاسم، واختاري الصف وتقدير كل مادة، وحمّلي التقرير PDF",
+ "lang": "ar",
+ "dir": "rtl",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#fdf8ec",
+ "theme_color": "#1F7F86",
+ "icons": [
+  {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
+  {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable"}
+ ]
+}
