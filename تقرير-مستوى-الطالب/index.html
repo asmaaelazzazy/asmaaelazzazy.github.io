@@ -157,12 +157,12 @@ $('dl').onclick=async()=>{
   $('dl').disabled=false};
 // ---------- التسطيب ----------
 let ask=null;const how=t=>{$('how').textContent=t;$('how').hidden=false},on=matchMedia('(display-mode: standalone)').matches||!!navigator.standalone;
-if(on)$('im').hidden=$('ic').hidden=true;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});
-addEventListener('appinstalled',()=>{$(mob?'im':'ic').hidden=true;how('الأداة اتسطّبت. هتلاقي أيقونة الأكاديمية على جهازك.')});
+addEventListener('appinstalled',()=>{how('الأداة اتسطّبت. هتلاقي أيقونة الأكاديمية على جهازك.')});
 const go=async t=>{if(ask){const a=ask;ask=null;a.prompt();await a.userChoice.catch(()=>{});return}how(t)};
-$('im').onclick=()=>mob?go(ios?'افتحي الرابط في Safari، واضغطي زرار المشاركة (مربع وسهم لفوق)، واختاري «إضافة إلى الشاشة الرئيسية».':'لو متسطّبة قبل كده، افتحيها من أيقونتها. لو لأ، افتحي الرابط في Chrome، واضغطي ⋮ فوق، واختاري «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».'):how('افتحي نفس الرابط من الموبايل، ودوسي على «تسطيب على الموبايل».');
-$('ic').onclick=()=>mob?how('افتحي نفس الرابط من الكمبيوتر، ودوسي على «تسطيب على الكمبيوتر».'):go('لو متسطّبة قبل كده، افتحيها من أيقونتها. لو لأ، افتحي الرابط في Chrome أو Edge، واضغطي علامة التسطيب في آخر خانة العنوان.');
+const done='الأداة متسطّبة على الجهاز ده، وإنتِ فاتحاها من أيقونتها دلوقتي.';
+$('im').onclick=()=>mob?on?how(done):go(ios?'افتحي الرابط في Safari، واضغطي زرار المشاركة (مربع وسهم لفوق)، واختاري «إضافة إلى الشاشة الرئيسية».':'لو متسطّبة قبل كده، افتحيها من أيقونتها. لو لأ، افتحي الرابط في Chrome، واضغطي ⋮ فوق، واختاري «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».'):how('افتحي نفس الرابط من الموبايل، ودوسي على «تسطيب على الموبايل».');
+$('ic').onclick=()=>mob?how('افتحي نفس الرابط من الكمبيوتر، ودوسي على «تسطيب على الكمبيوتر».'):on?how(done):go('لو متسطّبة قبل كده، افتحيها من أيقونتها. لو لأ، افتحي الرابط في Chrome أو Edge، واضغطي علامة التسطيب في آخر خانة العنوان.');
 if(ios){const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=180;c.getContext('2d').drawImage(im,0,0,180,180);const l=document.createElement('link');l.rel='apple-touch-icon';l.href=c.toDataURL('image/png');document.head.append(l)};im.src='icon.svg'}
 navigator.serviceWorker?.register('sw.js').catch(()=>{});
 ui();
