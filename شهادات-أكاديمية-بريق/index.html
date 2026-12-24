@@ -17,7 +17,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 </style></head><body>
 <style>
 header{background:var(--navy);color:#fff;padding-block:22px}
-h1{margin:0;font-size:32px;line-height:1.25;font-weight:800}header p{margin:4px 0 0}#ins{display:flex;align-items:center;gap:10px;min-height:48px;margin-top:14px;padding:6px 18px;border:0;border-radius:10px;background:var(--gold);color:#1b2447;font-weight:700}#how{margin-top:10px;padding:10px 14px;border-radius:10px;background:#fff;color:#1b2447}
+h1{margin:0;font-size:32px;line-height:1.25;font-weight:800}header p{margin:4px 0 0}#ins,#pc{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 18px;border:0;border-radius:10px;background:var(--gold);color:#1b2447;font-weight:700}#pc{background:#fff}.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}#how{margin-top:10px;padding:10px 14px;border-radius:10px;background:#fff;color:#1b2447}
 #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px 18px;padding-block:22px 48px}
 #grid button{padding:0;border:0;background:none;text-align:start;border-radius:12px}
 #grid canvas{display:block;width:100%;aspect-ratio:2048/1448;border-radius:10px;background:#e8ebf4;box-shadow:0 2px 10px #1b244733;transition:transform .15s}
@@ -28,7 +28,7 @@ h1{margin:0;font-size:32px;line-height:1.25;font-weight:800}header p{margin:4px 
 </style>
 <div id="home">
 <header><div class="in"><h1>شهادات أكاديمية بريق</h1><p>اختاري شكل الشهادة، واكتبي الأسماء، وحمّليها.</p>
-<button id="ins" type="button"><svg width="20" height="26" viewBox="0 0 20 26" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="16" height="22" rx="3"/><path d="M10 7v8M6.500 11.500l3.500 3.500 3.500-3.500M8 20h4"/></svg><span id="insT">تسطيب على الموبايل</span></button><p id="how" role="status" hidden></p></div></header>
+<div class="btns"><button id="ins" type="button"><svg width="20" height="26" viewBox="0 0 20 26" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="16" height="22" rx="3"/><path d="M10 7v8M6.500 11.500l3.500 3.500 3.500-3.500M8 20h4"/></svg><span>تسطيب على الموبايل</span></button><button id="pc" type="button"><svg width="28" height="24" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="24" height="15" rx="2"/><path d="M14 5v7M11 9.500l3 3 3-3M10 22h8M14 17v5"/></svg><span>تسطيب على الكمبيوتر</span></button></div><p id="how" role="status" hidden></p></div></header>
 <main class="in" id="grid"></main>
 <footer class="in"><p style="margin:0;padding-bottom:28px;font-size:14px;color:var(--soft)">خلفيات الأشكال من 11 لـ 18: <a href="https://www.magnific.com" dir="ltr" style="color:inherit">Designed by Magnific</a></p></footer>
 </div>
@@ -119,13 +119,20 @@ $('dl').onclick=async()=>{
 };
 // التسطيب كبرنامج
 let ask=null;const how=t=>{$('how').textContent=t;$('how').hidden=false};
-if(!mob)$('insT').textContent='تسطيب على الكمبيوتر';
-$('ins').hidden=matchMedia('(display-mode: standalone)').matches||!!navigator.standalone;
+const own=matchMedia('(display-mode: standalone)').matches||!!navigator.standalone;
+$('ins').hidden=!mob||own;$('pc').hidden=!mob&&own;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});
-addEventListener('appinstalled',()=>{$('ins').hidden=true;how('الأداة اتسطّبت. هتلاقي أيقونة «شهادات تقدير الطلاب» على جهازك.')});
-$('ins').onclick=async()=>{
+addEventListener('appinstalled',()=>{$(mob?'ins':'pc').hidden=true;how('الأداة اتسطّبت. هتلاقي أيقونة «شهادات تقدير الطلاب» على جهازك.')});
+const setup=async()=>{
   if(ask){const a=ask;ask=null;a.prompt();await a.userChoice.catch(()=>{});return}
   how(ios?'افتحي الرابط في Safari، واضغطي زرار المشاركة (مربع وسهم لفوق)، واختاري «إضافة إلى الشاشة الرئيسية».':mob?'لو متسطّبة قبل كده، افتحيها من أيقونتها. لو لأ، افتحي الرابط في Chrome، واضغطي ⋮ فوق، واختاري «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».':'لو متسطّبة قبل كده، افتحيها من أيقونتها. لو لأ، افتحي الرابط في Chrome أو Edge، واضغطي علامة التسطيب في آخر خانة العنوان.');
+};
+$('ins').onclick=setup;
+// من الكمبيوتر بيسطّب على طول، ومن الموبايل بينسخ الرابط علشان يتفتح على الكمبيوتر
+$('pc').onclick=async()=>{
+  if(!mob)return setup();
+  const u=location.origin+location.pathname;let ok=false;try{await navigator.clipboard.writeText(u);ok=true}catch{}
+  how((ok?'الرابط اتنسخ. ابعتيه لنفسك، و':'ابعتي رابط الصفحة دي لنفسك، و')+'افتحيه على الكمبيوتر في Chrome أو Edge، واضغطي نفس الزرار «تسطيب على الكمبيوتر» هناك.');
 };
 // أيقونة الآيفون لازم تكون PNG، فبتترسم هنا من نفس الأيقونة
 if(ios){const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=180;c.getContext('2d').drawImage(im,0,0,180,180);const l=document.createElement('link');l.rel='apple-touch-icon';l.href=c.toDataURL('image/png');document.head.append(l)};im.src='cap-icon.svg'}
