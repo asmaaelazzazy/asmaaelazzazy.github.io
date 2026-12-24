@@ -4,7 +4,7 @@
 <title>شهادات تقدير الطلاب</title>
 <meta name="description" content="اختاري شكل الشهادة، واكتبي اسم الطالب والمادة واسم المعلمة، وحمّليها">
 <meta property="og:title" content="شهادات تقدير أكاديمية بريق"><meta property="og:description" content="10 أشكال لشهادات التقدير: اختاري الشكل، اكتبي الأسماء، وحمّليها"><meta property="og:site_name" content="أكاديمية بريق"><meta property="og:locale" content="ar_EG">
-<link rel="manifest" href="manifest.json"><link rel="icon" type="image/svg+xml" href="award-icon.svg"><meta name="apple-mobile-web-app-title" content="شهادات تقدير الطلاب"><meta name="theme-color" content="#24346e">
+<link rel="manifest" href="manifest.json"><link rel="icon" type="image/svg+xml" href="cap-icon.svg"><meta name="apple-mobile-web-app-title" content="شهادات تقدير الطلاب"><meta name="theme-color" content="#24346e">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Baloo+Bhaijaan+2:wght@800&family=Cairo:wght@400;600;700;800&family=Lalezar&family=Marhey:wght@700&display=swap">
 <style>
 :root{color-scheme:light;--navy:#24346e;--ink:#1b2447;--soft:#59617f;--line:#aab1cb;--gold:#f5a524;--bg:#fff}
@@ -127,7 +127,7 @@ $('ins').onclick=async()=>{
   how(ios?'افتحي الرابط في Safari، واضغطي زرار المشاركة (مربع وسهم لفوق)، واختاري «إضافة إلى الشاشة الرئيسية».':mob?'لو متسطّبة قبل كده، افتحيها من أيقونتها. لو لأ، افتحي الرابط في Chrome، واضغطي ⋮ فوق، واختاري «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».':'لو متسطّبة قبل كده، افتحيها من أيقونتها. لو لأ، افتحي الرابط في Chrome أو Edge، واضغطي علامة التسطيب في آخر خانة العنوان.');
 };
 // أيقونة الآيفون لازم تكون PNG، فبتترسم هنا من نفس الأيقونة
-if(ios){const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=180;c.getContext('2d').drawImage(im,0,0,180,180);const l=document.createElement('link');l.rel='apple-touch-icon';l.href=c.toDataURL('image/png');document.head.append(l)};im.src='award-icon.svg'}
+if(ios){const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=180;c.getContext('2d').drawImage(im,0,0,180,180);const l=document.createElement('link');l.rel='apple-touch-icon';l.href=c.toDataURL('image/png');document.head.append(l)};im.src='cap-icon.svg'}
 navigator.serviceWorker?.register('sw.js').catch(()=>{});
 addEventListener('hashchange',route);route();
 }
