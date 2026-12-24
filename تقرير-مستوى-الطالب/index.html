@@ -44,7 +44,7 @@ input,select{height:52px}textarea{min-height:110px;resize:vertical;display:block
 #tm h2{margin:0;font:400 26px/1.3 Lalezar,Cairo,sans-serif;color:var(--t)}#tS{margin:2px 0 12px}
 .bt{display:flex;flex-wrap:wrap;gap:8px}.bt button,.bt a{display:grid;place-items:center;min-height:46px;padding:4px 16px;border:1.5px solid var(--t);border-radius:12px;background:none;color:var(--t);font-weight:700;text-decoration:none}
 .bt .main{background:var(--t);color:#fff}.bt button:disabled{opacity:.5}
-#tF{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+#tS{overflow-wrap:anywhere}#tU{margin-top:12px}#tF{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
 #tL{display:grid;gap:8px;max-height:420px;margin-top:12px;overflow:auto}
 #tL button{display:grid;gap:4px;width:100%;padding:10px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--c);text-align:start}
 #tL button[aria-pressed=true]{border-color:var(--o);box-shadow:inset 0 0 0 1.5px var(--o)}
@@ -66,6 +66,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:700}details p{margin:
 <section class="in" id="tm" aria-labelledby="tH"><div>
 <h2 id="tH">تقديرات المعلمات</h2><p id="tS" role="status"></p>
 <div class="bt"><button class="main" id="tC" type="button">نسخ رابط المعلمات</button><a id="tW" target="_blank" rel="noopener" hidden>إرسال واتساب</a><button id="tR" type="button" hidden>تحديث</button><button id="tX" type="button" hidden></button></div>
+<input id="tU" readonly dir="ltr" aria-label="النص المطلوب نسخه" hidden>
 <div id="tF" hidden><div><label for="tG">الصف</label><select id="tG"></select></div><div><label for="tQ">بحث بالاسم</label><input id="tQ" type="search" autocomplete="off"></div></div>
 <div id="tL"></div>
 <div id="mg" hidden><label for="mS">نفس الطالب مكتوب باسم تاني؟ اختاريه عشان يتجمعوا</label><select id="mS"></select><div class="bt"><button id="mB" type="button">دمج الاسمين</button><button id="mU" type="button" hidden>فك الدمج</button></div></div>
@@ -181,7 +182,7 @@ $('dl').onclick=async()=>{
   $('dl').disabled=false};
 // ---------- تقديرات المعلمات: بتوصل مشفّرة، والمفتاح على جهاز صاحبة الأداة بس ----------
 {
-const HOOK='https://hooks.zapier.com/hooks/catch/29806718/nHlE3uI0tnImthsS/',INBOX='https://api.github.com/repos/asmaaelazzazy/asmaaelazzazy.github.io/contents/'+['حصص-المعلمات-إدارة-أسماء-العزازي','inbox'].map(encodeURIComponent).join('/')+'/',JOIN='https://asmaaelazzazy.github.io/'+encodeURIComponent('تسجيل-التقديرات')+'/#';
+const HOOK='https://hooks.zapier.com/hooks/catch/29806718/nHlE3uI0tnImthsS/',INBOX='https://api.github.com/repos/asmaaelazzazy/asmaaelazzazy.github.io/contents/'+['حصص-المعلمات-إدارة-أسماء-العزازي','inbox'].map(encodeURIComponent).join('/')+'/',JOIN='https://asmaaelazzazy.github.io/'+encodeURIComponent('تسجيل-التقديرات')+'/?t=',link=()=>{const p=un64(K.pub);return JOIN+b64(new Uint8Array([2+(p[64]&1),...p.slice(1,33)]))};
 const sub=crypto.subtle,EC={namedCurve:'P-256'},get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}},put=(k,o)=>localStorage.setItem(k,JSON.stringify(o));
 const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,''),un64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),tidy=(t,n)=>String(t||'').replace(/\s+/g,' ').trim().slice(0,n);
@@ -208,7 +209,7 @@ function open(key,quietly){const o=list.find(x=>x.key===key);if(!o)return;const 
 hook=()=>{const o=v.src&&list.find(x=>x.key===v.src);if(!o)return;const w={},m={};for(const s of ALL){const a=o.m[s]??-1,b=v.m[s]??-1;if(a!==b)m[s]=b}if(Object.keys(m).length)w.m=m;if(v.g)w.g=v.g;if(v.name!==o.name)w.name=v.name;if(v.ty!==typeOf(o.g))w.ty=v.ty;if(v.notes!==autoNote(o))w.notes=v.notes;if(Object.keys(w).length)D.own[v.src]=w;else delete D.own[v.src];keep()};
 function draws(){
   const has=!!K,shut=has&&!K.open;$('tS').textContent=note||(!has?'انسخي الرابط وابعتيه للمعلمات. كل معلمة تسجل تقديرات طلبتها، وتنزل هنا لوحدها.':list.length?'دوسي على الطالب، والتقرير يتملى لوحده.'+(shut?' التسجيل مقفول.':''):shut?'التسجيل مقفول. الرابط مش شغال عند المعلمات.':'لسه مفيش تقديرات وصلت.');
-  $('tC').hidden=shut;$('tW').hidden=!has||shut;$('tR').hidden=!has;$('tX').hidden=!has;$('tX').textContent=shut?'فتح التسجيل تاني':'إيقاف التسجيل';$('tX').disabled=$('tR').disabled=!!busy;if(has)$('tW').href='https://wa.me/?text='+encodeURIComponent('سجّلي تقديرات طلبتك من هنا:\n'+JOIN+K.pub);
+  $('tC').hidden=shut;$('tW').hidden=!has||shut;$('tR').hidden=!has;$('tX').hidden=!has;$('tX').textContent=shut?'فتح التسجيل تاني':'إيقاف التسجيل';$('tX').disabled=$('tR').disabled=!!busy;if(has)$('tW').href='https://wa.me/?text='+encodeURIComponent('سجّلي تقديرات طلبتك من هنا:\n'+link());
   $('tF').hidden=!list.length;const g=$('tG').value;$('tG').innerHTML='<option value="">كل الصفوف</option>'+[...new Set(list.map(o=>o.g))].map(i=>`<option value="${i}">${CLS[i]}</option>`).join('');$('tG').value=g;if($('tG').selectedIndex<0)$('tG').value='';
   const q=norm($('tQ').value),c=$('tG').value,show=list.filter(o=>(c===''||o.g===+c)&&norm(o.name).includes(q));
   $('tL').innerHTML=show.map(o=>`<button type="button" data-k="${esc(o.key)}" aria-pressed="${v.src===o.key}"><b>${esc(o.name)}</b><small>${CLS[o.g]}</small><span class="mk">${TYP[typeOf(o.g)].s.map(s=>o.m[s]>=0?`<i class="v${o.m[s]}">${s}: ${LV[o.m[s]]}</i>`:typeOf(o.g)===2?'':`<i class="no">${s}: لسه</i>`).join('')}</span></button>`).join('')||(list.length?'<p>مفيش طالب بالاسم ده.</p>':'');
@@ -221,9 +222,9 @@ const sync=()=>run||=(async()=>{if(!K)return'';last=Date.now();
   for(let i=0;i<files.length;i+=6)await Promise.all(files.slice(i,i+6).map(one));
   if(files.length){build();keep();draws();if(who.size&&v.src)open(v.src,1)}return who.size?'وصلت تقديرات من: '+[...who].join('، '):''})().finally(()=>{run=null});
 const quiet=()=>sync().then(t=>{if(t){note=t;draws()}}).catch(()=>{});
-const copy=async(t,ok)=>{try{await navigator.clipboard.writeText(t);note=ok}catch{note=t}draws()};
+const copy=async(t,ok)=>{try{await navigator.clipboard.writeText(t);note=ok}catch{const i=$('tU');i.hidden=false;i.value=t;i.focus();i.select();i.setSelectionRange(0,t.length);let ok2=false;try{ok2=document.execCommand('copy')}catch{}note=ok2?ok:'المتصفح منع النسخ. دوسي دوسة طويلة على الخانة اللي تحت، واختاري «تحديد الكل» وبعدها «نسخ».';i.hidden=ok2}draws()};
 const job=async(t,fn)=>{busy=1;note=t;draws();try{await fn()}catch{note='ما نفعش. اتأكدي من النت وجربي تاني.'}busy=0;draws()};
-$('tC').onclick=async()=>{await ensure();copy(JOIN+K.pub,'الرابط اتنسخ. ابعتيه للمعلمات.')};
+$('tC').onclick=async()=>{await ensure();copy(link(),'الرابط اتنسخ. ابعتيه للمعلمات زي ما هو.')};
 $('tR').onclick=()=>job('بشوف الجديد…',async()=>{note=await sync()||'مفيش جديد لحد دلوقتي.'});
 $('tX').onclick=()=>{const op=!K.open;job(op?'بفتح التسجيل…':'بوقف التسجيل…',async()=>{if(!op)await sync();const at=Date.now(),key=await sub.importKey('jwk',jwk(),{name:'ECDSA',...EC},false,['sign']),sg=await sub.sign({name:'ECDSA',hash:'SHA-256'},key,new TextEncoder().encode(`${K.k}|${op?1:0}|${at}`));
   const r=await fetch(HOOK,{method:'POST',body:new URLSearchParams({k:K.k,id:'state',d:b64(new TextEncoder().encode(JSON.stringify({p:K.pub,open:op,at,s:b64(sg)})))})});if(!r.ok)throw 0;K.open=op;put('level-key',K);note=op?'التسجيل اتفتح. الرابط هيرجع يشتغل خلال دقايق.':'التسجيل اتقفل. الرابط هيقف عند المعلمات خلال دقايق، والتقديرات اللي وصلت موجودة.'})};
