@@ -162,21 +162,14 @@ function sign(x,t,cx,y,mw){
   const w=x.measureText(t).width;x.save();x.translate(cx,y+10);x.transform(1,-.07,-.2,1,0,0);x.fillStyle='#1b349a';x.fillText(t,0,0);
   const l=-w/2-s*.35,e=w/2+s*.3,b=s*.34;x.beginPath();x.moveTo(l+s*.2,b-s*.1);x.bezierCurveTo(l-s*.35,b+s*.18,l+w*.3,b+s*.2,e,b-s*.16);x.bezierCurveTo(l+w*.45,b+s*.27,l-s*.5,b+s*.3,l+s*.2,b-s*.1);x.fill();x.restore();
 }
-let logoImg;const logos={},hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
-function tint(img,i){
-  if(logos[i])return logos[i];
-  const c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});c.width=img.width;c.height=img.height;x.drawImage(img,0,0);
-  const d=x.getImageData(0,0,c.width,c.height),p=d.data,[m,a]=LOGO_COLORS[i].map(hx);
-  for(let k=0;k<p.length;k+=4){const R=p[k],B=p[k+2],cold=Math.max(0,Math.min(1,(B-R+18)/36)),
-    u=Math.min(1,(255-R)/205),w=Math.min(1,(255-B)/200);
-    for(let n=0;n<3;n++){const A=255+(m[n]-255)*u,Z=255+(a[n]-255)*w;p[k+n]=Z+(A-Z)*cold}}
-  x.putImageData(d,0,0);return logos[i]=c;
-}
+const logos={},hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),pale=(c,k)=>'#'+hx(c).map(v=>Math.round(255-(255-v)*k).toString(16).padStart(2,'0')).join('');
+const logoSvg=(m,a,s=pale(a,.5),l=pale(m,.62))=>`<svg xmlns="http://www.w3.org/2000/svg" width="1188" height="912" viewBox="0 0 1188 912" fill-rule="evenodd"><path d="${LOGO.s}" fill="${s}"/><path d="${LOGO.a}" fill="${a}"/><path d="${LOGO.m}" fill="${m}"/><path d="${LOGO.l}" fill="${l}"/><path d="M936 494C900 520 896 602 930 632M990 506C950 500 928 536 934 570C940 602 968 608 986 594V560H940" fill="none" stroke="${m}" stroke-width="5" stroke-linecap="round" opacity=".7"/></svg>`;
+const logoPic=i=>logos[i]||=load('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(logoSvg(...LOGO_COLORS[i])));
 // v = {name, teacher, g:'' | 'm' | 'f', hint:true يورّي مكان الأسماء}
 async function drawCert(cv,i,v,width){
-  const d=DESIGNS[i],[bg]=await Promise.all([pic(i),logoImg||=load(LOGO),...FONTS.map(f=>document.fonts.load(f,'شهادة'))]),k=width/W,x=cv.getContext('2d');
+  const d=DESIGNS[i],[bg,lg]=await Promise.all([pic(i),logoPic(i),...FONTS.map(f=>document.fonts.load(f,'شهادة'))]),k=width/W,x=cv.getContext('2d');
   cv.width=width;cv.height=Math.round(H*k);x.setTransform(k,0,0,k,0,0);x.drawImage(bg,0,0,W,H);
-  const lg=tint(await logoImg,i),[bx,by,bw,bh]=logoBox[i],lw=bw-44,lh=lw*lg.height/lg.width;x.drawImage(lg,bx+22,by+(bh-lh)/2,lw,lh);
+  const [bx,by,bw,bh]=logoBox[i],lw=bw-44,lh=lw*lg.height/lg.width;x.drawImage(lg,bx+22,by+(bh-lh)/2,lw,lh);
   x.direction='rtl';x.textAlign='center';x.textBaseline='alphabetic';x.lineJoin='round';
   const cx=d.cx||CX;
   const say=(t,o,mw=1300)=>{let s=o.s;const F=()=>x.font=`${o.w||700} ${s}px "${o.f||'Cairo'}", Cairo, Tahoma, sans-serif`;F();while(s>24&&x.measureText(t).width>(o.mw||mw)){s-=2;F()}
