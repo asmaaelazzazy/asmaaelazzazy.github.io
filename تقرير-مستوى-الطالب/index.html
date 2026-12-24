@@ -80,7 +80,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:700}details p{margin:
 <div><label for="cl">الصف</label><select id="cl"></select></div>
 <div><div class="lab" id="tl">نوع التقرير</div><div class="seg" id="ty" role="group" aria-labelledby="tl"></div><p class="hint">بيتحدد لوحده حسب الصف، وتقدري تغيّريه.</p></div>
 <div><div class="lab">المواد والتقدير</div><div id="sub"></div><p class="hint">المادة اللي من غير تقدير مش هتظهر في التقرير. للإلغاء، دوسي على التقدير تاني.</p></div>
-<div><label for="nt">ملاحظات (اختياري)</label><textarea id="nt" maxlength="450"></textarea></div>
+<div><label for="nt">ملاحظات (اختياري)</label><textarea id="nt" maxlength="1250"></textarea></div>
 <p id="msg" role="status"></p>
 <button id="new" type="button">تقرير جديد</button>
 </form>
@@ -129,7 +129,7 @@ function paint(cv,k){
   info(L,516,W/2-10-L,84,'الصف',v.c<0?'':CLS[v.c],36);
   // جدول المواد
   const list=TYP[v.ty].s,got=list.filter(s=>v.m[s]>=0),rows=got.length?got:list,note=v.notes.trim();
-  const y0=640,hh=74,end=note?(note.length>180?1120:1220):1440,rh=Math.min(note?112:150,(end-y0-hh)/rows.length),sw=300,cw=(R-L-sw)/4,th=hh+rh*rows.length;
+  const y0=640,hh=74,end=note?(note.length>380?Math.max(990,714+rows.length*54):note.length>180?1120:1220):1440,rh=Math.min(note?112:150,(end-y0-hh)/rows.length),sw=300,cw=(R-L-sw)/4,th=hh+rh*rows.length;
   x.save();x.beginPath();x.roundRect(L,y0,R-L,th,22);x.clip();x.fillStyle='#fff';x.fillRect(L,y0,R-L,th);x.fillStyle=N;x.fillRect(L,y0,R-L,hh);
   x.textAlign='center';x.fillStyle='#fff';x.font=`700 34px ${CA}`;x.fillText('المادة',R-sw/2,y0+49);LV.forEach((t,i)=>x.fillText(t,R-sw-cw*(i+.5),y0+49));
   rows.forEach((s,i)=>{const y=y0+hh+i*rh,my=y+rh/2;if(i%2){x.fillStyle='#eaf4f3';x.fillRect(L,y,R-L,rh)}
@@ -138,8 +138,8 @@ function paint(cv,k){
   x.strokeStyle='#cfdddb';x.lineWidth=2;for(let j=0;j<4;j++){x.beginPath();x.moveTo(R-sw-cw*j,y0+hh);x.lineTo(R-sw-cw*j,y0+th);x.stroke()}x.restore();box(x,L,y0,R-L,th,22,null,N,4);
   // الملاحظات
   if(note){const ny=y0+th+46,nh=1460-ny;box(x,L,ny,R-L,nh,22,'#fff',O,4);x.font=`700 30px ${CA}`;const lw=x.measureText('ملاحظات').width+52;box(x,R-lw-26,ny-26,lw,52,26,O);x.textAlign='center';x.fillStyle='#fff';x.fillText('ملاحظات',R-26-lw/2,ny+10);
-    let s=36,ls;for(;;s-=2){x.font=`600 ${s}px ${CA}`;ls=wrap(x,note,R-L-76);if(ls.length*s*1.55<=nh-56||s<=16)break}
-    x.textAlign='right';x.fillStyle=N;ls.forEach((t,i)=>x.fillText(t,R-38,ny+44+s*.95+i*s*1.55))}
+    let s=36,ls;for(;;s-=2){x.font=`600 ${s}px ${CA}`;ls=wrap(x,note,R-L-76);if(ls.length*s*1.42<=nh-64||s<=14)break}
+    x.textAlign='right';x.fillStyle=N;ls.forEach((t,i)=>x.fillText(t,R-38,ny+44+s*.95+i*s*1.42))}
   // التوقيع
   x.textAlign='center';x.fillStyle=T;x.font=`700 38px ${CA}`;x.fillText('مديرة الأكاديمية',360,1518);sign(x,350,1650,.72);
   x.fillStyle=T;x.fillRect(0,H-34,W,34);x.fillStyle=O;x.fillRect(0,H-44,W,10);
@@ -190,7 +190,7 @@ async function setKey(j){const priv=await sub.importKey('jwk',{kty:'EC',crv:'P-2
 async function ensure(){if(K)return;const p=await sub.generateKey({name:'ECDH',...EC},true,['deriveBits']),j=await sub.exportKey('jwk',p.privateKey);await setKey({x:j.x,y:j.y,d:j.d});navigator.storage?.persist?.().catch(()=>{})}
 const ALL=TYP[0].s.concat(TYP[2].s);
 function clean(p){const id=x=>/^[a-z0-9]{4,20}$/.test(x);if(!p||p.v!==2||!id(p.t)||!id(p.i)||!Number.isSafeInteger(p.at)||p.at>Date.now()+864e5||!CLS[p.g]||!ALL.includes(p.s)||!Number.isInteger(p.p)||!Number.isInteger(p.of)||p.p<0||p.of<1||p.of>12||p.p>=p.of||!Array.isArray(p.l))return null;
-  return{t:p.t,i:p.i,n:tidy(p.n,60),g:p.g,s:p.s,at:p.at,p:p.p,of:p.of,l:p.l.slice(0,90).filter(x=>Array.isArray(x)&&tidy(x[0],60)&&LV[x[1]]).map(x=>[tidy(x[0],60),x[1],tidy(x[2],120)])}}
+  return{t:p.t,i:p.i,n:tidy(p.n,60),g:p.g,s:p.s,at:p.at,p:p.p,of:p.of,l:p.l.slice(0,90).filter(x=>Array.isArray(x)&&tidy(x[0],60)&&LV[x[1]]).map(x=>[tidy(x[0],60),x[1],tidy(x[2],150)])}}
 async function unseal(d){const u=un64(d),peer=await sub.importKey('raw',u.slice(0,65),{name:'ECDH',...EC},false,[]),me=await sub.importKey('jwk',jwk(),{name:'ECDH',...EC},false,['deriveBits']),bits=await sub.deriveBits({name:'ECDH',public:peer},me,256),key=await sub.importKey('raw',await sub.digest('SHA-256',bits),'AES-GCM',false,['decrypt']);return JSON.parse(new TextDecoder().decode(await sub.decrypt({name:'AES-GCM',iv:u.slice(65,77)},key,u.slice(77))))}
 // آخر نسخة كاملة من كل صف عند كل معلمة هي اللي بتتحسب
 function build(){
@@ -199,7 +199,7 @@ function build(){
   const m=new Map();for(const d of Object.values(best).sort((a,b)=>a.at-b.at))for(const p of Object.keys(d.parts).sort((a,b)=>a-b))for(const [name,lv,nt] of d.parts[p]){let key=d.g+'|'+norm(name);const raw=key;for(let i=0;D.alias[key]&&i<9;i++)key=D.alias[key];const o=m.get(key)||{key,g:d.g,name,m:{},n:{},raws:new Set()};if(raw===key&&spell(name)>=spell(o.name))o.name=name;o.raws.add(raw);o.m[d.s]=lv;if(nt)o.n[d.s]=nt;else delete o.n[d.s];m.set(key,o)}
   list=[...m.values()].sort((a,b)=>a.g-b.g||a.name.localeCompare(b.name,'ar'))}
 const spell=t=>(t.match(/[أإآةي]/g)||[]).length;
-const autoNote=o=>TYP[typeOf(o.g)].s.filter(s=>o.n[s]).map(s=>s+': '+o.n[s]).join('\n').slice(0,450);
+const autoNote=o=>TYP[typeOf(o.g)].s.filter(s=>o.n[s]).map(s=>s+': '+o.n[s]).join('\n').slice(0,1250);
 function open(key){const o=list.find(x=>x.key===key);if(!o)return;const w=D.own[key]||{},m={...o.m};for(const [s,q] of Object.entries(w.m||{}))if(q<0)delete m[s];else m[s]=q;
   v={name:w.name??o.name,g:w.g||'',st:stageOf(o.g),c:o.g,ty:w.ty??typeOf(o.g),m,notes:w.notes??autoNote(o),src:key};look=false;ui();draws();say('')}
 // تعديلات صاحبة الأداة على الطالب بتتحفظ لوحدها، وما بتضيعش لما المعلمة تبعت تاني
