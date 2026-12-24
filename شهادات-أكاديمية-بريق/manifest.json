@@ -1,6 +1,6 @@
 {
- "name": "شهادات أكاديمية بريق",
- "short_name": "شهادات بريق",
+ "name": "شهادات تقدير الطلاب",
+ "short_name": "شهادات تقدير الطلاب",
  "description": "اختاري شكل الشهادة، واكتبي الأسماء، وحمّليها",
  "lang": "ar",
  "dir": "rtl",
@@ -11,7 +11,7 @@
  "background_color": "#ffffff",
  "theme_color": "#24346e",
  "icons": [
-  {"src": "certificate-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
-  {"src": "certificate-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable"}
+  {"src": "award-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
+  {"src": "award-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable"}
  ]
 }
