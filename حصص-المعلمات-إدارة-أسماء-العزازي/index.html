@@ -33,6 +33,9 @@ main{padding-block:16px 48px}
 .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .add{min-height:48px;padding:8px 22px;border:0;border-radius:10px;background:var(--act);color:var(--on);font-weight:700;cursor:pointer}
 .acts{display:flex;gap:8px;flex-wrap:wrap}#pdf,#ins{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 16px;border:2px solid var(--act);border-radius:10px;background:none;color:var(--act);font-weight:700;cursor:pointer}button:disabled{opacity:.55}
+#reg{margin-top:16px;padding:14px;border:2px solid var(--line);border-radius:10px}#reg h2{margin:0;font-size:20px}#reg p{margin:4px 0 12px;color:var(--soft);font-size:14px}
+#reg .acts>*{display:flex;align-items:center;min-height:46px;padding:6px 16px;border:2px solid var(--act);border-radius:10px;background:none;color:var(--act);font-weight:700;text-decoration:none;cursor:pointer}
+#reg #stop{border-color:var(--ink);color:var(--ink)}#reg.shut{background:light-dark(#eceef6,#1c2136)}#reg .acts>[hidden]{display:none}
 #state{color:var(--soft);font-size:14px;margin:0}
 #empty{padding:40px 0;text-align:center;color:var(--soft)}
 .tb{margin-top:16px;border:1px solid var(--line);border-radius:10px;overflow:clip}
@@ -60,6 +63,8 @@ h2{font-size:26px;line-height:1.25;margin:44px 0 0}
 </style>
 <main class="in">
 <div class="bar"><div class="acts"><button class="add" id="add" type="button">+ إضافة معلمة</button><button id="pdf" type="button"><svg width="24" height="28" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 1h12l6 6v20H3zM15 1v6h6M12 11v9M8 16.500l4 4 4-4M8 24h8"/></svg>تصدير PDF</button><button id="ins" type="button"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 4H2v14h22V4h-6M8 23h10M13 18v5M13 2v10M9 8.500l4 4 4-4"/></svg><span id="insT">تسطيب على الكمبيوتر</span></button></div><p id="state" role="status">جاري التحميل…</p></div>
+<section id="reg"><h2 id="regH">تسجيل المعلمات</h2><p id="regP" role="status"></p>
+<div class="acts"><button id="link" type="button">نسخ رابط التسجيل</button><a id="wa" target="_blank" rel="noopener" href="#" hidden>إرسال على واتساب</a><button id="stop" type="button" hidden>إيقاف التسجيل</button></div></section>
 <p id="empty" hidden>لسه مفيش معلمات. اضغطي «إضافة معلمة» وابدئي بأول اسم.</p>
 <div class="tb" id="tw" hidden><table id="tt"><colgroup><col class="c1"><col class="c2"><col class="c3"><col span="4"><col class="c5"><col class="c6"></colgroup><thead><tr><th rowspan="2">اسم المعلمة</th><th rowspan="2">المادة</th><th rowspan="2">الصف</th><th colspan="4">عدد حصص الشهر</th><th rowspan="2" class="tl">المجموع</th><th rowspan="2" aria-label="مسح"></th></tr><tr><th>الأول</th><th>الثاني</th><th>الثالث</th><th>الرابع</th></tr></thead><tbody id="list"></tbody></table></div>
 <h2>مجموع الحصص لكل صف</h2>
@@ -246,9 +251,86 @@ function device(){
   let cb;const read=()=>JSON.parse(localStorage.getItem(KEY)||'{}'),emit=()=>cb?.({docs:Object.entries(read()).map(([id,d])=>({id,data:()=>d}))});
   const change=async f=>{const a=read();f(a);localStorage.setItem(KEY,JSON.stringify(a));setTimeout(emit)};
   addEventListener('storage',e=>{if(e.key===KEY)emit()});
-  return{collection:()=>({onSnapshot(ok,bad){cb=ok;try{emit()}catch(e){bad(e)}}}),doc:p=>{const i=p.split('/')[1];return{
+  return{bulk:change,collection:()=>({onSnapshot(ok,bad){cb=ok;try{emit()}catch(e){bad(e)}}}),doc:p=>{const i=p.split('/')[1];return{
     set:d=>change(a=>{a[i]=d}),update:d=>change(a=>{a[i]={...a[i],...d}}),delete:()=>change(a=>{delete a[i]})}}};
 }
+// تسجيل المعلمات: كل معلمة بتبعت بياناتها مشفّرة، والجهاز ده بس اللي معاه المفتاح
+const HOOK='https://hooks.zapier.com/hooks/catch/29806718/nHlE3uI0tnImthsS/';
+const INBOX='https://api.github.com/repos/asmaaelazzazy/asmaaelazzazy.github.io/contents/'+['حصص-المعلمات-إدارة-أسماء-العزازي','inbox'].map(encodeURIComponent).join('/')+'/';
+const JOIN='https://asmaaelazzazy.github.io/'+encodeURIComponent('تسجيل-المعلمات')+'/#';
+const RK='teacher-sessions-reg',sub=crypto.subtle,EC={namedCurve:'P-256'};
+const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
+const un64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const getR=()=>{try{return JSON.parse(localStorage.getItem(RK))}catch{return null}},setR=f=>{const o=getR()||{};f(o);localStorage.setItem(RK,JSON.stringify(o));return o};
+const jwk=o=>({kty:'EC',crv:'P-256',x:o.x,y:o.y,d:o.d});
+let note='',busyReg=false;
+async function makeKey(){
+  const p=await sub.generateKey({name:'ECDH',...EC},true,['deriveBits']),j=await sub.exportKey('jwk',p.privateKey),raw=await sub.exportKey('raw',p.publicKey);
+  const k=[...new Uint8Array(await sub.digest('SHA-256',raw)).slice(0,8)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  return setR(o=>{if(!o.d)Object.assign(o,{x:j.x,y:j.y,d:j.d,pub:b64(raw),k,open:true,seen:[],last:{}})});
+}
+function drawReg(){
+  const o=getR(),has=!!o?.d,shut=has&&!o.open;
+  $('reg').className=shut?'shut':'';$('regH').textContent=shut?'تسجيل المعلمات مقفول':'تسجيل المعلمات';
+  $('regP').textContent=note||(shut?'رابط التسجيل واقف، ومفيش معلمة تقدر تضيف أو تعدّل. الجدول شغال معاكي إنتِ بس.':has?'التسجيل مفتوح. أي معلمة تسجل من الرابط، سطرها ينزل هنا لوحده.':'انسخي الرابط وابعتيه للمعلمات، وكل معلمة تسجل نفسها. انسخيه من الجهاز اللي هتتابعي منه.');
+  $('link').hidden=shut;$('wa').hidden=!has||shut;$('stop').hidden=!has;$('stop').textContent=shut?'فتح التسجيل تاني':'إيقاف التسجيل';$('stop').disabled=busyReg;
+  if(has)$('wa').href='https://wa.me/?text='+encodeURIComponent('سجّلي حصصك من هنا:\n'+JOIN+o.pub);
+}
+$('link').onclick=async()=>{
+  const o=getR()?.d?getR():await makeKey(),u=JOIN+o.pub;
+  try{await navigator.clipboard.writeText(u);note='الرابط اتنسخ. ابعتيه للمعلمات.'}catch{note='الرابط: '+u}
+  drawReg();
+};
+async function openShut(open){
+  const o=getR(),at=Date.now(),key=await sub.importKey('jwk',jwk(o),{name:'ECDSA',...EC},false,['sign']);
+  const sig=await sub.sign({name:'ECDSA',hash:'SHA-256'},key,new TextEncoder().encode(`${o.k}|${open?1:0}|${at}`));
+  const d=b64(new TextEncoder().encode(JSON.stringify({p:o.pub,open,at,s:b64(sig)})));
+  const res=await fetch(HOOK,{method:'POST',body:new URLSearchParams({k:o.k,id:'state',d})});if(!res.ok)throw 0;
+  setR(x=>{x.open=open});
+}
+$('stop').onclick=async()=>{
+  const open=!getR().open;busyReg=true;note=open?'بفتح التسجيل…':'بوقف التسجيل…';drawReg();
+  try{if(!open)await sync();await openShut(open);note=open?'التسجيل اتفتح. الرابط هيرجع يشتغل عند المعلمات خلال دقايق.':'التسجيل اتقفل. جدولك مش هيقبل أي إضافة من دلوقتي، والرابط هيقول إنه مقفول خلال دقايق.'}
+  catch{note='ما نفعش. اتأكدي من النت وجربي تاني.'}
+  busyReg=false;drawReg();if(open)sync();
+};
+async function unseal(o,d){
+  const u=un64(d),peer=await sub.importKey('raw',u.slice(0,65),{name:'ECDH',...EC},false,[]),me=await sub.importKey('jwk',jwk(o),{name:'ECDH',...EC},false,['deriveBits']);
+  const bits=await sub.deriveBits({name:'ECDH',public:peer},me,256),key=await sub.importKey('raw',await sub.digest('SHA-256',bits),'AES-GCM',false,['decrypt']);
+  return JSON.parse(new TextDecoder().decode(await sub.decrypt({name:'AES-GCM',iv:u.slice(65,77)},key,u.slice(77))));
+}
+// اللي جاي من برّه بيتراجع قبل ما يدخل الجدول
+function clean(p){
+  const id=x=>/^[a-z0-9]{4,20}$/.test(x),txt=(x,n)=>String(x||'').replace(/\s+/g,' ').trim().slice(0,n);
+  if(!p||!id(p.t)||!Number.isSafeInteger(p.at)||!Array.isArray(p.l)||!txt(p.n,80))return null;
+  const l=p.l.slice(0,12).filter(x=>x&&id(x.i)&&grades.includes(x.g)&&Array.isArray(x.m)).map(x=>({i:x.i,s:txt(x.s,60),g:x.g,m:[0,1,2,3].map(i=>Number.isInteger(x.m[i])&&x.m[i]>0&&x.m[i]<=10?x.m[i]:0)}));
+  return l.length?{t:p.t,at:p.at,n:txt(p.n,80),l}:null;
+}
+let syncing=null,lastSync=0;
+const sync=()=>syncing||=(async()=>{
+  try{
+    const o=getR();if(!o?.d||!o.open)return;lastSync=Date.now();
+    const res=await fetch(INBOX+o.k+'?t='+Date.now(),{cache:'no-store'});if(!res.ok)return;
+    const seen=new Set(o.seen),list=(await res.json()).filter(f=>/^[0-9a-f]{24}\.json$/.test(f.name)&&!seen.has(f.name.slice(0,24))&&f.size<9000).slice(0,200),done=[],got=[];
+    for(const f of list){
+      let j;try{const q=await fetch(f.download_url);if(!q.ok)continue;j=await q.json()}catch{continue}
+      done.push(f.name.slice(0,24));try{const c=clean(await unseal(o,j.d));if(c)got.push(c)}catch{}
+    }
+    if(!done.length)return;
+    got.sort((a,b)=>a.at-b.at);const last={...o.last},fresh=got.filter(p=>p.at>(last[p.t]||0)&&(last[p.t]=p.at));
+    for(const id of rows.keys())flush(id);
+    await db.bulk(a=>{for(const p of fresh){
+      const pre='r'+p.t+'x',keep=new Set(p.l.map(x=>pre+x.i));
+      for(const id of Object.keys(a))if(id.startsWith(pre)&&!keep.has(id))delete a[id];
+      p.l.forEach((x,i)=>{const id=pre+x.i;gone.delete(id);a[id]={at:a[id]?.at||Date.now()+i,name:p.n,subject:x.s,grade:x.g,m1:x.m[0],m2:x.m[1],m3:x.m[2],m4:x.m[3]}});
+    }});
+    setR(x=>{x.seen=[...new Set([...x.seen,...done])];x.last=last});
+    if(fresh.length){note='وصل تسجيل: '+[...new Set(fresh.map(p=>p.n))].join('، ');drawReg()}
+  }catch{}
+})().finally(()=>{syncing=null});
+drawReg();addEventListener('storage',e=>{if(e.key===RK)drawReg()});
+setTimeout(sync,600);setInterval(()=>{if(!document.hidden)sync()},120000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastSync>30000)sync()});
 // التسطيب كبرنامج
 let ask=null;const ua=navigator.userAgent,ios=/iPhone|iPad/.test(ua),mob=ios||/Android/.test(ua);
 if(mob)$('insT').textContent='تسطيب على الموبايل';
