@@ -214,6 +214,6 @@ function exam(){
 function boot(d){D=d;D.kind==='exam'?exam():start()}
 const read=s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0))));
 shell();
-if(window.PACK)boot(read(window.PACK));
+if(window.PACK)boot(typeof PACK==='string'?read(PACK):PACK);
 else{addEventListener('message',e=>{if(e.source===parent&&e.data?.play)boot(e.data.play)});parent.postMessage({ready:1},'*')}
 }
