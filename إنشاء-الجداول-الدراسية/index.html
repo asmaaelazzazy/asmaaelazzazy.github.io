@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إنشاء الجداول الدراسية</title>
+<meta name="description" content="جداول حصص للدروس والأكاديميات من رسالة تعليمات">
+<meta property="og:title" content="إنشاء الجداول الدراسية"><meta property="og:description" content="جداول حصص للدروس والأكاديميات من رسالة تعليمات"><meta property="og:site_name" content="أسماء العزازي">
+<link rel="manifest" href="manifest.json"><link rel="icon" type="image/svg+xml" href="icon.svg"><meta name="apple-mobile-web-app-title" content="إنشاء الجداول الدراسية"><meta name="theme-color" content="#0f4c5f">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#0f4c5f;color:#fff;font:600 18px/1.6 "Cairo",Tahoma,sans-serif;text-align:center;padding:24px 18px}
+main{max-width:520px;display:grid;gap:14px;width:100%}img{width:132px;height:132px;border-radius:32px;margin:auto;display:block}
+h1{font-size:clamp(32px,9vw,46px);line-height:1.15;margin:0;font-weight:800}p{margin:0}
+a.go,button{font:inherit;font-weight:800;font-size:20px;min-height:58px;border-radius:16px;border:0;cursor:pointer;padding:10px 18px;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.go{background:#ffc629;color:#12222b}button{background:#fff;color:#12222b}#how{background:#fff;color:#17333b;border-radius:16px;padding:14px 18px;text-align:start}#how ol{margin:0;padding-inline-start:22px}
+:focus-visible{outline:4px solid #ffc53d;outline-offset:3px}[hidden]{display:none!important}
+</style></head><body><main>
+<img src="icon.svg" alt=""><h1>إنشاء الجداول الدراسية</h1><p>أسماء العزازي</p>
+<a class="go" id="go" href="https://claude.ai/artifact/NoJJgT8zj4pcvqQ5wu7ap8">افتحي الأداة</a>
+<button id="mob" type="button">تسطيب على الموبايل</button><button id="pc" type="button">تسطيب على الكمبيوتر</button>
+<div id="how" role="status" hidden></div>
+</main><script>
+{
+const $=i=>document.getElementById(i),ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1),mob=ios||/Android/.test(ua),own=matchMedia('(display-mode: standalone)').matches||!!navigator.standalone;
+let ask=null;const li=(...a)=>{const o=document.createElement('ol');a.forEach(t=>{const l=document.createElement('li');l.textContent=t;o.append(l)});$('how').replaceChildren(o);$('how').hidden=false},say=t=>{$('how').textContent=t;$('how').hidden=false};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});
+addEventListener('appinstalled',()=>say('الأداة اتسطّبت. هتلاقي أيقونة «إنشاء الجداول الدراسية» على جهازك.'));
+$(mob?'pc':'mob').style.order=2;
+async function put(phone){
+  if(phone!==mob){phone?li('افتحي اللينك ده من الموبايل.','اضغطي «تسطيب على الموبايل».'):li('افتحي اللينك ده من الكمبيوتر في Chrome أو Edge.','اضغطي «تسطيب على الكمبيوتر».');return}
+  if(ask){const a=ask;ask=null;a.prompt();await a.userChoice.catch(()=>{});return}
+  ios?li('افتحي الصفحة دي في Safari.','اضغطي زرار المشاركة.','اختاري «إضافة إلى الشاشة الرئيسية» ثم «إضافة».'):mob?li('من قايمة Chrome (التلات نقط فوق)، اختاري «إضافة إلى الشاشة الرئيسية».','اضغطي «تثبيت».'):li('من قايمة Chrome أو Edge (التلات نقط فوق)، اختاري تثبيت الصفحة كتطبيق.','اضغطي «تثبيت».');
+}
+$('mob').onclick=()=>put(true);$('pc').onclick=()=>put(false);
+if(own){$('mob').hidden=$('pc').hidden=true;let seen=1;try{seen=sessionStorage.getItem('went-jd');sessionStorage.setItem('went-jd','1')}catch{}if(!seen)location.href=$('go').href}
+if(ios){const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=180;c.getContext('2d').drawImage(im,0,0,180,180);const l=document.createElement('link');l.rel='apple-touch-icon';l.href=c.toDataURL('image/png');document.head.append(l)};im.src='icon.svg'}
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script></body></html>
