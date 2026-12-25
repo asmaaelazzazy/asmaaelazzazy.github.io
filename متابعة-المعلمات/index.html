@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>متابعة المعلمات - أكاديمية بريق</title>
+<meta name="description" content="كل اللي المشرفة بتسجله عن حصص المعلمات، في مكان واحد">
+<meta property="og:title" content="متابعة المعلمات"><meta property="og:description" content="كل اللي المشرفة بتسجله عن حصص المعلمات، في مكان واحد"><meta property="og:site_name" content="أكاديمية بريق"><meta property="og:locale" content="ar_EG">
+<link rel="manifest" href="manifest.json"><link rel="icon" type="image/svg+xml" href="icon.svg"><meta name="apple-mobile-web-app-title" content="متابعة المعلمات"><meta name="theme-color" content="#1F7F86">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&family=Lalezar&display=swap">
+<style>
+:root{color-scheme:light;--o:#E2592A;--t:#1F7F86;--n:#17333B;--c:#fdf8ec;--line:#b9c9c6;--bad:#a8330f}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--c);color:var(--n);font:400 16px/1.6 Cairo,Tahoma,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+header{background:var(--t);color:#fff}header>div{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;max-width:860px;margin:auto;padding:14px 16px}
+#lg{flex:none;width:96px;height:76px;padding:5px;border-radius:12px;background:#fff;border:3px solid var(--o)}
+h1{flex:1 1 200px;margin:0;font:400 31px/1.2 Lalezar,Cairo,sans-serif}h2{margin:0;font:400 25px/1.3 Lalezar,Cairo,sans-serif;color:var(--t)}
+main{max-width:860px;margin:auto;padding:20px 16px 60px}
+input,select{display:block;width:100%;height:50px;margin-top:4px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:17px}
+.b2{display:inline-grid;place-items:center;min-height:46px;padding:4px 16px;border:1.5px solid var(--t);border-radius:12px;background:none;color:var(--t);font-weight:700;text-decoration:none}.b2.main{background:var(--t);color:#fff}
+button:disabled{opacity:.55}.bt{display:flex;flex-wrap:wrap;gap:8px}
+header .b2{border-color:#fff;color:#fff}#how{flex-basis:100%;margin:0;padding:10px 14px;border-radius:12px;background:#fff;color:var(--n)}
+#tm{padding:16px;border-radius:18px;background:#dcecea}#tS{margin:2px 0 12px;overflow-wrap:anywhere}#tU{margin-top:12px}
+details{margin-top:12px}summary{cursor:pointer;font-weight:700}details p{margin:8px 0}details .bt{margin-top:8px}
+#fl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0 0}#fl label{font-weight:700}
+#sum{margin:14px 0 0;font-weight:700}#none{padding:40px 0;text-align:center}
+#ls h3{margin:26px 0 0;padding-bottom:6px;font-size:18px;font-weight:800;border-bottom:3px solid var(--t)}
+.r{padding:14px 0;border-bottom:1.5px solid var(--line)}.r .top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}.r .top b{font-size:20px;font-weight:800}.r .top span{margin-inline-start:auto}
+.r dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px;margin:10px 0 0}.r dl div{display:flex;justify-content:space-between;align-items:center;gap:8px}.r dd{margin:0}
+@media(max-width:620px){.r dl{grid-template-columns:1fr}}
+i{display:inline-block;min-width:66px;padding:1px 10px;border-radius:9px;font-style:normal;font-weight:700;font-size:15px;text-align:center;color:#fff;background:var(--t)}.v1{background:var(--n)}.v2{background:#b8481f}.v3{background:var(--bad)}.nm{background:#dcecea;color:var(--n)}
+</style></head><body>
+<header><div><img id="lg" alt="لوجو أكاديمية بريق"><h1>متابعة المعلمات</h1><div class="bt"><button class="b2" id="im" type="button">تسطيب على الموبايل</button><button class="b2" id="ic" type="button">تسطيب على الكمبيوتر</button></div><p id="how" role="status" hidden></p></div></header>
+<main>
+<section id="tm"><h2>رابط المشرفة</h2><p id="tS" role="status"></p>
+<div class="bt"><button class="b2 main" id="tC" type="button">نسخ رابط المشرفة</button><a class="b2" id="tW" target="_blank" rel="noopener" href="#" hidden>إرسال واتساب</a><button class="b2" id="tR" type="button" hidden>شوفي الجديد</button><button class="b2" id="tX" type="button" hidden>إيقاف التسجيل</button></div>
+<input id="tU" readonly aria-label="للنسخ" hidden>
+<details><summary>فتح الأداة على جهاز تاني</summary><p>انسخي كود الأداة من الجهاز ده، والصقيه في نفس المكان على الجهاز التاني. الكود بيفتح كل المتابعات، فماتبعتيهوش لحد.</p><button class="b2" id="kC" type="button">نسخ كود الأداة</button><label><input id="kI" placeholder="الصقي الكود هنا" aria-label="كود الأداة" autocomplete="off"></label><div class="bt"><button class="b2" id="kP" type="button">تشغيل على الجهاز ده</button></div></details></section>
+<div id="fl" hidden><label>المعلمة<select id="fn"></select></label><label>الشهر<select id="fm"></select></label></div>
+<p id="sum" hidden></p><div id="ls"></div><p id="none">لما المشرفة تسجل أول متابعة، هتظهر هنا.</p>
+</main>
+<script src="../%D8%AA%D9%82%D8%B1%D9%8A%D8%B1-%D9%85%D8%B3%D8%AA%D9%88%D9%89-%D8%A7%D9%84%D8%B7%D8%A7%D9%84%D8%A8/logo.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+$('lg').src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1188 912" fill-rule="evenodd"><path d="${LOGO.s}" fill="#f6cabc"/><path d="${LOGO.a}" fill="#E2592A"/><path d="${LOGO.m}" fill="#1F7F86"/><path d="${LOGO.l}" fill="#9ac6c9"/></svg>`);
+const HOOK='https://hooks.zapier.com/hooks/catch/29806718/nHlE3uI0tnImthsS/',INBOX='https://api.github.com/repos/asmaaelazzazy/asmaaelazzazy.github.io/contents/'+['حصص-المعلمات-إدارة-أسماء-العزازي','inbox'].map(encodeURIComponent).join('/')+'/',JOIN='https://asmaaelazzazy.github.io/'+encodeURIComponent('تسجيل-متابعة-المعلمات')+'/?t=',link=()=>{const p=un64(K.pub);return JOIN+b64(new Uint8Array([2+(p[64]&1),...p.slice(1,33)]))};
+const LV=['امتياز','جيد جدا','جيد','ضعيف'],DAY=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const sub=crypto.subtle,EC={namedCurve:'P-256'},get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}},put=(k,o)=>localStorage.setItem(k,JSON.stringify(o));
+const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,''),un64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),tidy=(t,n)=>String(t||'').replace(/\s+/g,' ').trim().slice(0,n),norm=t=>t.replace(/[\u064B-\u065F\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s/g,'');
+let K=get('follow-key',null),D={seen:[],docs:{},...get('follow-inbox',{})},note='',busy=0;
+const keep=()=>{try{put('follow-inbox',D)}catch{note='المساحة على الجهاز مليانة، فالمتابعات مش بتتحفظ.'}},jwk=()=>({kty:'EC',crv:'P-256',x:K.x,y:K.y,d:K.d});
+async function setKey(j){await sub.importKey('jwk',{kty:'EC',crv:'P-256',...j},{name:'ECDH',...EC},true,['deriveBits']);const raw=new Uint8Array([4,...un64(j.x),...un64(j.y)]);if(raw.length!==65)throw 0;K={...j,pub:b64(raw),k:[...new Uint8Array(await sub.digest('SHA-256',raw)).slice(0,8)].map(b=>b.toString(16).padStart(2,'0')).join(''),open:true};put('follow-key',K)}
+async function ensure(){if(K)return;const p=await sub.generateKey({name:'ECDH',...EC},true,['deriveBits']),j=await sub.exportKey('jwk',p.privateKey);await setKey({x:j.x,y:j.y,d:j.d});navigator.storage?.persist?.().catch(()=>{})}
+// اللي جاي من برّه بيتراجع قبل ما يتحفظ
+function clean(p){const id=x=>/^[a-z0-9]{4,20}$/.test(x),pick=(x,n)=>Number.isInteger(x)&&x>=0&&x<n?x:-1;
+  if(!p||p.v!==3||!id(p.t)||!id(p.i)||!Number.isSafeInteger(p.at)||p.at>Date.now()+864e5)return null;if(p.x)return{key:p.t+p.i,at:p.at,x:1};
+  if(!/^\d{4}-(0[1-9]|1[0-2])-([0-2]\d|3[01])$/.test(p.dt)||!tidy(p.n,60)||pick(p.p,2)<0)return null;
+  return{key:p.t+p.i,at:p.at,dt:p.dt,n:tidy(p.n,60),p:p.p,tm:/^\d\d:\d\d$/.test(p.tm)?p.tm:'',a:pick(p.a,4),b:pick(p.b,4),r:pick(p.r,2),q:pick(p.q,2),c:pick(p.c,1000),m:pick(p.m,2)}}
+async function unseal(d){const u=un64(d),peer=await sub.importKey('raw',u.slice(0,65),{name:'ECDH',...EC},false,[]),me=await sub.importKey('jwk',jwk(),{name:'ECDH',...EC},false,['deriveBits']),bits=await sub.deriveBits({name:'ECDH',public:peer},me,256),key=await sub.importKey('raw',await sub.digest('SHA-256',bits),'AES-GCM',false,['decrypt']);return JSON.parse(new TextDecoder().decode(await sub.decrypt({name:'AES-GCM',iv:u.slice(65,77)},key,u.slice(77))))}
+const clock=t=>{if(!t)return'—';const [h,m]=t.split(':').map(Number);return`${(h+11)%12+1}:${String(m).padStart(2,'0')} ${h<12?'صباحًا':'مساءً'}`},mon=t=>MON[+t.slice(5,7)-1]+' '+t.slice(0,4);
+const lv=x=>x<0?'<i class="nm">—</i>':`<i class="v${x}">${LV[x]}</i>`,yn=x=>x<0?'<i class="nm">—</i>':`<i class="${x?'':'v3'}">${x?'أيوه':'لأ'}</i>`;
+function draw(){
+  const has=!!K,shut=has&&!K.open,all=Object.values(D.docs).filter(d=>!d.x).sort((a,b)=>b.dt.localeCompare(a.dt)||a.tm.localeCompare(b.tm)||a.at-b.at);
+  $('tS').textContent=note||(!has?'انسخي الرابط وابعتيه للمشرفة. كل متابعة تسجلها توصل هنا لوحدها.':shut?'التسجيل مقفول. الرابط مش شغال عند المشرفة.':'التسجيل مفتوح، وأي متابعة المشرفة تبعتها بتظهر هنا.');
+  $('tC').hidden=shut;$('tW').hidden=!has||shut;$('tR').hidden=$('tX').hidden=!has;$('tX').textContent=shut?'فتح التسجيل تاني':'إيقاف التسجيل';$('tX').disabled=$('tR').disabled=!!busy;if(has)$('tW').href='https://wa.me/?text='+encodeURIComponent('سجّلي متابعة المعلمات من هنا:\n'+link());
+  const names=new Map(),ms=new Map();for(const d of all){if(!names.has(norm(d.n)))names.set(norm(d.n),d.n);ms.set(d.dt.slice(0,7),mon(d.dt))}
+  const opt=(e,m,first)=>{const v=e.value;e.innerHTML=`<option value="">${first}</option>`+[...m].map(([a,b])=>`<option value="${esc(a)}">${esc(b)}</option>`).join('');e.value=m.has(v)?v:''};
+  opt($('fn'),new Map([...names].sort((a,b)=>a[1].localeCompare(b[1],'ar'))),'كل المعلمات');opt($('fm'),ms,'كل الشهور');
+  const l=all.filter(d=>(!$('fn').value||norm(d.n)===$('fn').value)&&(!$('fm').value||d.dt.startsWith($('fm').value)));
+  $('fl').hidden=!all.length;$('none').hidden=!!l.length;$('none').textContent=all.length?'مفيش متابعات بالاختيار ده.':'لما المشرفة تسجل أول متابعة، هتظهر هنا.';$('sum').hidden=!l.length;$('sum').textContent=`حضور: ${l.filter(d=>d.p).length}، غياب: ${l.filter(d=>!d.p).length}`;
+  let day='';$('ls').innerHTML=l.map(d=>{const h=d.dt!==day?`<h3>${DAY[new Date(d.dt+'T12:00').getDay()]} ${+d.dt.slice(8)} ${mon(d.dt)}</h3>`:'';day=d.dt;
+    return h+`<article class="r"><div class="top"><b>${esc(d.n)}</b><i class="${d.p?'':'v3'}">${d.p?'حاضرة':'غائبة'}</i>${d.p?`<span>دخلت الحصة ${clock(d.tm)}</span>`:''}</div>${d.p?`<dl><div><dt>تفاعلها مع الطلاب</dt><dd>${lv(d.a)}</dd></div><div><dt>مشاركة الطلاب معها</dt><dd>${lv(d.b)}</dd></div><div><dt>بترن على الطلاب</dt><dd>${yn(d.r)}</dd></div><div><dt>بتسأل كل الطلاب</dt><dd>${yn(d.q)}</dd></div><div><dt>عدد الطلاب الحاضرين</dt><dd><i class="nm">${d.c<0?'—':d.c}</i></dd></div><div><dt>كاميرا الطلاب مفتوحة</dt><dd>${yn(d.m)}</dd></div></dl>`:''}</article>`}).join('')}
+$('fn').onchange=$('fm').onchange=draw;
+let run=null,last=0;
+const sync=()=>run||=(async()=>{if(!K)return'';last=Date.now();
+  const res=await fetch(INBOX+K.k+'?t='+Date.now(),{cache:'no-store'});if(res.status===404)return'';if(!res.ok)throw 0;
+  const seen=new Set(D.seen),files=(await res.json()).filter(f=>/^[0-9a-f]{24}\.json$/.test(f.name)&&!seen.has(f.name.slice(0,24))&&f.size<9000).slice(0,300),who=new Set();
+  const one=async f=>{let j;try{const q=await fetch(f.download_url);if(!q.ok)return;j=await q.json()}catch{return}let p=null;try{p=clean(await unseal(j.d))}catch{}D.seen.push(f.name.slice(0,24));if(!p||p.at<=(D.docs[p.key]?.at||0))return;D.docs[p.key]=p;if(p.n)who.add(p.n)};
+  for(let i=0;i<files.length;i+=6)await Promise.all(files.slice(i,i+6).map(one));
+  if(files.length){keep();draw()}return who.size?'وصلت متابعة: '+[...who].join('، '):''})().finally(()=>{run=null});
+const quiet=()=>sync().then(t=>{if(t){note=t;draw()}}).catch(()=>{});
+const copy=async(t,ok)=>{try{await navigator.clipboard.writeText(t);note=ok}catch{const i=$('tU');i.hidden=false;i.value=t;i.focus();i.select();let o=false;try{o=document.execCommand('copy')}catch{}note=o?ok:'المتصفح منع النسخ. دوسي دوسة طويلة على الخانة اللي تحت، واختاري «تحديد الكل» وبعدها «نسخ».';i.hidden=o}draw()};
+const job=async(t,fn)=>{busy=1;note=t;draw();try{await fn()}catch{note='ما نفعش. اتأكدي من النت وجربي تاني.'}busy=0;draw()};
+$('tC').onclick=async()=>{await ensure();copy(link(),'الرابط اتنسخ. ابعتيه للمشرفة زي ما هو.')};
+$('tR').onclick=()=>job('بشوف الجديد…',async()=>{note=await sync()||'مفيش جديد لحد دلوقتي.'});
+$('tX').onclick=()=>{const op=!K.open;job(op?'بفتح التسجيل…':'بوقف التسجيل…',async()=>{if(!op)await sync();const at=Date.now(),key=await sub.importKey('jwk',jwk(),{name:'ECDSA',...EC},false,['sign']),sg=await sub.sign({name:'ECDSA',hash:'SHA-256'},key,new TextEncoder().encode(`${K.k}|${op?1:0}|${at}`));
+  const r=await fetch(HOOK,{method:'POST',body:new URLSearchParams({k:K.k,id:'state',d:b64(new TextEncoder().encode(JSON.stringify({p:K.pub,open:op,at,s:b64(sg)})))})});if(!r.ok)throw 0;K.open=op;put('follow-key',K);note=op?'التسجيل اتفتح. الرابط هيرجع يشتغل خلال دقايق.':'التسجيل اتقفل. الرابط هيقف عند المشرفة خلال دقايق، والمتابعات اللي وصلت موجودة.'})};
+$('kC').onclick=async()=>{await ensure();copy('BRQ2.'+[K.x,K.y,K.d].join('.'),'كود الأداة اتنسخ. الصقيه في الأداة على الجهاز التاني، وماتبعتيهوش لحد.')};
+let sure=0;$('kP').onclick=async()=>{const a=$('kI').value.trim().split('.');if(a[0]!=='BRQ2'||a.length!==4){note='الكود مش مظبوط. انسخيه من الجهاز الأول تاني.';draw();return}
+  if(K&&K.d!==a[3]&&!sure){sure=1;$('kP').textContent='هيبدّل كود الجهاز ده. دوسي تاني للتأكيد';setTimeout(()=>{sure=0;$('kP').textContent='تشغيل على الجهاز ده'},5000);return}
+  await job('بجيب المتابعات…',async()=>{const was=K?.d;try{await setKey({x:a[1],y:a[2],d:a[3]})}catch{note='الكود مش مظبوط. انسخيه من الجهاز الأول تاني.';return}if(was!==K.d){D={seen:[],docs:{}};keep()}$('kI').value='';
+    try{const r=await fetch(INBOX+K.k+'/state.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=JSON.parse(new TextDecoder().decode(un64((await r.json()).content.replace(/\s/g,''))));K.open=j.open!==false;put('follow-key',K)}}catch{}
+    note=await sync()||'الجهاز ده بقى شغال على نفس الكود.'})};
+draw();setTimeout(quiet,500);setInterval(()=>{if(!document.hidden)quiet()},180000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>60000)quiet()});
+// ---------- التسطيب ----------
+const ua=navigator.userAgent,ios=/iPhone|iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),mob=ios||/Android/.test(ua);
+let ask=null;const how=t=>{$('how').textContent=t;$('how').hidden=false},on=matchMedia('(display-mode: standalone)').matches||!!navigator.standalone;if(on)$('im').hidden=$('ic').hidden=true;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});addEventListener('appinstalled',()=>how('الأداة اتسطّبت. هتلاقي أيقونة «متابعة المعلمات» على جهازك.'));
+const go=async t=>{if(ask){const a=ask;ask=null;a.prompt();await a.userChoice.catch(()=>{});return}how(t)};
+$('im').onclick=()=>mob?go(ios?'افتحي الرابط في Safari، واضغطي زرار المشاركة (مربع وسهم لفوق)، واختاري «إضافة إلى الشاشة الرئيسية». بعدها افتحي الأداة من أيقونتها، وانسخي رابط المشرفة من هناك.':'لو متسطّبة قبل كده، افتحيها من أيقونتها. لو لأ، افتحي الرابط في Chrome، واضغطي ⋮ فوق، واختاري «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».'):how('افتحي نفس الرابط من الموبايل، ودوسي على «تسطيب على الموبايل».');
+$('ic').onclick=()=>mob?how('افتحي نفس الرابط من الكمبيوتر، ودوسي على «تسطيب على الكمبيوتر».'):go('لو متسطّبة قبل كده، افتحيها من أيقونتها. لو لأ، افتحي الرابط في Chrome أو Edge، واضغطي علامة التسطيب في آخر خانة العنوان.');
+if(ios){const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=180;c.getContext('2d').drawImage(im,0,0,180,180);const l=document.createElement('link');l.rel='apple-touch-icon';l.href=c.toDataURL('image/png');document.head.append(l)};im.src='icon.svg'}
+navigator.serviceWorker?.register('sw.js').catch(()=>{});
+}
+</script></body></html>
