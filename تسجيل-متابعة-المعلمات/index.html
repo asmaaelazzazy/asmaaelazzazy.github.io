@@ -21,11 +21,12 @@ button:disabled{opacity:.55}.bt{display:flex;flex-wrap:wrap;gap:8px}
 main{max-width:640px}form{display:grid;gap:18px}label,.lab{display:block;font-weight:700}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}#day{display:grid;place-items:center;height:50px;margin-top:4px;border-radius:12px;background:#dcecea;font-weight:800;font-size:18px}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin-top:4px}.seg button{min-height:50px;padding:2px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-weight:700}
-.seg [aria-pressed=true]{background:var(--t);border-color:var(--t);color:#fff}.seg.lv [data-v="1"][aria-pressed=true]{background:var(--n);border-color:var(--n)}.seg.lv [data-v="2"][aria-pressed=true]{background:#b8481f;border-color:#b8481f}.seg.lv [data-v="3"][aria-pressed=true],.seg.yn [data-v="0"][aria-pressed=true]{background:var(--bad);border-color:var(--bad)}
+.seg [aria-pressed=true]{background:var(--t);border-color:var(--t);color:#fff}.seg.lv [data-v="1"][aria-pressed=true]{background:var(--n);border-color:var(--n)}.seg.lv [data-v="2"][aria-pressed=true]{background:#b8481f;border-color:#b8481f}.seg.lv [data-v="4"][aria-pressed=true],.seg.yn [data-v="2"][aria-pressed=true]{background:#8a5a00;border-color:#8a5a00}.seg.lv [data-v="3"][aria-pressed=true],.seg.yn [data-v="0"][aria-pressed=true]{background:var(--bad);border-color:var(--bad)}
 #in{display:grid;gap:18px}#go{min-height:58px;border:0;border-radius:14px;background:#c9481c;color:#fff;font-size:20px;font-weight:800}
 #msg{min-height:26px;margin:0;font-weight:700}#msg.bad{color:var(--bad)}
 #full{padding:48px 0;text-align:center}#full h2{margin-bottom:8px}
 #old{margin-top:34px}#old ul{list-style:none;margin:10px 0 0;padding:0}#old li{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1.5px solid var(--line)}#old li div{flex:1}#old small{display:block;font-size:14px}#old .b2{padding-inline:12px}#old .rm{border-color:transparent;color:var(--bad)}
+@media(max-width:480px){.seg.lv{gap:4px}.seg.lv button{font-size:15px}}@media(max-width:350px){.seg.lv button{font-size:13px}}
 </style></head><body>
 <header><div><img id="lg" alt="لوجو أكاديمية بريق"><h1>تسجيل متابعة المعلمات</h1></div></header>
 <main>
@@ -57,7 +58,7 @@ main{max-width:640px}form{display:grid;gap:18px}label,.lab{display:block;font-we
 const $=i=>document.getElementById(i),sub=crypto.subtle;
 $('lg').src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1188 912" fill-rule="evenodd"><path d="${LOGO.s}" fill="#f6cabc"/><path d="${LOGO.a}" fill="#E2592A"/><path d="${LOGO.m}" fill="#1F7F86"/><path d="${LOGO.l}" fill="#9ac6c9"/></svg>`);
 const HOOK='https://hooks.zapier.com/hooks/catch/29806718/nHlE3uI0tnImthsS/',INBOX='/'+encodeURIComponent('حصص-المعلمات-إدارة-أسماء-العزازي')+'/inbox/';
-const LV=['امتياز','جيد جدا','جيد','ضعيف'],YN=[[1,'أيوه'],[0,'لأ']],DAY=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const LV=[[0,'امتياز'],[1,'جيد جدا'],[2,'جيد'],[4,'متوسط'],[3,'ضعيف']],YN={r:[[1,'أيوه'],[0,'لأ']],q:[[1,'أيوه'],[2,'متوسط'],[0,'لأ']],m:[[1,'أيوه'],[2,'بعضهم'],[0,'لأ']]},DAY=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 const NEED=[['a','تقدير تفاعلها مع الطلاب'],['b','تقدير مشاركة الطلاب معها'],['r','بترن على الطلاب ولا لأ'],['q','بتسأل كل الطلاب ولا لأ'],['m','كاميرا الطلاب مفتوحة ولا لأ']];
 const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,''),un64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const hex=u=>[...u].map(b=>b.toString(16).padStart(2,'0')).join(''),rnd=n=>hex(crypto.getRandomValues(new Uint8Array(n))),tidy=t=>t.replace(/\s+/g,' ').trim();
@@ -69,7 +70,7 @@ const full=(h,p)=>{$('app').hidden=true;$('full').hidden=false;$('fh').textConte
 const save=()=>{try{localStorage.setItem('follow-'+k,JSON.stringify(me))}catch{}};
 for(const s of document.querySelectorAll('.seg')){const key=s.dataset.k;
   s.setAttribute('role','group');s.setAttribute('aria-label',s.previousElementSibling.textContent);
-  s.innerHTML=(key==='p'?[[1,'حاضرة'],[0,'غائبة']]:s.classList.contains('lv')?LV.map((l,i)=>[i,l]):YN).map(([v,l])=>`<button type="button" data-v="${v}">${l}</button>`).join('');
+  s.innerHTML=(key==='p'?[[1,'حاضرة'],[0,'غائبة']]:s.classList.contains('lv')?LV:YN[key]).map(([v,l])=>`<button type="button" data-v="${v}">${l}</button>`).join('');
   s.onclick=e=>{const b=e.target.closest('button');if(!b)return;cur[key]=+b.dataset.v;paint();say('')}}
 function paint(){for(const s of document.querySelectorAll('.seg'))for(const b of s.children)b.setAttribute('aria-pressed',String(+b.dataset.v===cur[s.dataset.k]));
   $('in').hidden=cur.p===0;$('day').textContent=dayOf(cur.dt);$('go').textContent=cur.i?'إرسال التعديل':'إرسال المتابعة';$('no').hidden=!cur.i;me.cur=cur;save()}
