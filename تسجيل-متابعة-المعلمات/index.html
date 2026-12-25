@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تسجيل متابعة المعلمات - أكاديمية بريق</title>
+<meta name="description" content="سجّلي متابعة كل حصة: المعلمة، وميعاد الدخول، والتفاعل، والحضور">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="تسجيل متابعة المعلمات"><meta property="og:description" content="سجّلي متابعة كل حصة: المعلمة، وميعاد الدخول، والتفاعل، والحضور"><meta property="og:site_name" content="أكاديمية بريق"><meta property="og:locale" content="ar_EG"><meta name="theme-color" content="#1F7F86">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&family=Lalezar&display=swap">
+<style>
+:root{color-scheme:light;--o:#E2592A;--t:#1F7F86;--n:#17333B;--c:#fdf8ec;--line:#b9c9c6;--bad:#a8330f}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--c);color:var(--n);font:400 16px/1.6 Cairo,Tahoma,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+header{background:var(--t);color:#fff}header>div{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;max-width:860px;margin:auto;padding:14px 16px}
+#lg{flex:none;width:96px;height:76px;padding:5px;border-radius:12px;background:#fff;border:3px solid var(--o)}
+h1{flex:1 1 200px;margin:0;font:400 31px/1.2 Lalezar,Cairo,sans-serif}h2{margin:0;font:400 25px/1.3 Lalezar,Cairo,sans-serif;color:var(--t)}
+main{max-width:860px;margin:auto;padding:20px 16px 60px}
+input,select{display:block;width:100%;height:50px;margin-top:4px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:17px}
+.b2{display:inline-grid;place-items:center;min-height:46px;padding:4px 16px;border:1.5px solid var(--t);border-radius:12px;background:none;color:var(--t);font-weight:700;text-decoration:none}.b2.main{background:var(--t);color:#fff}
+button:disabled{opacity:.55}.bt{display:flex;flex-wrap:wrap;gap:8px}
+main{max-width:640px}form{display:grid;gap:18px}label,.lab{display:block;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}#day{display:grid;place-items:center;height:50px;margin-top:4px;border-radius:12px;background:#dcecea;font-weight:800;font-size:18px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin-top:4px}.seg button{min-height:50px;padding:2px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-weight:700}
+.seg [aria-pressed=true]{background:var(--t);border-color:var(--t);color:#fff}.seg.lv [data-v="1"][aria-pressed=true]{background:var(--n);border-color:var(--n)}.seg.lv [data-v="2"][aria-pressed=true]{background:#b8481f;border-color:#b8481f}.seg.lv [data-v="3"][aria-pressed=true],.seg.yn [data-v="0"][aria-pressed=true]{background:var(--bad);border-color:var(--bad)}
+#in{display:grid;gap:18px}#go{min-height:58px;border:0;border-radius:14px;background:#c9481c;color:#fff;font-size:20px;font-weight:800}
+#msg{min-height:26px;margin:0;font-weight:700}#msg.bad{color:var(--bad)}
+#full{padding:48px 0;text-align:center}#full h2{margin-bottom:8px}
+#old{margin-top:34px}#old ul{list-style:none;margin:10px 0 0;padding:0}#old li{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1.5px solid var(--line)}#old li div{flex:1}#old small{display:block;font-size:14px}#old .b2{padding-inline:12px}#old .rm{border-color:transparent;color:var(--bad)}
+</style></head><body>
+<header><div><img id="lg" alt="لوجو أكاديمية بريق"><h1>تسجيل متابعة المعلمات</h1></div></header>
+<main>
+<div id="full" role="status"><h2 id="fh">جاري الفتح…</h2><p id="fp"></p></div>
+<div id="app" hidden>
+<form id="f" novalidate autocomplete="off">
+<div class="two"><label>التاريخ<input id="dt" type="date"></label><div><span class="lab">اليوم</span><div id="day"></div></div></div>
+<label>اسم المعلمة<input id="n" maxlength="60" list="names"><datalist id="names"></datalist></label>
+<div><span class="lab">الحضور والغياب</span><div class="seg yn" data-k="p"></div></div>
+<div id="in">
+<label>ميعاد دخولها الحصة<input id="tm" type="time"></label>
+<div><span class="lab">تفاعلها مع الطلاب</span><div class="seg lv" data-k="a"></div></div>
+<div><span class="lab">مشاركة الطلاب معها</span><div class="seg lv" data-k="b"></div></div>
+<div><span class="lab">بترن على الطلاب؟</span><div class="seg yn" data-k="r"></div></div>
+<div><span class="lab">بتسأل كل الطلاب؟</span><div class="seg yn" data-k="q"></div></div>
+<label>عدد الطلاب الحاضرين<input id="c" inputmode="numeric" maxlength="3"></label>
+<div><span class="lab">كاميرا الطلاب مفتوحة؟</span><div class="seg yn" data-k="m"></div></div>
+</div>
+<button id="go">إرسال المتابعة</button>
+<button class="b2" id="no" type="button" hidden>إلغاء التعديل</button>
+<p id="msg" role="status"></p>
+</form>
+<section id="old" hidden><h2>آخر اللي اتبعت</h2><ul id="ol"></ul></section>
+</div>
+</main>
+<script src="../%D8%AA%D9%82%D8%B1%D9%8A%D8%B1-%D9%85%D8%B3%D8%AA%D9%88%D9%89-%D8%A7%D9%84%D8%B7%D8%A7%D9%84%D8%A8/logo.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),sub=crypto.subtle;
+$('lg').src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1188 912" fill-rule="evenodd"><path d="${LOGO.s}" fill="#f6cabc"/><path d="${LOGO.a}" fill="#E2592A"/><path d="${LOGO.m}" fill="#1F7F86"/><path d="${LOGO.l}" fill="#9ac6c9"/></svg>`);
+const HOOK='https://hooks.zapier.com/hooks/catch/29806718/nHlE3uI0tnImthsS/',INBOX='/'+encodeURIComponent('حصص-المعلمات-إدارة-أسماء-العزازي')+'/inbox/';
+const LV=['امتياز','جيد جدا','جيد','ضعيف'],YN=[[1,'أيوه'],[0,'لأ']],DAY=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const NEED=[['a','تقدير تفاعلها مع الطلاب'],['b','تقدير مشاركة الطلاب معها'],['r','بترن على الطلاب ولا لأ'],['q','بتسأل كل الطلاب ولا لأ'],['m','كاميرا الطلاب مفتوحة ولا لأ']];
+const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,''),un64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const hex=u=>[...u].map(b=>b.toString(16).padStart(2,'0')).join(''),rnd=n=>hex(crypto.getRandomValues(new Uint8Array(n))),tidy=t=>t.replace(/\s+/g,' ').trim();
+const digits=t=>t.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'');
+let pub,k,me,cur;
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)},dayOf=t=>/^\d{4}-\d\d-\d\d$/.test(t)?DAY[new Date(t+'T12:00').getDay()]:'';
+const fresh=()=>({dt:today(),n:'',p:-1,tm:'',a:-1,b:-1,r:-1,q:-1,c:'',m:-1});
+const full=(h,p)=>{$('app').hidden=true;$('full').hidden=false;$('fh').textContent=h;$('fp').textContent=p},say=(t,bad)=>{$('msg').textContent=t;$('msg').className=bad?'bad':''};
+const save=()=>{try{localStorage.setItem('follow-'+k,JSON.stringify(me))}catch{}};
+for(const s of document.querySelectorAll('.seg')){const key=s.dataset.k;
+  s.setAttribute('role','group');s.setAttribute('aria-label',s.previousElementSibling.textContent);
+  s.innerHTML=(key==='p'?[[1,'حاضرة'],[0,'غائبة']]:s.classList.contains('lv')?LV.map((l,i)=>[i,l]):YN).map(([v,l])=>`<button type="button" data-v="${v}">${l}</button>`).join('');
+  s.onclick=e=>{const b=e.target.closest('button');if(!b)return;cur[key]=+b.dataset.v;paint();say('')}}
+function paint(){for(const s of document.querySelectorAll('.seg'))for(const b of s.children)b.setAttribute('aria-pressed',String(+b.dataset.v===cur[s.dataset.k]));
+  $('in').hidden=cur.p===0;$('day').textContent=dayOf(cur.dt);$('go').textContent=cur.i?'إرسال التعديل':'إرسال المتابعة';$('no').hidden=!cur.i;me.cur=cur;save()}
+function fill(){for(const i of['dt','n','tm','c'])$(i).value=cur[i];paint()}
+for(const i of['dt','n','tm','c'])$(i).oninput=()=>{cur[i]=$(i).value;if(i==='c'){cur.c=digits(cur.c);if($('c').value!==cur.c)$('c').value=cur.c}paint();say('')};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),date=t=>dayOf(t)+' '+t.split('-').reverse().map(Number).join('/');
+function old(){const l=me.sent.slice(0,15);$('old').hidden=!l.length;$('ol').innerHTML=l.map(r=>`<li><div><b>${esc(r.n)}</b><small>${date(r.dt)} - ${r.p?'حاضرة':'غائبة'}</small></div><button class="b2 ed" data-i="${r.i}">تعديل</button><button class="b2 rm" data-i="${r.i}">مسح</button></li>`).join('');
+  $('names').innerHTML=me.names.map(n=>`<option value="${esc(n)}">`).join('')}
+async function shut(){try{const r=await fetch(INBOX+k+'/state.json?t='+Date.now(),{cache:'no-store'});return r.ok&&(await r.json()).open===false}catch{return false}}
+const closed=()=>full('التسجيل اتقفل','لو محتاجة تسجلي حاجة، كلمي إدارة أكاديمية بريق.');
+async function seal(o){
+  const EC={name:'ECDH',namedCurve:'P-256'},peer=await sub.importKey('raw',pub,EC,false,[]),p=await sub.generateKey(EC,true,['deriveBits']);
+  const bits=await sub.deriveBits({name:'ECDH',public:peer},p.privateKey,256),key=await sub.importKey('raw',await sub.digest('SHA-256',bits),'AES-GCM',false,['encrypt']),iv=crypto.getRandomValues(new Uint8Array(12));
+  const a=[await sub.exportKey('raw',p.publicKey),iv,await sub.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(o)))].map(x=>new Uint8Array(x)),u=new Uint8Array(a.reduce((n,x)=>n+x.length,0));
+  let i=0;for(const x of a){u.set(x,i);i+=x.length}return b64(u)}
+async function post(o){const id=rnd(12),d=await seal(o);for(let i=0;;i++){try{const r=await fetch(HOOK,{method:'POST',body:new URLSearchParams({k,id,d})});if(!r.ok)throw 0;return}catch(e){if(i>1)throw e;await new Promise(r=>setTimeout(r,1500*(i+1)))}}}
+$('no').onclick=()=>{cur=fresh();fill();say('')};
+$('f').onsubmit=async e=>{e.preventDefault();cur.n=tidy($('n').value);
+  const bad=(t,el)=>{say(t,1);el.focus();el.scrollIntoView({block:'center'})},seg=q=>document.querySelector(`.seg[data-k=${q}] button`);
+  if(!dayOf(cur.dt))return bad('اختاري التاريخ.',$('dt'));if(!cur.n)return bad('اكتبي اسم المعلمة.',$('n'));if(cur.p<0)return bad('اختاري حاضرة أو غائبة.',seg('p'));
+  if(cur.p){if(!cur.tm)return bad('اكتبي ميعاد دخولها الحصة.',$('tm'));for(const [q,t] of NEED){if(q==='m'&&cur.c==='')return bad('اكتبي عدد الطلاب الحاضرين.',$('c'));if(cur[q]<0)return bad('اختاري: '+t+'.',seg(q))}}
+  $('go').disabled=true;say('جاري الإرسال…');
+  try{if(await shut()){closed();return}
+    const r={...cur,i:cur.i||rnd(6)};if(!r.p)Object.assign(r,{tm:'',a:-1,b:-1,r:-1,q:-1,c:'',m:-1});
+    await post({v:3,t:me.t,at:Date.now(),...r,c:r.c===''?-1:+r.c});
+    me.sent=[r,...me.sent.filter(x=>x.i!==r.i)].slice(0,60);me.names=[r.n,...me.names.filter(x=>x!==r.n)].slice(0,60);cur={...fresh(),dt:cur.i?today():cur.dt};fill();old();say('متابعة '+r.n+' اتبعتت. تقدري تسجلي اللي بعدها.');$('msg').scrollIntoView({block:'nearest'})
+  }catch{say('المتابعة ما اتبعتتش. اتأكدي من النت ودوسي إرسال تاني.',1)}finally{$('go').disabled=false}};
+let sure='';$('ol').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const r=me.sent.find(x=>x.i===b.dataset.i);if(!r)return;
+  if(b.classList.contains('ed')){cur={...r};fill();say('عدّلي ودوسي إرسال التعديل.');$('f').scrollIntoView();return}
+  if(sure!==r.i){sure=r.i;b.textContent='تأكيد المسح';setTimeout(()=>{sure='';b.textContent='مسح'},4000);return}
+  b.disabled=true;try{if(await shut()){closed();return}await post({v:3,t:me.t,i:r.i,at:Date.now(),x:1});me.sent=me.sent.filter(x=>x.i!==r.i);if(cur.i===r.i)cur=fresh();fill();old();say('متابعة '+r.n+' اتمسحت.')}catch{b.disabled=false;say('المسح ما تمش. اتأكدي من النت وجربي تاني.',1)}};
+function full65(u){if(u.length===65)return u;if(u.length!==33||(u[0]!==2&&u[0]!==3))throw 0;
+  const P=2n**256n-2n**224n+2n**192n+2n**96n-1n,B=0x5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604bn,m=a=>((a%P)+P)%P,x=BigInt('0x'+hex(u.slice(1)));
+  let b=m(x*x*x-3n*x+B),e=(P+1n)/4n,y=1n;for(;e;e>>=1n){if(e&1n)y=y*b%P;b=b*b%P}if((y&1n)!==BigInt(u[0]&1))y=P-y;
+  return Uint8Array.from([4,...u.slice(1),...y.toString(16).padStart(64,'0').match(/../g).map(h=>parseInt(h,16))])}
+async function find(){let h=location.href;try{h=decodeURIComponent(h)}catch{}h=h.slice(h.indexOf('github.io')+1);const a=[...h.matchAll(/[?#&]t=([\w-]{44})/g)].map(m=>m[1]);try{a.push(localStorage.getItem('follow-last')||'')}catch{}
+  for(const t of a)try{const p=full65(un64(t));await sub.importKey('raw',p,{name:'ECDH',namedCurve:'P-256'},false,[]);try{localStorage.setItem('follow-last',t)}catch{}return p}catch{}return null}
+(async()=>{pub=await find();
+  if(!pub){full('الرابط ناقص','اطلبي الرابط تاني من إدارة أكاديمية بريق، وافتحيه زي ما وصل.');return}
+  k=hex(new Uint8Array(await sub.digest('SHA-256',pub)).slice(0,8));if(await shut()){closed();return}
+  try{me=JSON.parse(localStorage.getItem('follow-'+k))}catch{}me={sent:[],names:[],...me};me.t||=rnd(6);cur={...fresh(),...me.cur};if(!cur.i&&!cur.n&&cur.p<0)cur.dt=today();
+  fill();old();$('full').hidden=true;$('app').hidden=false})();
+}
+</script></body></html>
