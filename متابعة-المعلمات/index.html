@@ -27,7 +27,7 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:700}details p{margin:
 .r{padding:14px 0;border-bottom:1.5px solid var(--line)}.r .top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}.r .top b{font-size:20px;font-weight:800}.r .top span{margin-inline-start:auto}
 .r dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px;margin:10px 0 0}.r dl div{display:flex;justify-content:space-between;align-items:center;gap:8px}.r dd{margin:0}
 @media(max-width:620px){.r dl{grid-template-columns:1fr}}
-i{display:inline-block;min-width:66px;padding:1px 10px;border-radius:9px;font-style:normal;font-weight:700;font-size:15px;text-align:center;color:#fff;background:var(--t)}.v1{background:var(--n)}.v2{background:#b8481f}.v3{background:var(--bad)}.nm{background:#dcecea;color:var(--n)}
+i{display:inline-block;min-width:66px;padding:1px 10px;border-radius:9px;font-style:normal;font-weight:700;font-size:15px;text-align:center;color:#fff;background:var(--t)}.v1{background:var(--n)}.v2{background:#b8481f}.v3{background:var(--bad)}.v4{background:#8a5a00}.nm{background:#dcecea;color:var(--n)}
 </style></head><body>
 <header><div><img id="lg" alt="لوجو أكاديمية بريق"><h1>متابعة المعلمات</h1><div class="bt"><button class="b2" id="im" type="button">تسطيب على الموبايل</button><button class="b2" id="ic" type="button">تسطيب على الكمبيوتر</button></div><p id="how" role="status" hidden></p></div></header>
 <main>
@@ -44,7 +44,7 @@ i{display:inline-block;min-width:66px;padding:1px 10px;border-radius:9px;font-st
 const $=i=>document.getElementById(i);
 $('lg').src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1188 912" fill-rule="evenodd"><path d="${LOGO.s}" fill="#f6cabc"/><path d="${LOGO.a}" fill="#E2592A"/><path d="${LOGO.m}" fill="#1F7F86"/><path d="${LOGO.l}" fill="#9ac6c9"/></svg>`);
 const HOOK='https://hooks.zapier.com/hooks/catch/29806718/nHlE3uI0tnImthsS/',INBOX='https://api.github.com/repos/asmaaelazzazy/asmaaelazzazy.github.io/contents/'+['حصص-المعلمات-إدارة-أسماء-العزازي','inbox'].map(encodeURIComponent).join('/')+'/',JOIN='https://asmaaelazzazy.github.io/'+encodeURIComponent('تسجيل-متابعة-المعلمات')+'/?t=',link=()=>{const p=un64(K.pub);return JOIN+b64(new Uint8Array([2+(p[64]&1),...p.slice(1,33)]))};
-const LV=['امتياز','جيد جدا','جيد','ضعيف'],DAY=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const LV=['امتياز','جيد جدا','جيد','ضعيف','متوسط'],DAY=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const sub=crypto.subtle,EC={namedCurve:'P-256'},get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}},put=(k,o)=>localStorage.setItem(k,JSON.stringify(o));
 const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,''),un64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),tidy=(t,n)=>String(t||'').replace(/\s+/g,' ').trim().slice(0,n),norm=t=>t.replace(/[\u064B-\u065F\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s/g,'');
@@ -56,10 +56,10 @@ async function ensure(){if(K)return;const p=await sub.generateKey({name:'ECDH',.
 function clean(p){const id=x=>/^[a-z0-9]{4,20}$/.test(x),pick=(x,n)=>Number.isInteger(x)&&x>=0&&x<n?x:-1;
   if(!p||p.v!==3||!id(p.t)||!id(p.i)||!Number.isSafeInteger(p.at)||p.at>Date.now()+864e5)return null;if(p.x)return{key:p.t+p.i,at:p.at,x:1};
   if(!/^\d{4}-(0[1-9]|1[0-2])-([0-2]\d|3[01])$/.test(p.dt)||!tidy(p.n,60)||pick(p.p,2)<0)return null;
-  return{key:p.t+p.i,at:p.at,dt:p.dt,n:tidy(p.n,60),p:p.p,tm:/^\d\d:\d\d$/.test(p.tm)?p.tm:'',a:pick(p.a,4),b:pick(p.b,4),r:pick(p.r,2),q:pick(p.q,2),c:pick(p.c,1000),m:pick(p.m,2)}}
+  return{key:p.t+p.i,at:p.at,dt:p.dt,n:tidy(p.n,60),p:p.p,tm:/^\d\d:\d\d$/.test(p.tm)?p.tm:'',a:pick(p.a,5),b:pick(p.b,5),r:pick(p.r,2),q:pick(p.q,3),c:pick(p.c,1000),m:pick(p.m,3)}}
 async function unseal(d){const u=un64(d),peer=await sub.importKey('raw',u.slice(0,65),{name:'ECDH',...EC},false,[]),me=await sub.importKey('jwk',jwk(),{name:'ECDH',...EC},false,['deriveBits']),bits=await sub.deriveBits({name:'ECDH',public:peer},me,256),key=await sub.importKey('raw',await sub.digest('SHA-256',bits),'AES-GCM',false,['decrypt']);return JSON.parse(new TextDecoder().decode(await sub.decrypt({name:'AES-GCM',iv:u.slice(65,77)},key,u.slice(77))))}
 const clock=t=>{if(!t)return'—';const [h,m]=t.split(':').map(Number);return`${(h+11)%12+1}:${String(m).padStart(2,'0')} ${h<12?'صباحًا':'مساءً'}`},mon=t=>MON[+t.slice(5,7)-1]+' '+t.slice(0,4);
-const lv=x=>x<0?'<i class="nm">—</i>':`<i class="v${x}">${LV[x]}</i>`,yn=x=>x<0?'<i class="nm">—</i>':`<i class="${x?'':'v3'}">${x?'أيوه':'لأ'}</i>`;
+const lv=x=>x<0?'<i class="nm">—</i>':`<i class="v${x}">${LV[x]}</i>`,yn=(x,mid)=>x<0?'<i class="nm">—</i>':`<i class="${['v3','','v4'][x]}">${['لأ','أيوه',mid][x]}</i>`;
 function draw(){
   const has=!!K,shut=has&&!K.open,all=Object.values(D.docs).filter(d=>!d.x).sort((a,b)=>b.dt.localeCompare(a.dt)||a.tm.localeCompare(b.tm)||a.at-b.at);
   $('tS').textContent=note||(!has?'انسخي الرابط وابعتيه للمشرفة. كل متابعة تسجلها توصل هنا لوحدها.':shut?'التسجيل مقفول. الرابط مش شغال عند المشرفة.':'التسجيل مفتوح، وأي متابعة المشرفة تبعتها بتظهر هنا.');
@@ -70,7 +70,7 @@ function draw(){
   const l=all.filter(d=>(!$('fn').value||norm(d.n)===$('fn').value)&&(!$('fm').value||d.dt.startsWith($('fm').value)));
   $('fl').hidden=!all.length;$('none').hidden=!!l.length;$('none').textContent=all.length?'مفيش متابعات بالاختيار ده.':'لما المشرفة تسجل أول متابعة، هتظهر هنا.';$('sum').hidden=!l.length;$('sum').textContent=`حضور: ${l.filter(d=>d.p).length}، غياب: ${l.filter(d=>!d.p).length}`;
   let day='';$('ls').innerHTML=l.map(d=>{const h=d.dt!==day?`<h3>${DAY[new Date(d.dt+'T12:00').getDay()]} ${+d.dt.slice(8)} ${mon(d.dt)}</h3>`:'';day=d.dt;
-    return h+`<article class="r"><div class="top"><b>${esc(d.n)}</b><i class="${d.p?'':'v3'}">${d.p?'حاضرة':'غائبة'}</i>${d.p?`<span>دخلت الحصة ${clock(d.tm)}</span>`:''}</div>${d.p?`<dl><div><dt>تفاعلها مع الطلاب</dt><dd>${lv(d.a)}</dd></div><div><dt>مشاركة الطلاب معها</dt><dd>${lv(d.b)}</dd></div><div><dt>بترن على الطلاب</dt><dd>${yn(d.r)}</dd></div><div><dt>بتسأل كل الطلاب</dt><dd>${yn(d.q)}</dd></div><div><dt>عدد الطلاب الحاضرين</dt><dd><i class="nm">${d.c<0?'—':d.c}</i></dd></div><div><dt>كاميرا الطلاب مفتوحة</dt><dd>${yn(d.m)}</dd></div></dl>`:''}</article>`}).join('')}
+    return h+`<article class="r"><div class="top"><b>${esc(d.n)}</b><i class="${d.p?'':'v3'}">${d.p?'حاضرة':'غائبة'}</i>${d.p?`<span>دخلت الحصة ${clock(d.tm)}</span>`:''}</div>${d.p?`<dl><div><dt>تفاعلها مع الطلاب</dt><dd>${lv(d.a)}</dd></div><div><dt>مشاركة الطلاب معها</dt><dd>${lv(d.b)}</dd></div><div><dt>بترن على الطلاب</dt><dd>${yn(d.r)}</dd></div><div><dt>بتسأل كل الطلاب</dt><dd>${yn(d.q,'متوسط')}</dd></div><div><dt>عدد الطلاب الحاضرين</dt><dd><i class="nm">${d.c<0?'—':d.c}</i></dd></div><div><dt>كاميرا الطلاب مفتوحة</dt><dd>${yn(d.m,'بعضهم')}</dd></div></dl>`:''}</article>`}).join('')}
 $('fn').onchange=$('fm').onchange=draw;
 let run=null,last=0;
 const sync=()=>run||=(async()=>{if(!K)return'';last=Date.now();
